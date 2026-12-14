@@ -1,0 +1,24 @@
+# Song audio is copyrighted: never commit it
+*.mp3
+*.m4a
+*.aac
+*.wav
+*.ogg
+*.flac
+*.opus
+*.webm
+
+# Reference copy of Office Scribble (separate git repo)
+.ref/
+
+# Node
+node_modules/
+
+# Secrets (e.g. AI API keys)
+.env
+.env.*
+
+# OS / OneDrive
+Thumbs.db
+desktop.ini
+.DS_Store
