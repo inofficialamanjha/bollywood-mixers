@@ -1,4 +1,4 @@
-# Song audio is copyrighted: never commit it
+# Song audio and video are copyrighted: never commit them
 *.mp3
 *.m4a
 *.aac
@@ -7,12 +7,20 @@
 *.flac
 *.opus
 *.webm
+*.mp4
+*.m4v
+*.mkv
+*.mov
+*.avi
 
 # Reference copy of Office Scribble (separate git repo)
 .ref/
 
 # Node
 node_modules/
+
+# Python
+__pycache__/
 
 # Secrets (e.g. AI API keys)
 .env

@@ -22,8 +22,10 @@ A house-party game played over LAN. Teams hear a Bollywood song whose **Hindi vo
 ## Status
 
 - [x] Song shortlist: 40 songs + 1 demo → [`docs/song-shortlist.md`](docs/song-shortlist.md)
+- [x] Demo vocal takes: six Indian-accent English takes of the *Kuch Kuch Hota Hai* hook (see [Media prep](#media-prep))
+- [x] Demo translated song: the English line on the *Kuch Kuch Hota Hai* karaoke tune (see [Translated songs](#translated-songs))
 - [ ] Pick the final 20 and their running order
-- [ ] Prepare the English-vocal clips (kept locally, never committed)
+- [ ] Translated songs for the final 20 (kept locally, never committed)
 - [ ] Game server: teams, rounds, timestamps, countdown
 - [ ] Judging and scoring, including AI suggestions
 - [ ] UI (later)
@@ -33,8 +35,52 @@ A house-party game played over LAN. Teams hear a Bollywood song whose **Hindi vo
 - **3rd place = 0 points** as specified. Confirm, or change to 1?
 - **Tie for the overall win:** the tie-break rule is still to be decided.
 
+## Media prep
+
+English vocals are generated with text-to-speech on Azure AI Foundry, in an Indian/Hindi accent, and then placed on each song's tune.
+
+- **Line specs** live in `media/lines/<song>.json`: the original Hindi hook, the English line split into phrases, delivery notes, and the voices ("takes") to try.
+- **`tools/tts/make_vocals.py`** turns a spec into one WAV per take in `media/vocals/<song>/` (24 kHz, 16-bit mono). The WAVs are gitignored; rerun the script to regenerate them.
+
+```powershell
+az login   # once; the Foundry resource uses Entra ID because key auth is disabled
+python tools\tts\make_vocals.py media\lines\kuch-kuch-hota-hai.json --check
+python tools\tts\make_vocals.py media\lines\kuch-kuch-hota-hai.json --only gpt-ash-male
+```
+
+- `--check` transcribes each take and scores it against the English line. That catches garbled words but not the accent, so listen to the takes too.
+- Two engines:
+  - `gpt` uses the `gpt-4o-mini-tts` deployment, steered by the spec's `delivery` text, with one request per phrase.
+  - `speech` uses Azure Speech en-IN and hi-IN neural voices via SSML. A take can set `rate` (default `-20%`).
+- Every take puts a pause between phrases (`pause_ms`, default 700) so the mixer can find them.
+- GPT voices vary from run to run and occasionally repeat or add words. If `--check` scores a take under 100%, regenerate it with `--only`.
+- The script defaults to the `jhaaman-hack-2026-foundry` resource. Override it with `BM_FOUNDRY_RESOURCE`, and the TTS deployment with `BM_TTS_DEPLOYMENT`.
+- Requirements: Python 3 (standard library only), the Azure CLI, and a data-plane role on the resource such as *Cognitive Services User*.
+
+### Translated songs
+
+**`tools/mix/make_translated.py`** puts a take onto the song's karaoke tune and writes the clip the game plays, as an MP3 (gitignored).
+
+```powershell
+python tools\mix\make_translated.py media\lines\kuch-kuch-hota-hai.json               # default take
+python tools\mix\make_translated.py media\lines\kuch-kuch-hota-hai.json --take gpt-ash-male
+python tools\mix\make_translated.py media\lines\kuch-kuch-hota-hai.json --all-takes   # also every take, to compare
+```
+
+- The demo writes `media/Translated/Kuch Kuch Hota Hai.mp3`. `--all-takes` adds `media/Translated/Kuch Kuch Hota Hai - takes/<take>.mp3`.
+- The spec's `mix` section says what goes where:
+  - `tune`: the karaoke file. `clip`: the `[start, end]` seconds of it to keep. `fade`: `[in, out]` seconds.
+  - `placements`: where each English phrase goes, in seconds on the tune, covering the span where the Hindi phrase was sung.
+  - `take`: the default take. `output`: where the MP3 goes. `vocal_gain_db` (optional): extra vocal level.
+  - `original` and `original_offset` are for reference: the original song, and how many seconds later the same music plays in it than in the tune. The demo's placements came from lining the two up and finding where the singer's voice is.
+- The take is split into phrases at its pauses. Each phrase is time-stretched to fill its slot, with pitch kept, at most 1.3× slower or 0.7× faster.
+- The music ducks about 5 dB under the voice, and the clip is normalised to −16 LUFS so every song plays at the same volume.
+- The English is spoken in rhythm over the tune, not sung.
+- Requirements: ffmpeg with librubberband (`winget install Gyan.FFmpeg`). The script also finds a winget install that isn't on PATH yet, or you can set `FFMPEG`.
+
 ## Repo notes
 
 - `docs/` holds game design docs, starting with the song shortlist.
+- `media/lines/` holds the per-song line specs, and `tools/` holds the media-prep scripts.
 - `.ref/` holds a local copy of *Office Scribble*, used as the reference codebase. It is not tracked because it has its own git repo.
-- Song audio is copyrighted and is **never committed**; `.gitignore` blocks common audio formats.
+- Audio is **never committed**: song audio is copyrighted, and vocal takes can be regenerated. `.gitignore` blocks common audio and video formats.

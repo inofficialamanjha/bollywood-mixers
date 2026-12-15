@@ -1,0 +1,40 @@
+{
+  "id": "kuch-kuch-hota-hai",
+  "song": "Kuch Kuch Hota Hai",
+  "film": "Kuch Kuch Hota Hai (1998)",
+  "original": "Tum paas aaye... Yun muskuraye... Tumne na jaane kya sapne dikhaye...",
+  "english": [
+    "You came so close...",
+    "You smiled just like this...",
+    "Who knows what dreams...",
+    "you've shown to me..."
+  ],
+  "delivery": "Voice: a Bollywood romantic lead singing softly to the one they love.\nAccent: a strong, natural Hindi (North Indian) accent while speaking English - Indian vowels, soft retroflex t and d, a gently tapped r, the warmth of a Hindi film hero.\nDelivery: slow, tender and dreamy, almost sung - stretch the long vowels (clo-o-ose, li-i-ike, me-e-e).\nPauses: take a clear breath at every '...'.\nTone: wonder and shy happiness, like falling in love for the first time.",
+  "takes": [
+    { "name": "gpt-ash-male", "engine": "gpt", "voice": "ash" },
+    { "name": "gpt-coral-female", "engine": "gpt", "voice": "coral" },
+    { "name": "speech-arjun-hd-male", "engine": "speech", "voice": "en-IN-Arjun:DragonHDLatestNeural" },
+    { "name": "speech-aarti-hd-female", "engine": "speech", "voice": "en-IN-Aarti:DragonHDLatestNeural" },
+    { "name": "speech-madhur-hindi-male", "engine": "speech", "voice": "hi-IN-MadhurNeural" },
+    { "name": "speech-swara-hindi-female", "engine": "speech", "voice": "hi-IN-SwaraNeural" }
+  ],
+  "mix": {
+    "tune": "media/audio/Kuch Kuch Hota Hai - KARAOKE - Kuch Kuch Hota Hai 1998 - Shah Rukh Khan, Kajol & Rani Mukherji.mp4",
+    "original": "media/Original/Kuch Kuch Hota Hai.mp4",
+    "original_offset": 11.31,
+    "take": "speech-madhur-hindi-male",
+    "output": "media/Translated/Kuch Kuch Hota Hai.mp3",
+    "clip": [56.32, 81.0],
+    "fade": [0.2, 1.5],
+    "placements": [
+      { "phrase": 0, "start": 58.67, "end": 60.63 },
+      { "phrase": 1, "start": 61.23, "end": 63.41 },
+      { "phrase": 2, "start": 63.97, "end": 66.09 },
+      { "phrase": 3, "start": 66.65, "end": 69.10 },
+      { "phrase": 0, "start": 69.30, "end": 71.21 },
+      { "phrase": 1, "start": 71.87, "end": 73.79 },
+      { "phrase": 2, "start": 74.51, "end": 76.65 },
+      { "phrase": 3, "start": 77.23, "end": 79.41 }
+    ]
+  }
+}
