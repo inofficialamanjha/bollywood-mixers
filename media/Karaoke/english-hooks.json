@@ -1124,6 +1124,40 @@
         }
       ],
       "notes": "Added after the original top 40. Poonam ka chand is the full moon, a ghoonghat is a veil drawn over the face and nazarein churana is to dodge someone's eyes. The title line isn't among these lines."
+    },
+    {
+      "title": "Chammak Challo",
+      "film": "Ra.One",
+      "year": 2011,
+      "level": "Medium",
+      "order": 42,
+      "clip_no": 17,
+      "clip": "Chammak Challo.mp4",
+      "singers": "Akon, Hamsika Iyer",
+      "section": "Verse",
+      "lines": [
+        {
+          "cue": "Kaisa sharmaana…",
+          "singer": "Akon",
+          "en": "Why so shy? Come, dance for me"
+        },
+        {
+          "cue": "Aa meri ho le…",
+          "singer": "Akon",
+          "en": "Come, be mine, come, drop the veil"
+        },
+        {
+          "cue": "Aa meri aakhiyon…",
+          "singer": "Akon",
+          "en": "Come, let your eyes meet mine"
+        },
+        {
+          "cue": "Aa tu na nakhre…",
+          "singer": "Akon",
+          "en": "Come, don't play hard to get, come, come, come"
+        }
+      ],
+      "notes": "Added after the original top 40. Sharmaana is to be shy, parda girana is to let the veil fall and nakhre dikhana is to play hard to get. The title line isn't among these lines."
     }
   ]
 }
