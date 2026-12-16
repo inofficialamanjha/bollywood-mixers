@@ -100,6 +100,27 @@ python tools\hooks\build_hooks_html.py
 
 The JSON also keeps English hook lines for the songs without a clip yet (37 captured in all: the demo + 36 of the shortlist). Its `not_captured` list names the shortlist songs with no video yet: Dhoom Machale, Kajra Re, Beedi and Badtameez Dil. When you capture one, add its song entry and take it off that list.
 
+**Host outline.** [`media/Karaoke/Outline.html`](media/Karaoke/Outline.html) is the host's KBC sheet. For each clip it shows:
+
+- the English lines;
+- the four options, A to D;
+- the answer;
+- the two options left after 50:50;
+- the Expert Advice hint, which always names the film.
+
+The data is in `media/Karaoke/kbc-options.json`. Rebuild the page with `python tools\hooks\build_outline_html.py`.
+
+**Reveal clips.** For the answer reveal, `tools\hooks\burn_captions.py` burns each clip's English lines into the video as bottom captions. It writes the result to `game/reveal/` under the same file name; those videos are never committed either.
+
+The timings are in `media/Karaoke/captions.json`. Each song has a list of `[start, end, line]` entries: `start` and `end` are seconds into the clip, and `line` is the 1-based number of the line in that song's `lines`. Parts of a clip that have no English line, such as a title hook or chorus, stay uncaptioned.
+
+```powershell
+python tools\hooks\burn_captions.py              # every song in captions.json
+python tools\hooks\burn_captions.py "Kesariya"   # only the titles given
+```
+
+It needs ffmpeg with libass; the winget build above has it.
+
 ## Repo notes
 
 - `docs/` holds game design docs, such as the song shortlist.
