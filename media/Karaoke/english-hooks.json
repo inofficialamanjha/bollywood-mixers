@@ -72,21 +72,33 @@
       "year": 1973,
       "level": "Medium",
       "order": 2,
+      "clip_no": 9,
+      "clip": "Chura Liya Hai Tumne Jo Dil Ko.mp4",
       "singers": "Asha Bhosle, Mohammed Rafi",
       "section": "Mukhda (opening refrain)",
       "lines": [
         {
-          "cue": "Chura liya hai…",
+          "cue": "Badal ke meri…",
           "singer": "Asha Bhosle",
-          "en": "Now that you've stolen my heart away"
+          "en": "Now that you've changed my life"
         },
         {
-          "cue": "Nazar nahin churaana…",
+          "cue": "Kahin badal na…",
           "singer": "Asha Bhosle",
-          "en": "Don't you steal your eyes away, my love"
+          "en": "Don't you ever change, my love"
+        },
+        {
+          "cue": "Oh le liya dil…",
+          "singer": "Asha Bhosle",
+          "en": "Oh, you took my heart, oh, my heart"
+        },
+        {
+          "cue": "Haaye dil lekar…",
+          "singer": "Asha Bhosle",
+          "en": "Oh, you have my heart, don't toy with me"
         }
       ],
-      "notes": "'Nazar churaana' (to steal one's gaze) means to look away, so the line plays on 'stealing'."
+      "notes": "Badal ke (having changed) and badal na jaana (don't change) play on 'change'. Behlaana means to humor or beguile someone. The title line isn't among these lines."
     },
     {
       "title": "Yeh Dosti",
