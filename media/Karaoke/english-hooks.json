@@ -627,27 +627,35 @@
       "year": 2007,
       "level": "Easy",
       "order": 24,
+      "clip_no": 20,
+      "clip": "Chak De India.mp4",
       "singers": "Sukhwinder Singh, Salim Merchant, Marianne D'Cruz",
-      "section": "Chorus",
+      "section": "Opening verse",
       "lines": [
         {
-          "cue": "O koi to chal…",
+          "cue": "Kuch kariye kuch kariye, nas nas…",
           "singer": "Sukhwinder Singh",
-          "en": "Come on, let's dig in our heels for once"
+          "en": "Do something, do something, every vein in me is boiling"
         },
         {
-          "cue": "Doobe tariye…",
+          "cue": "Haaye kuch kariye…",
           "singer": "Sukhwinder Singh",
-          "en": "Sink or swim, or die trying"
+          "en": "Oh, do something",
+          "x": 3
         },
         {
-          "cue": "O chak de…",
-          "singer": "Sukhwinder Singh & chorus",
-          "en": "Oh, go for it, oh, go for it, India!",
-          "x": 2
+          "cue": "Kuch kariye kuch kariye, bas bas…",
+          "singer": "Sukhwinder Singh",
+          "en": "Do something, do something, enough of the big talk"
+        },
+        {
+          "cue": "Ab kuch kariye…",
+          "singer": "Sukhwinder Singh",
+          "en": "Now do something",
+          "x": 3
         }
       ],
-      "notes": "Chak de (Punjabi) = lift it, i.e. go for it."
+      "notes": "Lines 2 and 4 are each one phrase sung three times. Khole is read as khaule (boils), so nas nas meri khaule means every vein is boiling. Bada bol is big talk. The title line isn't among these lines."
     },
     {
       "title": "Tujh Mein Rab Dikhta Hai",
