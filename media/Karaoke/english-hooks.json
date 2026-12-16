@@ -536,27 +536,33 @@
       "year": 2005,
       "level": "Easy",
       "order": 20,
+      "clip_no": 13,
+      "clip": "Dus Bahane.mp4",
       "singers": "KK, Shaan",
-      "section": "Chorus",
+      "section": "Pre-chorus",
       "lines": [
+        {
+          "cue": "Uski aankhon mein…",
+          "singer": "KK & Shaan",
+          "en": "Words in her eyes, and magic in the words"
+        },
+        {
+          "cue": "Jaadu mein kho…",
+          "singer": "KK & Shaan",
+          "en": "Lost in that magic, I lost control"
+        },
         {
           "cue": "I looked at you…",
           "singer": "KK & Shaan",
-          "en": "I looked at you, you looked at me, and then came trouble"
+          "en": "I looked at you, you looked at me"
         },
         {
-          "cue": "And you became…",
+          "cue": "Aur ho gayi…",
           "singer": "KK & Shaan",
-          "en": "And you became my destiny, you're where I'm headed"
-        },
-        {
-          "cue": "Dus bahaane karke…",
-          "singer": "KK & Shaan",
-          "en": "With ten excuses you stole my heart, stole my heart",
-          "x": 3
+          "en": "And things got difficult"
         }
       ],
-      "notes": "'I looked at you' and 'And you became' are English in the original. Remade as 'Dus Bahane 2.0' in Baaghi 3 (2020)."
+      "notes": "Line 3 is English in the original. Bekaabu means out of control and mushkil means difficult. The title line isn't among these lines."
     },
     {
       "title": "Rang De Basanti",
