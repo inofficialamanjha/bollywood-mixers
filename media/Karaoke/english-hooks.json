@@ -569,27 +569,29 @@
       "year": 2006,
       "level": "Medium",
       "order": 21,
+      "clip_no": 18,
+      "clip": "Rang De Basanti.mp4",
       "singers": "Daler Mehndi, K. S. Chithra",
-      "section": "Chorus",
+      "section": "Opening verse",
       "lines": [
         {
-          "cue": "Aur mohe tu rang…",
+          "cue": "Thodi si dhool…",
           "singer": "Daler Mehndi",
-          "en": "And paint me in spring's saffron, my friend"
+          "en": "A little dust of my earth, of my homeland",
+          "x": 2
         },
         {
-          "cue": "Mohe tu rang de…",
+          "cue": "Thodi si khushboo…",
           "singer": "Daler Mehndi",
-          "en": "Paint me in spring's saffron"
+          "en": "A little scent of the wild, carefree breeze"
         },
         {
-          "cue": "Mohe, mohe tu…",
+          "cue": "Thodi si dhaunkne…",
           "singer": "Daler Mehndi",
-          "en": "Me, oh me, paint me in saffron",
-          "x": 4
+          "en": "A few heaving breaths, thump-thump, thump-thump, thump-thump"
         }
       ],
-      "notes": "Basanti = the yellow-saffron of spring; the phrase echoes the patriotic song 'Mera Rang De Basanti Chola'."
+      "notes": "Line 1 is sung twice. Watan is homeland, bauraai si mast pawan is a wild, carefree breeze and dhak-dhak is a pounding beat. The title line isn't among these lines."
     },
     {
       "title": "Kabhi Alvida Naa Kehna",
