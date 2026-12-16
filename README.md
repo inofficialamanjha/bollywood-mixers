@@ -25,7 +25,8 @@ A house-party game played over LAN. Teams hear a Bollywood song whose **Hindi vo
 - [x] Demo vocal takes: six Indian-accent English takes of the *Kuch Kuch Hota Hai* hook (see [Media prep](#media-prep))
 - [x] Demo translated song: the English line on the *Kuch Kuch Hota Hai* karaoke tune (see [Translated songs](#translated-songs))
 - [ ] Pick the final 20 and their running order
-- [x] English hook lines for all 37 captured songs (the demo + 36 of the shortlist) → [`media/Karaoke/english-hooks.html`](media/Karaoke/english-hooks.html) (see [English hook lines](#english-hook-lines))
+- [x] English hook lines for all 37 captured songs (the demo + 36 of the shortlist), kept as reference in `media/Karaoke/english-hooks.json`
+- [ ] Game clips: a ~20-second clip per song, with the English of its lines on the audience screen → [`media/Karaoke/english-hooks.html`](media/Karaoke/english-hooks.html) (in progress; see [Game clips](#game-clips))
 - [ ] Translated songs for the final 20 (kept locally, never committed)
 - [ ] Game server: teams, rounds, timestamps, countdown
 - [ ] Judging and scoring, including AI suggestions
@@ -79,22 +80,29 @@ python tools\mix\make_translated.py media\lines\kuch-kuch-hota-hai.json --all-ta
 - The English is spoken in rhythm over the tune, not sung.
 - Requirements: ffmpeg with librubberband (`winget install Gyan.FFmpeg`). The script also finds a winget install that isn't on PATH yet, or you can set `FFMPEG`.
 
-### English hook lines
+### Game clips
 
-[`media/Karaoke/english-hooks.html`](media/Karaoke/english-hooks.html) has the hook of every captured song in English, to voice over the original music. Open it in a browser. Each song's card gives:
+The game clips are about 20 seconds each and live in `media/Karaoke/` (video is never committed). While a clip plays, the room watches [`media/Karaoke/english-hooks.html`](media/Karaoke/english-hooks.html), the audience screen. It has one slide per clip, labelled "Song 1", "Song 2" and so on, showing only the English of the lines sung in that clip. It never shows a title, film, singer or Hindi, so it can't give the answer away.
 
-- the English lines in the order they're sung, with ×2 when a line is sung twice;
-- the original singer for each line, so you can pick a matching voice;
-- a cue for each line, the opening Hindi words, for lining it up in the clip.
+- Open the page on the TV and press F11 for full screen.
+- → , Space, Enter or Page Down goes to the next song; ←, Backspace or Page Up goes back; Home goes to the start. Type a song number to jump to it (0 for the start).
+- The ‹ › buttons at the bottom do the same, and a link like `english-hooks.html#song-3` opens that song.
 
-The page has a search box and a copy button for each song.
+**Adding a clip.** In `media/Karaoke/english-hooks.json`, give the song's entry `clip` (the video's file name in `media/Karaoke/`) and `clip_no` (its number on the screen). Make its `lines` exactly the lines sung in the clip, one English line per Hindi line. Each line also keeps a `cue` (its opening Hindi words) and its `singer`; these are never shown. Then rebuild the page:
 
-- The data is in `media/Karaoke/english-hooks.json`. After editing it, rebuild the page with `python tools\hooks\build_hooks_html.py`.
-- Its `not_captured` list names the shortlist songs with no video yet: Dhoom Machale, Kajra Re, Beedi and Badtameez Dil. When you capture one, add its song entry and take it off that list.
+```powershell
+python tools\hooks\build_hooks_html.py
+```
+
+- The build prints which song each number is, as the host's answer key.
+- It warns when a `clip` file is missing and lists the videos in `media/Karaoke/` that have no lines yet.
+- It stops with a message if a `clip_no` is missing or used twice.
+
+The JSON also keeps English hook lines for the songs without a clip yet (37 captured in all: the demo + 36 of the shortlist). Its `not_captured` list names the shortlist songs with no video yet: Dhoom Machale, Kajra Re, Beedi and Badtameez Dil. When you capture one, add its song entry and take it off that list.
 
 ## Repo notes
 
 - `docs/` holds game design docs, such as the song shortlist.
-- `media/lines/` holds the per-song line specs, and `media/Karaoke/` holds the English hook lines. `tools/` holds the media-prep scripts.
+- `media/lines/` holds the per-song line specs. `media/Karaoke/` holds the game clips (never committed) and their English lines. `tools/` holds the media-prep scripts.
 - `.ref/` holds a local copy of *Office Scribble*, used as the reference codebase. It is not tracked because it has its own git repo.
 - Audio is **never committed**: song audio is copyrighted, and vocal takes can be regenerated. `.gitignore` blocks common audio and video formats.

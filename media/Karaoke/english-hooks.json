@@ -611,6 +611,8 @@
       "year": 2009,
       "level": "Medium",
       "order": 26,
+      "clip_no": 2,
+      "clip": "Behti Hawa Sa Tha Woh.mp4",
       "singers": "Shaan, Shantanu Moitra",
       "section": "Chorus",
       "lines": [
@@ -745,28 +747,38 @@
       "year": 2014,
       "level": "Easy",
       "order": 32,
+      "clip_no": 1,
+      "clip": "Abhi Toh Party Shuru Hui Hai.mp4",
       "singers": "Badshah, Aastha Gill",
-      "section": "End of the pre-chorus into the chorus",
+      "section": "Pre-chorus",
       "lines": [
         {
-          "cue": "Ye toh bas shuruaat…",
+          "cue": "Bas aaj ki…",
           "singer": "Aastha Gill",
-          "en": "This is just the beginning",
-          "x": 2
+          "en": "It's only tonight"
         },
         {
-          "cue": "Arre, abhi toh party…",
-          "singer": "Badshah",
-          "en": "Hey, the party has only just begun!",
-          "x": 2
+          "cue": "Kal se wahi…",
+          "singer": "Aastha Gill",
+          "en": "From tomorrow, the same old drama"
         },
         {
-          "cue": "Yeah (ye toh bas…)",
-          "singer": "Aastha Gill (echo)",
-          "en": "Yeah (this is just the beginning)"
+          "cue": "Jee bhar ke…",
+          "singer": "Aastha Gill",
+          "en": "So dance your heart out"
+        },
+        {
+          "cue": "Na ghar waale…",
+          "singer": "Aastha Gill",
+          "en": "No family around"
+        },
+        {
+          "cue": "Na maape…",
+          "singer": "Aastha Gill",
+          "en": "No papa, no mama"
         }
       ],
-      "notes": "'Party' is English in the original. If your clip starts earlier, at Aastha Gill's pre-chorus, the English for its first three lines is: 'It's only tonight, tomorrow the same old drama / So dance your heart out, there's no papa and no mama / We rule this club tonight, so what is there to fear?'"
+      "notes": "Siyapa is Punjabi for fuss or drama; maape means parents. The title line isn't in this clip."
     },
     {
       "title": "Kala Chashma",
@@ -774,21 +786,28 @@
       "year": 2016,
       "level": "Easy",
       "order": 33,
+      "clip_no": 3,
+      "clip": "Kala Chasma.mp4",
       "singers": "Amar Arshi, Badshah, Neha Kakkar",
-      "section": "Chorus",
+      "section": "Badshah's verse",
       "lines": [
         {
-          "cue": "Tenu kaala chashma…",
-          "singer": "Amar Arshi & Neha Kakkar",
-          "en": "Those black shades look so good on you"
+          "cue": "Sadkon pe chale…",
+          "singer": "Badshah",
+          "en": "When you walk down the street, you set the boys' hearts"
         },
         {
-          "cue": "Jachda ae gore…",
-          "singer": "Amar Arshi & Neha Kakkar",
-          "en": "They look so good on your fair face"
+          "cue": "Aag laga de…",
+          "singer": "Badshah",
+          "en": "on fire — baby, fire! You throw fake tantrums"
+        },
+        {
+          "cue": "Jab dekhe tu…",
+          "singer": "Badshah",
+          "en": "when you look at us — you lying liar!"
         }
       ],
-      "notes": "The couplet is sung twice. Kaala chashma = black sunglasses."
+      "notes": "'Baby fire' and 'liar' are English in the original. The verse comes round again with Neha Kakkar's 'Ho mainu' ad-libs. The title line isn't in this clip; kaala chashma means black sunglasses."
     },
     {
       "title": "Channa Mereya",

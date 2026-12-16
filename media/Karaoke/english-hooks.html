@@ -3,557 +3,84 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bollywood Mixers: English hook lines</title>
+<title>Bollywood Mixers: guess the song</title>
 <style>
-:root{--bg:#fff8f0;--card:#fff;--ink:#2b1a12;--muted:#78645a;--line:#f0e0d2;--accent:#c2185b;--chip:#fbe9f0}
-@media (prefers-color-scheme:dark){:root{--bg:#16100d;--card:#211915;--ink:#f6ece4;--muted:#b49e90;--line:#3b2d26;--accent:#ff5c9a;--chip:#3a1f2b}}
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.5 system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-.top{background:linear-gradient(120deg,#6a0f3d,#c2185b 50%,#f57c00);color:#fff;padding:28px 20px 24px}
-.top>div{max-width:980px;margin:0 auto}
-.top h1{margin:0 0 6px;font-size:1.9rem;letter-spacing:.3px}
-.top p{margin:4px 0;max-width:760px;opacity:.95}
-main{max-width:980px;margin:0 auto;padding:0 16px 40px}
-.toolbar{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 0;display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line)}
-.toolbar input{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
-.toolbar span{color:var(--muted);font-size:.9rem;white-space:nowrap}
-.howto{color:var(--muted);font-size:.92rem;margin:14px 0}
-.howto strong{color:var(--ink)}
-nav.index{margin:8px 0 18px}
-nav.index ol{columns:3 230px;column-gap:24px;margin:0;padding-left:2.2em;font-size:.92rem}
-nav.index li{break-inside:avoid;margin:2px 0}
-nav.index li.demo{list-style:none;margin-left:-1.3em}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.songs{display:grid;gap:14px}
-.song{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;scroll-margin-top:72px}
-.song>header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
-.song h2{margin:0;font-size:1.22rem}
-.num{color:var(--accent);margin-right:.1em;font-variant-numeric:tabular-nums}
-.level{font-size:.75rem;font-weight:600;padding:1px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
-.level.easy{color:#2e7d32}.level.medium{color:#e65100}.level.hard{color:#c62828}.level.demo{color:var(--accent)}
-@media (prefers-color-scheme:dark){.level.easy{color:#81c784}.level.medium{color:#ffb74d}.level.hard{color:#ef9a9a}}
-.meta,.section{margin:3px 0;color:var(--muted);font-size:.92rem}
-.section b{color:var(--ink);font-weight:600}
-ol.lines{margin:12px 0 4px;padding-left:1.7em}
-ol.lines li{margin:8px 0;padding-left:.2em}
-ol.lines li::marker{color:var(--muted);font-variant-numeric:tabular-nums}
-.en{display:block;font-size:1.1rem;font-weight:600}
-.rep{display:inline-block;margin-left:.5em;font-size:.75rem;font-weight:700;color:var(--accent);background:var(--chip);border-radius:6px;padding:0 6px;vertical-align:2px}
-.cue{display:block;color:var(--muted);font-size:.86rem}
-.cue q{font-style:italic}
-.notes{margin:12px 0 0;padding-top:8px;border-top:1px dashed var(--line);color:var(--muted);font-size:.88rem}
-.actions{margin-top:10px}
-button.copy{font:inherit;font-size:.85rem;padding:5px 12px;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
-button.copy:hover{background:var(--chip)}
-footer{color:var(--muted);font-size:.85rem;margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
-.empty{color:var(--muted);text-align:center;padding:30px 0}
-@media print{.toolbar,.actions,nav.index,.howto{display:none}.top{background:none;color:#000;padding:0 0 10px}.song{break-inside:avoid;border-color:#ccc}body{background:#fff;color:#000}}
+html,body,main{height:100%}
+body{margin:0;overflow:hidden;color:#fff;font:16px/1.25 system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+background:radial-gradient(circle at 15% 10%,#c2185b 0,transparent 50%),radial-gradient(circle at 90% 95%,#f57c00 0,transparent 45%),#2a0a1c}
+.slide{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:6vh 7vw 13vh}
+.slide[hidden]{display:none}
+.kicker{margin:0 0 4vh;color:#ffd54f;font-size:clamp(1rem,2.4vw,2.2rem);font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.cover h1{margin:0;font-size:clamp(2.6rem,9vw,8rem);line-height:1.05;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.sub{margin:3vh 0 0;font-size:clamp(1rem,2.2vw,1.8rem);opacity:.85}
+.lines p{margin:0 0 .45em;font-size:clamp(1.5rem,min(4.6vw,8vh),5rem);font-weight:700;text-wrap:balance}
+.lines.dense p{font-size:clamp(1.3rem,min(3.8vw,6.6vh),4.2rem)}
+.c{display:inline-block}
+.rep{display:inline-block;margin-left:.35em;padding:0 .3em;border-radius:.25em;background:rgba(255,255,255,.16);color:#ffd54f;font-size:.55em;vertical-align:.25em}
+.controls{position:fixed;left:0;right:0;bottom:3vh;display:flex;justify-content:center;gap:18px;opacity:.3;transition:opacity .2s}
+.controls:hover,.controls:focus-within{opacity:1}
+.controls button{width:2.4em;height:2.4em;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.25);color:#fff;font:inherit;font-size:1.5rem;line-height:1;cursor:pointer}
+.controls button:disabled{opacity:.3;cursor:default}
 </style>
 </head>
 <body>
-<header class="top"><div>
-<h1>Bollywood Mixers: English hook lines</h1>
-<p>The hook of every captured song, translated into English to be voiced over the original music. 37 songs (the demo plus 36 from the shortlist), 107 lines.</p>
-</div></header>
 <main>
-<div class="toolbar"><input id="q" type="search" placeholder="Search by song, film, year, singer or lyric…" aria-label="Search songs"><span id="count" aria-live="polite"></span></div>
-<p class="howto"><strong>How to read a card.</strong> Each numbered line is a faithful English translation of one line of the song's hook, in the order it's sung, and close to its syllable count so it fits the tune. Under it are the original singer (a best guess where voices trade lines; pick a matching voice) and the <strong>cue</strong>: the opening words of the Hindi line it replaces, so you can line it up in the clip. <strong>×2</strong> means the line is sung twice. Songs are in release order; the level is from the shortlist.</p>
-<nav class="index" aria-label="Songs"><ol>
-<li class="demo"><a href="#kuch-kuch-hota-hai">Demo: Kuch Kuch Hota Hai</a> (1998)</li>
-<li value="1"><a href="#mere-sapnon-ki-rani">Mere Sapnon Ki Rani</a> (1969)</li>
-<li value="2"><a href="#chura-liya-hai-tumne-jo-dil-ko">Chura Liya Hai Tumne Jo Dil Ko</a> (1973)</li>
-<li value="3"><a href="#yeh-dosti">Yeh Dosti</a> (1975)</li>
-<li value="4"><a href="#ek-do-teen">Ek Do Teen</a> (1988)</li>
-<li value="5"><a href="#pehla-nasha">Pehla Nasha</a> (1992)</li>
-<li value="6"><a href="#ek-ladki-ko-dekha">Ek Ladki Ko Dekha</a> (1994)</li>
-<li value="7"><a href="#tu-cheez-badi-hai-mast-mast">Tu Cheez Badi Hai Mast Mast</a> (1994)</li>
-<li value="8"><a href="#didi-tera-devar-deewana">Didi Tera Devar Deewana</a> (1994)</li>
-<li value="9"><a href="#tujhe-dekha-to-yeh-jaana-sanam">Tujhe Dekha To Yeh Jaana Sanam</a> (1995)</li>
-<li value="10"><a href="#pardesi-pardesi">Pardesi Pardesi</a> (1996)</li>
-<li value="11"><a href="#dil-to-pagal-hai">Dil To Pagal Hai</a> (1997)</li>
-<li value="12"><a href="#chaiyya-chaiyya">Chaiyya Chaiyya</a> (1998)</li>
-<li value="13"><a href="#kabhi-khushi-kabhie-gham">Kabhi Khushi Kabhie Gham</a> (2001)</li>
-<li value="14"><a href="#dil-chahta-hai">Dil Chahta Hai</a> (2001)</li>
-<li value="15"><a href="#kal-ho-naa-ho">Kal Ho Naa Ho</a> (2003)</li>
-<li value="16"><a href="#main-hoon-na">Main Hoon Na</a> (2004)</li>
-<li value="17"><a href="#mujhse-shaadi-karogi">Mujhse Shaadi Karogi</a> (2004)</li>
-<li value="18"><a href="#dus-bahane">Dus Bahane</a> (2005)</li>
-<li value="19"><a href="#rang-de-basanti">Rang De Basanti</a> (2006)</li>
-<li value="20"><a href="#kabhi-alvida-naa-kehna">Kabhi Alvida Naa Kehna</a> (2006)</li>
-<li value="21"><a href="#chak-de-india">Chak De! India</a> (2007)</li>
-<li value="22"><a href="#tujh-mein-rab-dikhta-hai">Tujh Mein Rab Dikhta Hai</a> (2008)</li>
-<li value="23"><a href="#behti-hawa-sa-tha-woh">Behti Hawa Sa Tha Woh</a> (2009)</li>
-<li value="24"><a href="#munni-badnaam-hui">Munni Badnaam Hui</a> (2010)</li>
-<li value="25"><a href="#sheila-ki-jawani">Sheila Ki Jawani</a> (2010)</li>
-<li value="26"><a href="#tum-hi-ho">Tum Hi Ho</a> (2013)</li>
-<li value="27"><a href="#london-thumakda">London Thumakda</a> (2014)</li>
-<li value="28"><a href="#abhi-toh-party-shuru-hui-hai">Abhi Toh Party Shuru Hui Hai</a> (2014)</li>
-<li value="29"><a href="#kala-chashma">Kala Chashma</a> (2016)</li>
-<li value="30"><a href="#channa-mereya">Channa Mereya</a> (2016)</li>
-<li value="31"><a href="#aankh-marey">Aankh Marey</a> (2018)</li>
-<li value="32"><a href="#tera-ban-jaunga">Tera Ban Jaunga</a> (2019)</li>
-<li value="33"><a href="#raataan-lambiyan">Raataan Lambiyan</a> (2021)</li>
-<li value="34"><a href="#kesariya">Kesariya</a> (2022)</li>
-<li value="35"><a href="#what-jhumka">What Jhumka?</a> (2023)</li>
-<li value="36"><a href="#tauba-tauba">Tauba Tauba</a> (2024)</li>
-</ol></nav>
-<section class="songs">
-<article class="song" id="kuch-kuch-hota-hai" data-search="kuch kuch hota hai kuch kuch hota hai 1998 udit narayan, alka yagnik demo you came so close… you smiled just like this… who knows what dreams you&#x27;ve shown to me now my heart can neither wake nor sleep what do i do? oh, something… something happens tum paas aaye… tumne na jaane… ab to mera dil… kya karoon haaye…">
-<header><h2><span class="num">Demo</span> Kuch Kuch Hota Hai</h2><span class="level demo">Demo</span></header>
-<p class="meta">Kuch Kuch Hota Hai (1998) · Udit Narayan, Alka Yagnik</p>
-<p class="section"><b>Hook:</b> Mukhda (opening refrain)</p>
-<ol class="lines">
-<li data-copy="You came so close… you smiled just like this…"><span class="en" lang="en">You came so close… you smiled just like this…</span><span class="cue">Udit Narayan · cue <q lang="hi-Latn">Tum paas aaye…</q></span></li>
-<li data-copy="Who knows what dreams you&#x27;ve shown to me"><span class="en" lang="en">Who knows what dreams you&#x27;ve shown to me</span><span class="cue">Udit Narayan · cue <q lang="hi-Latn">Tumne na jaane…</q></span></li>
-<li data-copy="Now my heart can neither wake nor sleep"><span class="en" lang="en">Now my heart can neither wake nor sleep</span><span class="cue">Udit Narayan · cue <q lang="hi-Latn">Ab to mera dil…</q></span></li>
-<li data-copy="What do I do? Oh, something… something happens"><span class="en" lang="en">What do I do? Oh, something… something happens</span><span class="cue">Udit Narayan · cue <q lang="hi-Latn">Kya karoon haaye…</q></span></li>
-</ol>
-<p class="notes">Alka Yagnik then sings the same lines. The title literally means &#x27;something, something happens&#x27;.</p>
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of Kuch Kuch Hota Hai">Copy English lines</button></div>
-</article>
-<article class="song" id="mere-sapnon-ki-rani" data-search="mere sapnon ki rani aradhana 1969 kishore kumar easy queen of my dreams, when will you come? the heady season&#x27;s here, when will you come? my life is slipping by, when will you come? mere sapnon ki raani… aayi rut mastaani… beeti jaaye zindagaani…">
-<header><h2><span class="num">1.</span> Mere Sapnon Ki Rani</h2><span class="level easy">Easy</span></header>
-<p class="meta">Aradhana (1969) · Kishore Kumar</p>
-<p class="section"><b>Hook:</b> Mukhda (opening refrain)</p>
-<ol class="lines">
-<li data-copy="Queen of my dreams, when will you come?"><span class="en" lang="en">Queen of my dreams, when will you come?</span><span class="cue">Kishore Kumar · cue <q lang="hi-Latn">Mere sapnon ki raani…</q></span></li>
-<li data-copy="The heady season&#x27;s here, when will you come?"><span class="en" lang="en">The heady season&#x27;s here, when will you come?</span><span class="cue">Kishore Kumar · cue <q lang="hi-Latn">Aayi rut mastaani…</q></span></li>
-<li data-copy="My life is slipping by, when will you come?"><span class="en" lang="en">My life is slipping by, when will you come?</span><span class="cue">Kishore Kumar · cue <q lang="hi-Latn">Beeti jaaye zindagaani…</q></span></li>
-</ol>
-
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of Mere Sapnon Ki Rani">Copy English lines</button></div>
-</article>
-<article class="song" id="chura-liya-hai-tumne-jo-dil-ko" data-search="chura liya hai tumne jo dil ko yaadon ki baaraat 1973 asha bhosle, mohammed rafi medium now that you&#x27;ve stolen my heart away don&#x27;t you steal your eyes away, my love chura liya hai… nazar nahin churaana…">
-<header><h2><span class="num">2.</span> Chura Liya Hai Tumne Jo Dil Ko</h2><span class="level medium">Medium</span></header>
-<p class="meta">Yaadon Ki Baaraat (1973) · Asha Bhosle, Mohammed Rafi</p>
-<p class="section"><b>Hook:</b> Mukhda (opening refrain)</p>
-<ol class="lines">
-<li data-copy="Now that you&#x27;ve stolen my heart away"><span class="en" lang="en">Now that you&#x27;ve stolen my heart away</span><span class="cue">Asha Bhosle · cue <q lang="hi-Latn">Chura liya hai…</q></span></li>
-<li data-copy="Don&#x27;t you steal your eyes away, my love"><span class="en" lang="en">Don&#x27;t you steal your eyes away, my love</span><span class="cue">Asha Bhosle · cue <q lang="hi-Latn">Nazar nahin churaana…</q></span></li>
-</ol>
-<p class="notes">&#x27;Nazar churaana&#x27; (to steal one&#x27;s gaze) means to look away, so the line plays on &#x27;stealing&#x27;.</p>
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of Chura Liya Hai Tumne Jo Dil Ko">Copy English lines</button></div>
-</article>
-<article class="song" id="yeh-dosti" data-search="yeh dosti sholay 1975 kishore kumar, manna dey easy this friendship we will never break we&#x27;d sooner breathe our last, but we&#x27;ll never leave your side yeh dosti hum… todenge dam magar… tera saath na…">
-<header><h2><span class="num">3.</span> Yeh Dosti</h2><span class="level easy">Easy</span></header>
-<p class="meta">Sholay (1975) · Kishore Kumar, Manna Dey</p>
-<p class="section"><b>Hook:</b> Mukhda (opening refrain)</p>
-<ol class="lines">
-<li data-copy="This friendship we will never break"><span class="en" lang="en">This friendship we will never break</span><span class="cue">Kishore Kumar &amp; Manna Dey · cue <q lang="hi-Latn">Yeh dosti hum…</q></span></li>
-<li data-copy="We&#x27;d sooner breathe our last, but"><span class="en" lang="en">We&#x27;d sooner breathe our last, but</span><span class="cue">Kishore Kumar &amp; Manna Dey · cue <q lang="hi-Latn">Todenge dam magar…</q></span></li>
-<li data-copy="We&#x27;ll never leave your side"><span class="en" lang="en">We&#x27;ll never leave your side</span><span class="cue">Kishore Kumar &amp; Manna Dey · cue <q lang="hi-Latn">Tera saath na…</q></span></li>
-</ol>
-<p class="notes">&#x27;Dam todna&#x27; (to break one&#x27;s breath) means to die, so line 2 plays on &#x27;breaking&#x27;.</p>
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of Yeh Dosti">Copy English lines</button></div>
-</article>
-<article class="song" id="ek-do-teen" data-search="ek do teen tezaab 1988 alka yagnik easy one, two, three, four, five, six, seven eight, nine, ten, eleven, twelve, thirteen for you, for you, i count the days and wait come, my love, the spring is here ek do teen chaar… aath nau das… tera karoon, tera karoon… aaja piya aayi…">
-<header><h2><span class="num">4.</span> Ek Do Teen</h2><span class="level easy">Easy</span></header>
-<p class="meta">Tezaab (1988) · Alka Yagnik</p>
-<p class="section"><b>Hook:</b> Counting chorus</p>
-<ol class="lines">
-<li data-copy="One, two, three, four, five, six, seven"><span class="en" lang="en">One, two, three, four, five, six, seven</span><span class="cue">Alka Yagnik · cue <q lang="hi-Latn">Ek do teen chaar…</q></span></li>
-<li data-copy="Eight, nine, ten, eleven, twelve, thirteen"><span class="en" lang="en">Eight, nine, ten, eleven, twelve, thirteen</span><span class="cue">Alka Yagnik · cue <q lang="hi-Latn">Aath nau das…</q></span></li>
-<li data-copy="For you, for you, I count the days and wait"><span class="en" lang="en">For you, for you, I count the days and wait</span><span class="cue">Alka Yagnik · cue <q lang="hi-Latn">Tera karoon, tera karoon…</q></span></li>
-<li data-copy="Come, my love, the spring is here"><span class="en" lang="en">Come, my love, the spring is here</span><span class="cue">Alka Yagnik · cue <q lang="hi-Latn">Aaja piya aayi…</q></span></li>
-</ol>
-<p class="notes">Lines 3–4 are sung twice. The count stops at terah (13), which rolls into tera (yours).</p>
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of Ek Do Teen">Copy English lines</button></div>
-</article>
-<article class="song" id="pehla-nasha" data-search="pehla nasha jo jeeta wohi sikandar 1992 udit narayan, sadhana sargam medium first intoxication, first sweet haze it&#x27;s a new love, a new kind of wait what do i do with the state i&#x27;m in? o restless heart, you tell me pehla nasha… naya pyaar hai… kar loon main kya…">
-<header><h2><span class="num">5.</span> Pehla Nasha</h2><span class="level medium">Medium</span></header>
-<p class="meta">Jo Jeeta Wohi Sikandar (1992) · Udit Narayan, Sadhana Sargam</p>
-<p class="section"><b>Hook:</b> Mukhda (opening refrain)</p>
-<ol class="lines">
-<li data-copy="First intoxication, first sweet haze"><span class="en" lang="en">First intoxication, first sweet haze</span><span class="cue">Udit Narayan · cue <q lang="hi-Latn">Pehla nasha…</q></span></li>
-<li data-copy="It&#x27;s a new love, a new kind of wait"><span class="en" lang="en">It&#x27;s a new love, a new kind of wait</span><span class="cue">Udit Narayan · cue <q lang="hi-Latn">Naya pyaar hai…</q></span></li>
-<li data-copy="What do I do with the state I&#x27;m in? O restless heart, you tell me"><span class="en" lang="en">What do I do with the state I&#x27;m in? O restless heart, you tell me</span><span class="cue">Udit Narayan · cue <q lang="hi-Latn">Kar loon main kya…</q></span></li>
-</ol>
-
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of Pehla Nasha">Copy English lines</button></div>
-</article>
-<article class="song" id="ek-ladki-ko-dekha" data-search="ek ladki ko dekha 1942: a love story 1994 kumar sanu medium i saw a girl, and this is how it felt like a rose in bloom like a poet&#x27;s dream ek ladki ko dekha… jaise khilta gulaab… jaise shaayar ka…">
-<header><h2><span class="num">6.</span> Ek Ladki Ko Dekha</h2><span class="level medium">Medium</span></header>
-<p class="meta">1942: A Love Story (1994) · Kumar Sanu</p>
-<p class="section"><b>Hook:</b> Mukhda (opening refrain)</p>
-<ol class="lines">
-<li data-copy="I saw a girl, and this is how it felt"><span class="en" lang="en">I saw a girl, and this is how it felt</span><span class="cue">Kumar Sanu · cue <q lang="hi-Latn">Ek ladki ko dekha…</q></span></li>
-<li data-copy="Like a rose in bloom"><span class="en" lang="en">Like a rose in bloom</span><span class="cue">Kumar Sanu · cue <q lang="hi-Latn">Jaise khilta gulaab…</q></span></li>
-<li data-copy="Like a poet&#x27;s dream"><span class="en" lang="en">Like a poet&#x27;s dream</span><span class="cue">Kumar Sanu · cue <q lang="hi-Latn">Jaise shaayar ka…</q></span></li>
-</ol>
-
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of Ek Ladki Ko Dekha">Copy English lines</button></div>
-</article>
-<article class="song" id="tu-cheez-badi-hai-mast-mast" data-search="tu cheez badi hai mast mast mohra 1994 udit narayan, kavita krishnamurthy easy you&#x27;re such a wild, wild thing, you&#x27;re such a wild thing you&#x27;re not aware, aware at all and on top of that, your youth&#x27;s in full flow, flow tu cheez badi hai… nahin tujhko koi… uspar joban ka…">
-<header><h2><span class="num">7.</span> Tu Cheez Badi Hai Mast Mast</h2><span class="level easy">Easy</span></header>
-<p class="meta">Mohra (1994) · Udit Narayan, Kavita Krishnamurthy</p>
-<p class="section"><b>Hook:</b> Chorus</p>
-<ol class="lines">
-<li data-copy="You&#x27;re such a wild, wild thing, you&#x27;re such a wild thing (x2)"><span class="en" lang="en">You&#x27;re such a wild, wild thing, you&#x27;re such a wild thing<span class="rep" title="sung 2 times">×2</span></span><span class="cue">Udit Narayan · cue <q lang="hi-Latn">Tu cheez badi hai…</q></span></li>
-<li data-copy="You&#x27;re not aware, aware at all (x2)"><span class="en" lang="en">You&#x27;re not aware, aware at all<span class="rep" title="sung 2 times">×2</span></span><span class="cue">Udit Narayan · cue <q lang="hi-Latn">Nahin tujhko koi…</q></span></li>
-<li data-copy="And on top of that, your youth&#x27;s in full flow, flow"><span class="en" lang="en">And on top of that, your youth&#x27;s in full flow, flow</span><span class="cue">Udit Narayan · cue <q lang="hi-Latn">Uspar joban ka…</q></span></li>
-</ol>
-<p class="notes">The tune is based on Nusrat Fateh Ali Khan&#x27;s &#x27;Dam Mast Qalandar&#x27;, so expect that as a reference.</p>
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of Tu Cheez Badi Hai Mast Mast">Copy English lines</button></div>
-</article>
-<article class="song" id="didi-tera-devar-deewana" data-search="didi tera devar deewana hum aapke hain koun..! 1994 lata mangeshkar, s. p. balasubrahmanyam easy sister, your brother-in-law&#x27;s gone crazy oh lord, he&#x27;s out there baiting the girls didi tera devar… haaye ram kudiyon…">
-<header><h2><span class="num">8.</span> Didi Tera Devar Deewana</h2><span class="level easy">Easy</span></header>
-<p class="meta">Hum Aapke Hain Koun..! (1994) · Lata Mangeshkar, S. P. Balasubrahmanyam</p>
-<p class="section"><b>Hook:</b> Chorus</p>
-<ol class="lines">
-<li data-copy="Sister, your brother-in-law&#x27;s gone crazy"><span class="en" lang="en">Sister, your brother-in-law&#x27;s gone crazy</span><span class="cue">Lata Mangeshkar · cue <q lang="hi-Latn">Didi tera devar…</q></span></li>
-<li data-copy="Oh Lord, he&#x27;s out there baiting the girls"><span class="en" lang="en">Oh Lord, he&#x27;s out there baiting the girls</span><span class="cue">Lata Mangeshkar · cue <q lang="hi-Latn">Haaye Ram kudiyon…</q></span></li>
-</ol>
-<p class="notes">The couplet is sung twice. Devar = husband&#x27;s younger brother; &#x27;daana daalna&#x27; (to scatter grain) = to bait or flirt.</p>
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of Didi Tera Devar Deewana">Copy English lines</button></div>
-</article>
-<article class="song" id="tujhe-dekha-to-yeh-jaana-sanam" data-search="tujhe dekha to yeh jaana sanam dilwale dulhania le jayenge 1995 kumar sanu, lata mangeshkar easy when i saw you, that&#x27;s when i knew, my love that love is a madness, my love tujhe dekha to… pyaar hota hai…">
-<header><h2><span class="num">9.</span> Tujhe Dekha To Yeh Jaana Sanam</h2><span class="level easy">Easy</span></header>
-<p class="meta">Dilwale Dulhania Le Jayenge (1995) · Kumar Sanu, Lata Mangeshkar</p>
-<p class="section"><b>Hook:</b> Mukhda (opening refrain)</p>
-<ol class="lines">
-<li data-copy="When I saw you, that&#x27;s when I knew, my love"><span class="en" lang="en">When I saw you, that&#x27;s when I knew, my love</span><span class="cue">Kumar Sanu · cue <q lang="hi-Latn">Tujhe dekha to…</q></span></li>
-<li data-copy="That love is a madness, my love"><span class="en" lang="en">That love is a madness, my love</span><span class="cue">Kumar Sanu · cue <q lang="hi-Latn">Pyaar hota hai…</q></span></li>
-</ol>
-
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of Tujhe Dekha To Yeh Jaana Sanam">Copy English lines</button></div>
-</article>
-<article class="song" id="pardesi-pardesi" data-search="pardesi pardesi raja hindustani 1996 udit narayan, alka yagnik, sapna awasthi easy stranger, o stranger, please don&#x27;t go leaving me behind, leaving me behind pardesi pardesi jaana… mujhe chhod ke…">
-<header><h2><span class="num">10.</span> Pardesi Pardesi</h2><span class="level easy">Easy</span></header>
-<p class="meta">Raja Hindustani (1996) · Udit Narayan, Alka Yagnik, Sapna Awasthi</p>
-<p class="section"><b>Hook:</b> Chorus</p>
-<ol class="lines">
-<li data-copy="Stranger, O stranger, please don&#x27;t go"><span class="en" lang="en">Stranger, O stranger, please don&#x27;t go</span><span class="cue">Udit Narayan, Alka Yagnik or Sapna Awasthi · cue <q lang="hi-Latn">Pardesi pardesi jaana…</q></span></li>
-<li data-copy="Leaving me behind, leaving me behind"><span class="en" lang="en">Leaving me behind, leaving me behind</span><span class="cue">Udit Narayan, Alka Yagnik or Sapna Awasthi · cue <q lang="hi-Latn">Mujhe chhod ke…</q></span></li>
-</ol>
-<p class="notes">The three singers trade these lines, so match the voice in your clip. Pardesi = stranger, someone from far away.</p>
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of Pardesi Pardesi">Copy English lines</button></div>
-</article>
-<article class="song" id="dil-to-pagal-hai" data-search="dil to pagal hai dil to pagal hai 1997 lata mangeshkar, udit narayan easy it&#x27;s the one that makes you laugh, the one that makes you cry the heart is crazy, the heart is mad hansaata hai yahi… dil to pagal hai…">
-<header><h2><span class="num">11.</span> Dil To Pagal Hai</h2><span class="level easy">Easy</span></header>
-<p class="meta">Dil To Pagal Hai (1997) · Lata Mangeshkar, Udit Narayan</p>
-<p class="section"><b>Hook:</b> Chorus</p>
-<ol class="lines">
-<li data-copy="It&#x27;s the one that makes you laugh, the one that makes you cry"><span class="en" lang="en">It&#x27;s the one that makes you laugh, the one that makes you cry</span><span class="cue">Lata Mangeshkar &amp; Udit Narayan · cue <q lang="hi-Latn">Hansaata hai yahi…</q></span></li>
-<li data-copy="The heart is crazy, the heart is mad (x2)"><span class="en" lang="en">The heart is crazy, the heart is mad<span class="rep" title="sung 2 times">×2</span></span><span class="cue">Lata Mangeshkar &amp; Udit Narayan · cue <q lang="hi-Latn">Dil to pagal hai…</q></span></li>
-</ol>
-<p class="notes">After the &#x27;tu ru ru&#x27; vocalise, the song opens straight into line 2, sung twice.</p>
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of Dil To Pagal Hai">Copy English lines</button></div>
-</article>
-<article class="song" id="chaiyya-chaiyya" data-search="chaiyya chaiyya dil se.. 1998 sukhwinder singh, sapna awasthi hard those whose heads are shaded by love will find paradise beneath their feet walk in the shade, the shade, the shade, the shade jinke sar ho… paaon ke neeche… chal chaiyya chaiyya…">
-<header><h2><span class="num">12.</span> Chaiyya Chaiyya</h2><span class="level hard">Hard</span></header>
-<p class="meta">Dil Se.. (1998) · Sukhwinder Singh, Sapna Awasthi</p>
-<p class="section"><b>Hook:</b> Refrain and chorus</p>
-<ol class="lines">
-<li data-copy="Those whose heads are shaded by love"><span class="en" lang="en">Those whose heads are shaded by love</span><span class="cue">Sukhwinder Singh · cue <q lang="hi-Latn">Jinke sar ho…</q></span></li>
-<li data-copy="Will find paradise beneath their feet"><span class="en" lang="en">Will find paradise beneath their feet</span><span class="cue">Sukhwinder Singh · cue <q lang="hi-Latn">Paaon ke neeche…</q></span></li>
-<li data-copy="Walk in the shade, the shade, the shade, the shade (x2)"><span class="en" lang="en">Walk in the shade, the shade, the shade, the shade<span class="rep" title="sung 2 times">×2</span></span><span class="cue">Sukhwinder Singh &amp; chorus · cue <q lang="hi-Latn">Chal chaiyya chaiyya…</q></span></li>
-</ol>
-<p class="notes">Chaiyya = shade.</p>
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of Chaiyya Chaiyya">Copy English lines</button></div>
-</article>
-<article class="song" id="kabhi-khushi-kabhie-gham" data-search="kabhi khushi kabhie gham kabhi khushi kabhie gham... 2001 lata mangeshkar easy sometimes joy, sometimes sorrow we will never be apart sometimes joy, sometimes sorrow kabhi khushi kabhie… na judaa honge… kabhi khushi kabhie…">
-<header><h2><span class="num">13.</span> Kabhi Khushi Kabhie Gham</h2><span class="level easy">Easy</span></header>
-<p class="meta">Kabhi Khushi Kabhie Gham... (2001) · Lata Mangeshkar</p>
-<p class="section"><b>Hook:</b> Chorus</p>
-<ol class="lines">
-<li data-copy="Sometimes joy, sometimes sorrow"><span class="en" lang="en">Sometimes joy, sometimes sorrow</span><span class="cue">Lata Mangeshkar · cue <q lang="hi-Latn">Kabhi khushi kabhie…</q></span></li>
-<li data-copy="We will never be apart"><span class="en" lang="en">We will never be apart</span><span class="cue">Lata Mangeshkar · cue <q lang="hi-Latn">Na judaa honge…</q></span></li>
-<li data-copy="Sometimes joy, sometimes sorrow"><span class="en" lang="en">Sometimes joy, sometimes sorrow</span><span class="cue">Lata Mangeshkar · cue <q lang="hi-Latn">Kabhi khushi kabhie…</q></span></li>
-</ol>
-
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of Kabhi Khushi Kabhie Gham">Copy English lines</button></div>
-</article>
-<article class="song" id="dil-chahta-hai" data-search="dil chahta hai dil chahta hai 2001 shankar mahadevan medium the heart wants these shining days to never end the heart wants us never to be without our friends dil chahta hai, kabhi… dil chahta hai, hum…">
-<header><h2><span class="num">14.</span> Dil Chahta Hai</h2><span class="level medium">Medium</span></header>
-<p class="meta">Dil Chahta Hai (2001) · Shankar Mahadevan</p>
-<p class="section"><b>Hook:</b> Chorus</p>
-<ol class="lines">
-<li data-copy="The heart wants these shining days to never end"><span class="en" lang="en">The heart wants these shining days to never end</span><span class="cue">Shankar Mahadevan · cue <q lang="hi-Latn">Dil chahta hai, kabhi…</q></span></li>
-<li data-copy="The heart wants us never to be without our friends"><span class="en" lang="en">The heart wants us never to be without our friends</span><span class="cue">Shankar Mahadevan · cue <q lang="hi-Latn">Dil chahta hai, hum…</q></span></li>
-</ol>
-
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of Dil Chahta Hai">Copy English lines</button></div>
-</article>
-<article class="song" id="kal-ho-naa-ho" data-search="kal ho naa ho kal ho naa ho 2003 sonu nigam easy every moment, life keeps changing its face sometimes it&#x27;s shade, sometimes sunshine, this life live every moment here to the full this moment is here; tomorrow may not be har ghadi badal… chhaon hai kabhi… har pal yahaan… jo hai sama…">
-<header><h2><span class="num">15.</span> Kal Ho Naa Ho</h2><span class="level easy">Easy</span></header>
-<p class="meta">Kal Ho Naa Ho (2003) · Sonu Nigam</p>
-<p class="section"><b>Hook:</b> Mukhda (opening refrain)</p>
-<ol class="lines">
-<li data-copy="Every moment, life keeps changing its face"><span class="en" lang="en">Every moment, life keeps changing its face</span><span class="cue">Sonu Nigam · cue <q lang="hi-Latn">Har ghadi badal…</q></span></li>
-<li data-copy="Sometimes it&#x27;s shade, sometimes sunshine, this life"><span class="en" lang="en">Sometimes it&#x27;s shade, sometimes sunshine, this life</span><span class="cue">Sonu Nigam · cue <q lang="hi-Latn">Chhaon hai kabhi…</q></span></li>
-<li data-copy="Live every moment here to the full"><span class="en" lang="en">Live every moment here to the full</span><span class="cue">Sonu Nigam · cue <q lang="hi-Latn">Har pal yahaan…</q></span></li>
-<li data-copy="This moment is here; tomorrow may not be"><span class="en" lang="en">This moment is here; tomorrow may not be</span><span class="cue">Sonu Nigam · cue <q lang="hi-Latn">Jo hai sama…</q></span></li>
-</ol>
-
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of Kal Ho Naa Ho">Copy English lines</button></div>
-</article>
-<article class="song" id="main-hoon-na" data-search="main hoon na main hoon na 2004 sonu nigam, shreya ghoshal easy who is it you&#x27;re waiting for? i&#x27;m here, aren&#x27;t i? just look this way once; i&#x27;m here, aren&#x27;t i? kiska hai ye… dekh lo idhar…">
-<header><h2><span class="num">16.</span> Main Hoon Na</h2><span class="level easy">Easy</span></header>
-<p class="meta">Main Hoon Na (2004) · Sonu Nigam, Shreya Ghoshal</p>
-<p class="section"><b>Hook:</b> Chorus</p>
-<ol class="lines">
-<li data-copy="Who is it you&#x27;re waiting for? I&#x27;m here, aren&#x27;t I?"><span class="en" lang="en">Who is it you&#x27;re waiting for? I&#x27;m here, aren&#x27;t I?</span><span class="cue">Sonu Nigam · cue <q lang="hi-Latn">Kiska hai ye…</q></span></li>
-<li data-copy="Just look this way once; I&#x27;m here, aren&#x27;t I?"><span class="en" lang="en">Just look this way once; I&#x27;m here, aren&#x27;t I?</span><span class="cue">Sonu Nigam · cue <q lang="hi-Latn">Dekh lo idhar…</q></span></li>
-</ol>
-
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of Main Hoon Na">Copy English lines</button></div>
-</article>
-<article class="song" id="mujhse-shaadi-karogi" data-search="mujhse shaadi karogi mujhse shaadi karogi 2004 sonu nigam, udit narayan, sunidhi chauhan easy how long will you hide your youth, my queen? how long will you tease us bachelors, my queen? someday you&#x27;ll be somebody&#x27;s bride will you marry me? kab tak jawaani… kanwaaron ko kitna… kabhi to kisi ki… mujhse shaadi karogi…">
-<header><h2><span class="num">17.</span> Mujhse Shaadi Karogi</h2><span class="level easy">Easy</span></header>
-<p class="meta">Mujhse Shaadi Karogi (2004) · Sonu Nigam, Udit Narayan, Sunidhi Chauhan</p>
-<p class="section"><b>Hook:</b> Chorus</p>
-<ol class="lines">
-<li data-copy="How long will you hide your youth, my queen?"><span class="en" lang="en">How long will you hide your youth, my queen?</span><span class="cue">Sonu Nigam &amp; Udit Narayan · cue <q lang="hi-Latn">Kab tak jawaani…</q></span></li>
-<li data-copy="How long will you tease us bachelors, my queen?"><span class="en" lang="en">How long will you tease us bachelors, my queen?</span><span class="cue">Sonu Nigam &amp; Udit Narayan · cue <q lang="hi-Latn">Kanwaaron ko kitna…</q></span></li>
-<li data-copy="Someday you&#x27;ll be somebody&#x27;s bride"><span class="en" lang="en">Someday you&#x27;ll be somebody&#x27;s bride</span><span class="cue">Sonu Nigam &amp; Udit Narayan · cue <q lang="hi-Latn">Kabhi to kisi ki…</q></span></li>
-<li data-copy="Will you marry me?"><span class="en" lang="en">Will you marry me?</span><span class="cue">Sonu Nigam &amp; Udit Narayan · cue <q lang="hi-Latn">Mujhse shaadi karogi…</q></span></li>
-</ol>
-
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of Mujhse Shaadi Karogi">Copy English lines</button></div>
-</article>
-<article class="song" id="dus-bahane" data-search="dus bahane dus 2005 kk, shaan easy i looked at you, you looked at me, and then came trouble and you became my destiny, you&#x27;re where i&#x27;m headed with ten excuses you stole my heart, stole my heart i looked at you… and you became… dus bahaane karke…">
-<header><h2><span class="num">18.</span> Dus Bahane</h2><span class="level easy">Easy</span></header>
-<p class="meta">Dus (2005) · KK, Shaan</p>
-<p class="section"><b>Hook:</b> Chorus</p>
-<ol class="lines">
-<li data-copy="I looked at you, you looked at me, and then came trouble"><span class="en" lang="en">I looked at you, you looked at me, and then came trouble</span><span class="cue">KK &amp; Shaan · cue <q lang="hi-Latn">I looked at you…</q></span></li>
-<li data-copy="And you became my destiny, you&#x27;re where I&#x27;m headed"><span class="en" lang="en">And you became my destiny, you&#x27;re where I&#x27;m headed</span><span class="cue">KK &amp; Shaan · cue <q lang="hi-Latn">And you became…</q></span></li>
-<li data-copy="With ten excuses you stole my heart, stole my heart (x3)"><span class="en" lang="en">With ten excuses you stole my heart, stole my heart<span class="rep" title="sung 3 times">×3</span></span><span class="cue">KK &amp; Shaan · cue <q lang="hi-Latn">Dus bahaane karke…</q></span></li>
-</ol>
-<p class="notes">&#x27;I looked at you&#x27; and &#x27;And you became&#x27; are English in the original. Remade as &#x27;Dus Bahane 2.0&#x27; in Baaghi 3 (2020).</p>
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of Dus Bahane">Copy English lines</button></div>
-</article>
-<article class="song" id="rang-de-basanti" data-search="rang de basanti rang de basanti 2006 daler mehndi, k. s. chithra medium and paint me in spring&#x27;s saffron, my friend paint me in spring&#x27;s saffron me, oh me, paint me in saffron aur mohe tu rang… mohe tu rang de… mohe, mohe tu…">
-<header><h2><span class="num">19.</span> Rang De Basanti</h2><span class="level medium">Medium</span></header>
-<p class="meta">Rang De Basanti (2006) · Daler Mehndi, K. S. Chithra</p>
-<p class="section"><b>Hook:</b> Chorus</p>
-<ol class="lines">
-<li data-copy="And paint me in spring&#x27;s saffron, my friend"><span class="en" lang="en">And paint me in spring&#x27;s saffron, my friend</span><span class="cue">Daler Mehndi · cue <q lang="hi-Latn">Aur mohe tu rang…</q></span></li>
-<li data-copy="Paint me in spring&#x27;s saffron"><span class="en" lang="en">Paint me in spring&#x27;s saffron</span><span class="cue">Daler Mehndi · cue <q lang="hi-Latn">Mohe tu rang de…</q></span></li>
-<li data-copy="Me, oh me, paint me in saffron (x4)"><span class="en" lang="en">Me, oh me, paint me in saffron<span class="rep" title="sung 4 times">×4</span></span><span class="cue">Daler Mehndi · cue <q lang="hi-Latn">Mohe, mohe tu…</q></span></li>
-</ol>
-<p class="notes">Basanti = the yellow-saffron of spring; the phrase echoes the patriotic song &#x27;Mera Rang De Basanti Chola&#x27;.</p>
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of Rang De Basanti">Copy English lines</button></div>
-</article>
-<article class="song" id="kabhi-alvida-naa-kehna" data-search="kabhi alvida naa kehna kabhi alvida naa kehna 2006 sonu nigam, alka yagnik medium our two roads are drifting apart even far from me, live on in my memories never say goodbye ho raha hai judaa… door jaake bhi… kabhi alvida…">
-<header><h2><span class="num">20.</span> Kabhi Alvida Naa Kehna</h2><span class="level medium">Medium</span></header>
-<p class="meta">Kabhi Alvida Naa Kehna (2006) · Sonu Nigam, Alka Yagnik</p>
-<p class="section"><b>Hook:</b> Chorus</p>
-<ol class="lines">
-<li data-copy="Our two roads are drifting apart"><span class="en" lang="en">Our two roads are drifting apart</span><span class="cue">Sonu Nigam &amp; Alka Yagnik · cue <q lang="hi-Latn">Ho raha hai judaa…</q></span></li>
-<li data-copy="Even far from me, live on in my memories"><span class="en" lang="en">Even far from me, live on in my memories</span><span class="cue">Sonu Nigam &amp; Alka Yagnik · cue <q lang="hi-Latn">Door jaake bhi…</q></span></li>
-<li data-copy="Never say goodbye (x2)"><span class="en" lang="en">Never say goodbye<span class="rep" title="sung 2 times">×2</span></span><span class="cue">Sonu Nigam &amp; Alka Yagnik · cue <q lang="hi-Latn">Kabhi alvida…</q></span></li>
-</ol>
-<p class="notes">Not to be confused with Kishore Kumar&#x27;s &#x27;Chalte Chalte&#x27; (1976), which also says &#x27;never say goodbye&#x27;.</p>
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of Kabhi Alvida Naa Kehna">Copy English lines</button></div>
-</article>
-<article class="song" id="chak-de-india" data-search="chak de! india chak de! india 2007 sukhwinder singh, salim merchant, marianne d&#x27;cruz easy come on, let&#x27;s dig in our heels for once sink or swim, or die trying oh, go for it, oh, go for it, india! o koi to chal… doobe tariye… o chak de…">
-<header><h2><span class="num">21.</span> Chak De! India</h2><span class="level easy">Easy</span></header>
-<p class="meta">Chak De! India (2007) · Sukhwinder Singh, Salim Merchant, Marianne D&#x27;Cruz</p>
-<p class="section"><b>Hook:</b> Chorus</p>
-<ol class="lines">
-<li data-copy="Come on, let&#x27;s dig in our heels for once"><span class="en" lang="en">Come on, let&#x27;s dig in our heels for once</span><span class="cue">Sukhwinder Singh · cue <q lang="hi-Latn">O koi to chal…</q></span></li>
-<li data-copy="Sink or swim, or die trying"><span class="en" lang="en">Sink or swim, or die trying</span><span class="cue">Sukhwinder Singh · cue <q lang="hi-Latn">Doobe tariye…</q></span></li>
-<li data-copy="Oh, go for it, oh, go for it, India! (x2)"><span class="en" lang="en">Oh, go for it, oh, go for it, India!<span class="rep" title="sung 2 times">×2</span></span><span class="cue">Sukhwinder Singh &amp; chorus · cue <q lang="hi-Latn">O chak de…</q></span></li>
-</ol>
-<p class="notes">Chak de (Punjabi) = lift it, i.e. go for it.</p>
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of Chak De! India">Copy English lines</button></div>
-</article>
-<article class="song" id="tujh-mein-rab-dikhta-hai" data-search="tujh mein rab dikhta hai rab ne bana di jodi 2008 roop kumar rathod easy i see god in you, my love, what do i do? my head bows down in prayer, my love, what do i do? tujh mein rab… sajde sar jhukta…">
-<header><h2><span class="num">22.</span> Tujh Mein Rab Dikhta Hai</h2><span class="level easy">Easy</span></header>
-<p class="meta">Rab Ne Bana Di Jodi (2008) · Roop Kumar Rathod</p>
-<p class="section"><b>Hook:</b> Chorus</p>
-<ol class="lines">
-<li data-copy="I see God in you, my love, what do I do?"><span class="en" lang="en">I see God in you, my love, what do I do?</span><span class="cue">Roop Kumar Rathod · cue <q lang="hi-Latn">Tujh mein rab…</q></span></li>
-<li data-copy="My head bows down in prayer, my love, what do I do?"><span class="en" lang="en">My head bows down in prayer, my love, what do I do?</span><span class="cue">Roop Kumar Rathod · cue <q lang="hi-Latn">Sajde sar jhukta…</q></span></li>
-</ol>
-
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of Tujh Mein Rab Dikhta Hai">Copy English lines</button></div>
-</article>
-<article class="song" id="behti-hawa-sa-tha-woh" data-search="behti hawa sa tha woh 3 idiots 2009 shaan, shantanu moitra medium he was like a flowing breeze he was like a flying kite where did he go? go find him behti hawa sa… udti patang sa… kahan gaya usey…">
-<header><h2><span class="num">23.</span> Behti Hawa Sa Tha Woh</h2><span class="level medium">Medium</span></header>
-<p class="meta">3 Idiots (2009) · Shaan, Shantanu Moitra</p>
-<p class="section"><b>Hook:</b> Chorus</p>
-<ol class="lines">
-<li data-copy="He was like a flowing breeze"><span class="en" lang="en">He was like a flowing breeze</span><span class="cue">Shaan · cue <q lang="hi-Latn">Behti hawa sa…</q></span></li>
-<li data-copy="He was like a flying kite"><span class="en" lang="en">He was like a flying kite</span><span class="cue">Shaan · cue <q lang="hi-Latn">Udti patang sa…</q></span></li>
-<li data-copy="Where did he go? Go find him"><span class="en" lang="en">Where did he go? Go find him</span><span class="cue">Shaan · cue <q lang="hi-Latn">Kahan gaya usey…</q></span></li>
-</ol>
-
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of Behti Hawa Sa Tha Woh">Copy English lines</button></div>
-</article>
-<article class="song" id="munni-badnaam-hui" data-search="munni badnaam hui dabangg 2010 mamta sharma, aishwarya nigam easy munni&#x27;s got a bad name, darling, all for you munni&#x27;s cheeks are rosy, her eyes are tipsy, her walk is royal look, she&#x27;s turned into zandu balm, darling, for you munni badnaam hui… munni ke gaal… le zandu balm…">
-<header><h2><span class="num">24.</span> Munni Badnaam Hui</h2><span class="level easy">Easy</span></header>
-<p class="meta">Dabangg (2010) · Mamta Sharma, Aishwarya Nigam</p>
-<p class="section"><b>Hook:</b> Chorus</p>
-<ol class="lines">
-<li data-copy="Munni&#x27;s got a bad name, darling, all for you (x3)"><span class="en" lang="en">Munni&#x27;s got a bad name, darling, all for you<span class="rep" title="sung 3 times">×3</span></span><span class="cue">Mamta Sharma · cue <q lang="hi-Latn">Munni badnaam hui…</q></span></li>
-<li data-copy="Munni&#x27;s cheeks are rosy, her eyes are tipsy, her walk is royal"><span class="en" lang="en">Munni&#x27;s cheeks are rosy, her eyes are tipsy, her walk is royal</span><span class="cue">Mamta Sharma · cue <q lang="hi-Latn">Munni ke gaal…</q></span></li>
-<li data-copy="Look, she&#x27;s turned into Zandu Balm, darling, for you"><span class="en" lang="en">Look, she&#x27;s turned into Zandu Balm, darling, for you</span><span class="cue">Mamta Sharma · cue <q lang="hi-Latn">Le Zandu Balm…</q></span></li>
-</ol>
-<p class="notes">&#x27;Darling&#x27; is English in the original. Zandu Balm is a popular Indian pain balm.</p>
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of Munni Badnaam Hui">Copy English lines</button></div>
-</article>
-<article class="song" id="sheila-ki-jawani" data-search="sheila ki jawani tees maar khan 2010 sunidhi chauhan, vishal dadlani easy my name is sheila, sheila&#x27;s in her prime i&#x27;m too sexy for you, you&#x27;ll never get your hands on me my name is sheila… i&#x27;m too sexy for you…">
-<header><h2><span class="num">25.</span> Sheila Ki Jawani</h2><span class="level easy">Easy</span></header>
-<p class="meta">Tees Maar Khan (2010) · Sunidhi Chauhan, Vishal Dadlani</p>
-<p class="section"><b>Hook:</b> Chorus</p>
-<ol class="lines">
-<li data-copy="My name is Sheila, Sheila&#x27;s in her prime"><span class="en" lang="en">My name is Sheila, Sheila&#x27;s in her prime</span><span class="cue">Sunidhi Chauhan · cue <q lang="hi-Latn">My name is Sheila…</q></span></li>
-<li data-copy="I&#x27;m too sexy for you, you&#x27;ll never get your hands on me"><span class="en" lang="en">I&#x27;m too sexy for you, you&#x27;ll never get your hands on me</span><span class="cue">Sunidhi Chauhan · cue <q lang="hi-Latn">I&#x27;m too sexy for you…</q></span></li>
-</ol>
-<p class="notes">&#x27;My name is Sheila&#x27; and &#x27;I&#x27;m too sexy for you&#x27; are English in the original. The couplet repeats.</p>
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of Sheila Ki Jawani">Copy English lines</button></div>
-</article>
-<article class="song" id="tum-hi-ho" data-search="tum hi ho aashiqui 2 2013 arijit singh easy because it&#x27;s only you now it&#x27;s only you my life is only you now kyunki tum hi ho… ab tum hi ho… zindagi ab tum…">
-<header><h2><span class="num">26.</span> Tum Hi Ho</h2><span class="level easy">Easy</span></header>
-<p class="meta">Aashiqui 2 (2013) · Arijit Singh</p>
-<p class="section"><b>Hook:</b> Chorus</p>
-<ol class="lines">
-<li data-copy="Because it&#x27;s only you"><span class="en" lang="en">Because it&#x27;s only you</span><span class="cue">Arijit Singh · cue <q lang="hi-Latn">Kyunki tum hi ho…</q></span></li>
-<li data-copy="Now it&#x27;s only you"><span class="en" lang="en">Now it&#x27;s only you</span><span class="cue">Arijit Singh · cue <q lang="hi-Latn">Ab tum hi ho…</q></span></li>
-<li data-copy="My life is only you now"><span class="en" lang="en">My life is only you now</span><span class="cue">Arijit Singh · cue <q lang="hi-Latn">Zindagi ab tum…</q></span></li>
-</ol>
-
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of Tum Hi Ho">Copy English lines</button></div>
-</article>
-<article class="song" id="london-thumakda" data-search="london thumakda queen 2014 labh janjua, sonu kakkar, neha kakkar medium you read english, you chit-chat away just like our queen victoria you&#x27;re the bell of big ben, all of london&#x27;s shaking its hips when the sister dances, all of london&#x27;s shaking its hips angrezi padhdi… jiven queen saadi… tu ghanti big ben… ho, jadon nachche…">
-<header><h2><span class="num">27.</span> London Thumakda</h2><span class="level medium">Medium</span></header>
-<p class="meta">Queen (2014) · Labh Janjua, Sonu Kakkar, Neha Kakkar</p>
-<p class="section"><b>Hook:</b> Lead-in and chorus</p>
-<ol class="lines">
-<li data-copy="You read English, you chit-chat away"><span class="en" lang="en">You read English, you chit-chat away</span><span class="cue">Labh Janjua · cue <q lang="hi-Latn">Angrezi padhdi…</q></span></li>
-<li data-copy="Just like our Queen Victoria"><span class="en" lang="en">Just like our Queen Victoria</span><span class="cue">Labh Janjua · cue <q lang="hi-Latn">Jiven queen saadi…</q></span></li>
-<li data-copy="You&#x27;re the bell of Big Ben, all of London&#x27;s shaking its hips"><span class="en" lang="en">You&#x27;re the bell of Big Ben, all of London&#x27;s shaking its hips</span><span class="cue">Labh Janjua · cue <q lang="hi-Latn">Tu ghanti Big Ben…</q></span></li>
-<li data-copy="When the sister dances, all of London&#x27;s shaking its hips"><span class="en" lang="en">When the sister dances, all of London&#x27;s shaking its hips</span><span class="cue">Labh Janjua · cue <q lang="hi-Latn">Ho, jadon nachche…</q></span></li>
-</ol>
-<p class="notes">&#x27;Khit-pit&#x27; = the sound of fast English chatter; a thumka is a hip-shake dance move.</p>
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of London Thumakda">Copy English lines</button></div>
-</article>
-<article class="song" id="abhi-toh-party-shuru-hui-hai" data-search="abhi toh party shuru hui hai khoobsurat 2014 badshah, aastha gill easy this is just the beginning hey, the party has only just begun! yeah (this is just the beginning) ye toh bas shuruaat… arre, abhi toh party… yeah (ye toh bas…)">
-<header><h2><span class="num">28.</span> Abhi Toh Party Shuru Hui Hai</h2><span class="level easy">Easy</span></header>
-<p class="meta">Khoobsurat (2014) · Badshah, Aastha Gill</p>
-<p class="section"><b>Hook:</b> End of the pre-chorus into the chorus</p>
-<ol class="lines">
-<li data-copy="This is just the beginning (x2)"><span class="en" lang="en">This is just the beginning<span class="rep" title="sung 2 times">×2</span></span><span class="cue">Aastha Gill · cue <q lang="hi-Latn">Ye toh bas shuruaat…</q></span></li>
-<li data-copy="Hey, the party has only just begun! (x2)"><span class="en" lang="en">Hey, the party has only just begun!<span class="rep" title="sung 2 times">×2</span></span><span class="cue">Badshah · cue <q lang="hi-Latn">Arre, abhi toh party…</q></span></li>
-<li data-copy="Yeah (this is just the beginning)"><span class="en" lang="en">Yeah (this is just the beginning)</span><span class="cue">Aastha Gill (echo) · cue <q lang="hi-Latn">Yeah (ye toh bas…)</q></span></li>
-</ol>
-<p class="notes">&#x27;Party&#x27; is English in the original. If your clip starts earlier, at Aastha Gill&#x27;s pre-chorus, the English for its first three lines is: &#x27;It&#x27;s only tonight, tomorrow the same old drama / So dance your heart out, there&#x27;s no papa and no mama / We rule this club tonight, so what is there to fear?&#x27;</p>
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of Abhi Toh Party Shuru Hui Hai">Copy English lines</button></div>
-</article>
-<article class="song" id="kala-chashma" data-search="kala chashma baar baar dekho 2016 amar arshi, badshah, neha kakkar easy those black shades look so good on you they look so good on your fair face tenu kaala chashma… jachda ae gore…">
-<header><h2><span class="num">29.</span> Kala Chashma</h2><span class="level easy">Easy</span></header>
-<p class="meta">Baar Baar Dekho (2016) · Amar Arshi, Badshah, Neha Kakkar</p>
-<p class="section"><b>Hook:</b> Chorus</p>
-<ol class="lines">
-<li data-copy="Those black shades look so good on you"><span class="en" lang="en">Those black shades look so good on you</span><span class="cue">Amar Arshi &amp; Neha Kakkar · cue <q lang="hi-Latn">Tenu kaala chashma…</q></span></li>
-<li data-copy="They look so good on your fair face"><span class="en" lang="en">They look so good on your fair face</span><span class="cue">Amar Arshi &amp; Neha Kakkar · cue <q lang="hi-Latn">Jachda ae gore…</q></span></li>
-</ol>
-<p class="notes">The couplet is sung twice. Kaala chashma = black sunglasses.</p>
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of Kala Chashma">Copy English lines</button></div>
-</article>
-<article class="song" id="channa-mereya" data-search="channa mereya ae dil hai mushkil 2016 arijit singh hard i took your darkness for myself and gave my shining star to you o my moon, my moon… my beloved, o love andhera tera maine… mera ujla sitaara… channa mereya…">
-<header><h2><span class="num">30.</span> Channa Mereya</h2><span class="level hard">Hard</span></header>
-<p class="meta">Ae Dil Hai Mushkil (2016) · Arijit Singh</p>
-<p class="section"><b>Hook:</b> Lead-in and chorus</p>
-<ol class="lines">
-<li data-copy="I took your darkness for myself"><span class="en" lang="en">I took your darkness for myself</span><span class="cue">Arijit Singh · cue <q lang="hi-Latn">Andhera tera maine…</q></span></li>
-<li data-copy="And gave my shining star to you"><span class="en" lang="en">And gave my shining star to you</span><span class="cue">Arijit Singh · cue <q lang="hi-Latn">Mera ujla sitaara…</q></span></li>
-<li data-copy="O my moon, my moon… my beloved, O love"><span class="en" lang="en">O my moon, my moon… my beloved, O love</span><span class="cue">Arijit Singh · cue <q lang="hi-Latn">Channa mereya…</q></span></li>
-</ol>
-<p class="notes">Channa (moon) is a Punjabi endearment for a beloved.</p>
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of Channa Mereya">Copy English lines</button></div>
-</article>
-<article class="song" id="aankh-marey" data-search="aankh marey simmba 2018 neha kakkar, mika singh, kumar sanu easy oh, she sets hearts racing, she whistles right in the middle of the street she flaunts all her airs she winks, oh, the girl winks haye dil dhadkaaye… beech sadak pe… aankh maare, ho ladki…">
-<header><h2><span class="num">31.</span> Aankh Marey</h2><span class="level easy">Easy</span></header>
-<p class="meta">Simmba (2018) · Neha Kakkar, Mika Singh, Kumar Sanu</p>
-<p class="section"><b>Hook:</b> Chorus</p>
-<ol class="lines">
-<li data-copy="Oh, she sets hearts racing, she whistles"><span class="en" lang="en">Oh, she sets hearts racing, she whistles</span><span class="cue">Mika Singh · cue <q lang="hi-Latn">Haye dil dhadkaaye…</q></span></li>
-<li data-copy="Right in the middle of the street she flaunts all her airs"><span class="en" lang="en">Right in the middle of the street she flaunts all her airs</span><span class="cue">Mika Singh · cue <q lang="hi-Latn">Beech sadak pe…</q></span></li>
-<li data-copy="She winks, oh, the girl winks (x2)"><span class="en" lang="en">She winks, oh, the girl winks<span class="rep" title="sung 2 times">×2</span></span><span class="cue">Mika Singh · cue <q lang="hi-Latn">Aankh maare, ho ladki…</q></span></li>
-</ol>
-<p class="notes">A remake of &#x27;Aankh Maare&#x27; from Tere Mere Sapne (1996). Neha Kakkar answers with the &#x27;ladka&#x27; (boy) version.</p>
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of Aankh Marey">Copy English lines</button></div>
-</article>
-<article class="song" id="tera-ban-jaunga" data-search="tera ban jaunga kabir singh 2019 akhil sachdeva, tulsi kumar medium i won&#x27;t leave your side, i&#x27;ll follow you i&#x27;ll snatch you away, or beg god for you i&#x27;ll have my fate written with yours i&#x27;ll become yours saath chhodunga na… chheen lunga ya… tere naal taqdeeran… main tera ban…">
-<header><h2><span class="num">32.</span> Tera Ban Jaunga</h2><span class="level medium">Medium</span></header>
-<p class="meta">Kabir Singh (2019) · Akhil Sachdeva, Tulsi Kumar</p>
-<p class="section"><b>Hook:</b> Chorus</p>
-<ol class="lines">
-<li data-copy="I won&#x27;t leave your side, I&#x27;ll follow you"><span class="en" lang="en">I won&#x27;t leave your side, I&#x27;ll follow you</span><span class="cue">Akhil Sachdeva · cue <q lang="hi-Latn">Saath chhodunga na…</q></span></li>
-<li data-copy="I&#x27;ll snatch you away, or beg God for you"><span class="en" lang="en">I&#x27;ll snatch you away, or beg God for you</span><span class="cue">Akhil Sachdeva · cue <q lang="hi-Latn">Chheen lunga ya…</q></span></li>
-<li data-copy="I&#x27;ll have my fate written with yours"><span class="en" lang="en">I&#x27;ll have my fate written with yours</span><span class="cue">Akhil Sachdeva · cue <q lang="hi-Latn">Tere naal taqdeeran…</q></span></li>
-<li data-copy="I&#x27;ll become yours (x2)"><span class="en" lang="en">I&#x27;ll become yours<span class="rep" title="sung 2 times">×2</span></span><span class="cue">Akhil Sachdeva · cue <q lang="hi-Latn">Main tera ban…</q></span></li>
-</ol>
-
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of Tera Ban Jaunga">Copy English lines</button></div>
-</article>
-<article class="song" id="raataan-lambiyan" data-search="raataan lambiyan shershaah 2021 jubin nautiyal, asees kaur medium how do i get through these nights, my love? i just can&#x27;t live, listen, you crazy one these nights are long, so long they only pass with you, with you kaatun kaise raatan… jiya nahi jaata… ke raataan lambiyan… kate tere sangeyan…">
-<header><h2><span class="num">33.</span> Raataan Lambiyan</h2><span class="level medium">Medium</span></header>
-<p class="meta">Shershaah (2021) · Jubin Nautiyal, Asees Kaur</p>
-<p class="section"><b>Hook:</b> Chorus</p>
-<ol class="lines">
-<li data-copy="How do I get through these nights, my love?"><span class="en" lang="en">How do I get through these nights, my love?</span><span class="cue">Jubin Nautiyal · cue <q lang="hi-Latn">Kaatun kaise raatan…</q></span></li>
-<li data-copy="I just can&#x27;t live, listen, you crazy one"><span class="en" lang="en">I just can&#x27;t live, listen, you crazy one</span><span class="cue">Jubin Nautiyal · cue <q lang="hi-Latn">Jiya nahi jaata…</q></span></li>
-<li data-copy="These nights are long, so long"><span class="en" lang="en">These nights are long, so long</span><span class="cue">Jubin Nautiyal · cue <q lang="hi-Latn">Ke raataan lambiyan…</q></span></li>
-<li data-copy="They only pass with you, with you"><span class="en" lang="en">They only pass with you, with you</span><span class="cue">Jubin Nautiyal · cue <q lang="hi-Latn">Kate tere sangeyan…</q></span></li>
-</ol>
-
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of Raataan Lambiyan">Copy English lines</button></div>
-</article>
-<article class="song" id="kesariya" data-search="kesariya brahmastra part one: shiva 2022 arijit singh hard saffron is your love, my beloved one touch, and i&#x27;m dyed in its colour kesariya tera ishq… rang jaaun jo main…">
-<header><h2><span class="num">34.</span> Kesariya</h2><span class="level hard">Hard</span></header>
-<p class="meta">Brahmastra Part One: Shiva (2022) · Arijit Singh</p>
-<p class="section"><b>Hook:</b> Chorus</p>
-<ol class="lines">
-<li data-copy="Saffron is your love, my beloved"><span class="en" lang="en">Saffron is your love, my beloved</span><span class="cue">Arijit Singh · cue <q lang="hi-Latn">Kesariya tera ishq…</q></span></li>
-<li data-copy="One touch, and I&#x27;m dyed in its colour"><span class="en" lang="en">One touch, and I&#x27;m dyed in its colour</span><span class="cue">Arijit Singh · cue <q lang="hi-Latn">Rang jaaun jo main…</q></span></li>
-</ol>
-<p class="notes">Kesariya = saffron-coloured.</p>
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of Kesariya">Copy English lines</button></div>
-</article>
-<article class="song" id="what-jhumka" data-search="what jhumka? rocky aur rani kii prem kahaani 2023 arijit singh, jonita gandhi (rap: ranveer singh) easy hey, wearing all that jewellery and gold watch out for the strong wind if it falls, don&#x27;t come crying &#x27;my earring fell!&#x27; arre pehen ke itna… tez hawa se… gir jaaye toh…">
-<header><h2><span class="num">35.</span> What Jhumka?</h2><span class="level easy">Easy</span></header>
-<p class="meta">Rocky Aur Rani Kii Prem Kahaani (2023) · Arijit Singh, Jonita Gandhi (rap: Ranveer Singh)</p>
-<p class="section"><b>Hook:</b> Hook</p>
-<ol class="lines">
-<li data-copy="Hey, wearing all that jewellery and gold"><span class="en" lang="en">Hey, wearing all that jewellery and gold</span><span class="cue">Arijit Singh · cue <q lang="hi-Latn">Arre pehen ke itna…</q></span></li>
-<li data-copy="Watch out for the strong wind"><span class="en" lang="en">Watch out for the strong wind</span><span class="cue">Arijit Singh · cue <q lang="hi-Latn">Tez hawa se…</q></span></li>
-<li data-copy="If it falls, don&#x27;t come crying &#x27;My earring fell!&#x27;"><span class="en" lang="en">If it falls, don&#x27;t come crying &#x27;My earring fell!&#x27;</span><span class="cue">Arijit Singh · cue <q lang="hi-Latn">Gir jaaye toh…</q></span></li>
-</ol>
-<p class="notes">It quotes the 1966 classic &#x27;Jhumka Gira Re&#x27; (Mera Saaya). A jhumka is a bell-shaped earring.</p>
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of What Jhumka?">Copy English lines</button></div>
-</article>
-<article class="song" id="tauba-tauba" data-search="tauba tauba bad newz 2024 karan aujla hard your beauty: have mercy, have mercy! oh, that girl has gone and taken my heart but her intentions still don&#x27;t look too clear husn tera tauba… oh lai liya kudi… haale thoda saaf…">
-<header><h2><span class="num">36.</span> Tauba Tauba</h2><span class="level hard">Hard</span></header>
-<p class="meta">Bad Newz (2024) · Karan Aujla</p>
-<p class="section"><b>Hook:</b> Chorus</p>
-<ol class="lines">
-<li data-copy="Your beauty: have mercy, have mercy! (x4)"><span class="en" lang="en">Your beauty: have mercy, have mercy!<span class="rep" title="sung 4 times">×4</span></span><span class="cue">Karan Aujla · cue <q lang="hi-Latn">Husn tera tauba…</q></span></li>
-<li data-copy="Oh, that girl has gone and taken my heart"><span class="en" lang="en">Oh, that girl has gone and taken my heart</span><span class="cue">Karan Aujla · cue <q lang="hi-Latn">Oh lai liya kudi…</q></span></li>
-<li data-copy="But her intentions still don&#x27;t look too clear"><span class="en" lang="en">But her intentions still don&#x27;t look too clear</span><span class="cue">Karan Aujla · cue <q lang="hi-Latn">Haale thoda saaf…</q></span></li>
-</ol>
-<p class="notes">Tauba tauba ≈ &#x27;God forgive me!&#x27; or &#x27;OMG&#x27;. The lyrics are Punjabi.</p>
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of Tauba Tauba">Copy English lines</button></div>
-</article>
-<p id="empty" class="empty" hidden>No song matches that search.</p>
+<section class="slide cover" id="start" aria-label="Start">
+<p class="kicker">Bollywood Mixers</p>
+<h1>Guess the song!</h1>
+<p class="sub">3 songs · press → to start</p>
 </section>
-<footer>
-<p>Not captured, so not included: Dhoom Machale, Kajra Re, Beedi, Badtameez Dil.</p>
-<p>The English lines are our own translations of short hook excerpts, for a private party game. Cues give only the opening words of each Hindi line; no full lyrics are stored. Song audio and video are never committed to this repo.</p>
-</footer>
+<section class="slide" id="song-1" aria-label="Song 1" hidden>
+<p class="kicker">Song 1</p>
+<div class="lines dense" lang="en">
+<p>It&#x27;s only tonight</p>
+<p><span class="c">From tomorrow,</span> <span class="c">the same old drama</span></p>
+<p>So dance your heart out</p>
+<p>No family around</p>
+<p><span class="c">No papa,</span> <span class="c">no mama</span></p>
+</div>
+</section>
+<section class="slide" id="song-2" aria-label="Song 2" hidden>
+<p class="kicker">Song 2</p>
+<div class="lines" lang="en">
+<p>He was like a flowing breeze</p>
+<p>He was like a flying kite</p>
+<p><span class="c">Where did he go?</span> <span class="c">Go find him</span></p>
+</div>
+</section>
+<section class="slide" id="song-3" aria-label="Song 3" hidden>
+<p class="kicker">Song 3</p>
+<div class="lines dense" lang="en">
+<p><span class="c">When you walk down the street,</span> <span class="c">you set the boys&#x27; hearts</span></p>
+<p><span class="c">on fire —</span> <span class="c">baby,</span> <span class="c">fire!</span> <span class="c">You throw fake tantrums</span></p>
+<p><span class="c">when you look at us —</span> <span class="c">you lying liar!</span></p>
+</div>
+</section>
 </main>
+<nav class="controls" aria-label="Songs">
+<button type="button" id="prev" aria-label="Previous">‹</button>
+<button type="button" id="next" aria-label="Next">›</button>
+</nav>
 <script>
-const q=document.getElementById('q'),count=document.getElementById('count'),cards=[...document.querySelectorAll('.song')],empty=document.getElementById('empty');
-function filter(){const t=q.value.trim().toLowerCase();let n=0;for(const c of cards){const hit=!t||c.dataset.search.includes(t);c.hidden=!hit;if(hit)n++;}count.textContent=n+' of '+cards.length+' songs';empty.hidden=n>0;}
-q.addEventListener('input',filter);filter();
-document.addEventListener('click',async e=>{const b=e.target.closest('button.copy');if(!b)return;
-const text=[...b.closest('.song').querySelectorAll('ol.lines li')].map(li=>li.dataset.copy).join('\n');
-try{await navigator.clipboard.writeText(text);}catch{const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}
-b.textContent='Copied \u2713';setTimeout(()=>b.textContent='Copy English lines',1400);});
+const slides=[...document.querySelectorAll('.slide')],prev=document.getElementById('prev'),next=document.getElementById('next');
+let cur=-1,digits='',timer=0;
+function show(n){n=Math.max(0,Math.min(slides.length-1,n));if(n===cur)return;cur=n;
+slides.forEach((s,k)=>{s.hidden=k!==n;});prev.disabled=n===0;next.disabled=n===slides.length-1;
+try{history.replaceState(null,'','#'+slides[n].id);}catch{}}
+function find(id){return slides.findIndex(s=>s.id===id);}
+function fromHash(){const k=find(decodeURIComponent(location.hash.slice(1)));show(k<0?0:k);}
+function jump(){const v=Number(digits);digits='';const k=v===0?0:find('song-'+v);if(k>=0)show(k);}
+addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey)return;const key=e.key;
+if(/^[0-9]$/.test(key)){digits+=key;clearTimeout(timer);timer=setTimeout(jump,700);return;}
+if(key==='Enter'&&digits){clearTimeout(timer);e.preventDefault();jump();return;}
+const step={ArrowRight:1,ArrowDown:1,PageDown:1,' ':1,Enter:1,ArrowLeft:-1,ArrowUp:-1,PageUp:-1,Backspace:-1}[key];
+if(step){e.preventDefault();show(cur+step);}
+else if(key==='Home'){e.preventDefault();show(0);}
+else if(key==='End'){e.preventDefault();show(slides.length-1);}});
+prev.addEventListener('click',()=>{show(cur-1);prev.blur();});
+next.addEventListener('click',()=>{show(cur+1);next.blur();});
+addEventListener('hashchange',fromHash);fromHash();
 </script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-"""Render the English hook lines (JSON) into a self-contained HTML page.
+"""Build the audience screen for the game clips from the English hook lines.
 
 Usage: python tools/hooks/build_hooks_html.py [hooks.json] [output.html]
 Defaults: media/Karaoke/english-hooks.json -> media/Karaoke/english-hooks.html
@@ -6,6 +6,11 @@ Defaults: media/Karaoke/english-hooks.json -> media/Karaoke/english-hooks.html
 The JSON is {"not_captured": [titles], "songs": [song]}. Each song has title, film,
 year, level (Demo|Easy|Medium|Hard), order (shortlist number, 0 for the demo),
 singers, section, lines [{cue, singer, en, x?}] and optional notes. x = times sung.
+
+A song with a game clip also has clip (the video's file name, next to the JSON) and
+clip_no, and its lines are exactly the ones sung in that clip. The page shows only
+those songs, one per slide as "Song <clip_no>", with nothing but the English lines,
+so it never gives the answer away. Songs without a clip are kept as a reference.
 """
 import html
 import json
@@ -15,62 +20,48 @@ import sys
 
 KARAOKE = pathlib.Path(__file__).resolve().parents[2] / "media" / "Karaoke"
 REQUIRED = ("title", "film", "year", "level", "order", "singers", "section", "lines")
+VIDEO = {".mp4", ".m4v", ".mov", ".mkv", ".webm", ".avi"}
+CLAUSE_END = re.compile(r"(?<=[,;:!?.—])\s+")
 
 CSS = """
-:root{--bg:#fff8f0;--card:#fff;--ink:#2b1a12;--muted:#78645a;--line:#f0e0d2;--accent:#c2185b;--chip:#fbe9f0}
-@media (prefers-color-scheme:dark){:root{--bg:#16100d;--card:#211915;--ink:#f6ece4;--muted:#b49e90;--line:#3b2d26;--accent:#ff5c9a;--chip:#3a1f2b}}
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.5 system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-.top{background:linear-gradient(120deg,#6a0f3d,#c2185b 50%,#f57c00);color:#fff;padding:28px 20px 24px}
-.top>div{max-width:980px;margin:0 auto}
-.top h1{margin:0 0 6px;font-size:1.9rem;letter-spacing:.3px}
-.top p{margin:4px 0;max-width:760px;opacity:.95}
-main{max-width:980px;margin:0 auto;padding:0 16px 40px}
-.toolbar{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 0;display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line)}
-.toolbar input{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
-.toolbar span{color:var(--muted);font-size:.9rem;white-space:nowrap}
-.howto{color:var(--muted);font-size:.92rem;margin:14px 0}
-.howto strong{color:var(--ink)}
-nav.index{margin:8px 0 18px}
-nav.index ol{columns:3 230px;column-gap:24px;margin:0;padding-left:2.2em;font-size:.92rem}
-nav.index li{break-inside:avoid;margin:2px 0}
-nav.index li.demo{list-style:none;margin-left:-1.3em}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.songs{display:grid;gap:14px}
-.song{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;scroll-margin-top:72px}
-.song>header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
-.song h2{margin:0;font-size:1.22rem}
-.num{color:var(--accent);margin-right:.1em;font-variant-numeric:tabular-nums}
-.level{font-size:.75rem;font-weight:600;padding:1px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
-.level.easy{color:#2e7d32}.level.medium{color:#e65100}.level.hard{color:#c62828}.level.demo{color:var(--accent)}
-@media (prefers-color-scheme:dark){.level.easy{color:#81c784}.level.medium{color:#ffb74d}.level.hard{color:#ef9a9a}}
-.meta,.section{margin:3px 0;color:var(--muted);font-size:.92rem}
-.section b{color:var(--ink);font-weight:600}
-ol.lines{margin:12px 0 4px;padding-left:1.7em}
-ol.lines li{margin:8px 0;padding-left:.2em}
-ol.lines li::marker{color:var(--muted);font-variant-numeric:tabular-nums}
-.en{display:block;font-size:1.1rem;font-weight:600}
-.rep{display:inline-block;margin-left:.5em;font-size:.75rem;font-weight:700;color:var(--accent);background:var(--chip);border-radius:6px;padding:0 6px;vertical-align:2px}
-.cue{display:block;color:var(--muted);font-size:.86rem}
-.cue q{font-style:italic}
-.notes{margin:12px 0 0;padding-top:8px;border-top:1px dashed var(--line);color:var(--muted);font-size:.88rem}
-.actions{margin-top:10px}
-button.copy{font:inherit;font-size:.85rem;padding:5px 12px;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
-button.copy:hover{background:var(--chip)}
-footer{color:var(--muted);font-size:.85rem;margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
-.empty{color:var(--muted);text-align:center;padding:30px 0}
-@media print{.toolbar,.actions,nav.index,.howto{display:none}.top{background:none;color:#000;padding:0 0 10px}.song{break-inside:avoid;border-color:#ccc}body{background:#fff;color:#000}}
+html,body,main{height:100%}
+body{margin:0;overflow:hidden;color:#fff;font:16px/1.25 system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+background:radial-gradient(circle at 15% 10%,#c2185b 0,transparent 50%),radial-gradient(circle at 90% 95%,#f57c00 0,transparent 45%),#2a0a1c}
+.slide{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:6vh 7vw 13vh}
+.slide[hidden]{display:none}
+.kicker{margin:0 0 4vh;color:#ffd54f;font-size:clamp(1rem,2.4vw,2.2rem);font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.cover h1{margin:0;font-size:clamp(2.6rem,9vw,8rem);line-height:1.05;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.sub{margin:3vh 0 0;font-size:clamp(1rem,2.2vw,1.8rem);opacity:.85}
+.lines p{margin:0 0 .45em;font-size:clamp(1.5rem,min(4.6vw,8vh),5rem);font-weight:700;text-wrap:balance}
+.lines.dense p{font-size:clamp(1.3rem,min(3.8vw,6.6vh),4.2rem)}
+.c{display:inline-block}
+.rep{display:inline-block;margin-left:.35em;padding:0 .3em;border-radius:.25em;background:rgba(255,255,255,.16);color:#ffd54f;font-size:.55em;vertical-align:.25em}
+.controls{position:fixed;left:0;right:0;bottom:3vh;display:flex;justify-content:center;gap:18px;opacity:.3;transition:opacity .2s}
+.controls:hover,.controls:focus-within{opacity:1}
+.controls button{width:2.4em;height:2.4em;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.25);color:#fff;font:inherit;font-size:1.5rem;line-height:1;cursor:pointer}
+.controls button:disabled{opacity:.3;cursor:default}
 """
 
 JS = """
-const q=document.getElementById('q'),count=document.getElementById('count'),cards=[...document.querySelectorAll('.song')],empty=document.getElementById('empty');
-function filter(){const t=q.value.trim().toLowerCase();let n=0;for(const c of cards){const hit=!t||c.dataset.search.includes(t);c.hidden=!hit;if(hit)n++;}count.textContent=n+' of '+cards.length+' songs';empty.hidden=n>0;}
-q.addEventListener('input',filter);filter();
-document.addEventListener('click',async e=>{const b=e.target.closest('button.copy');if(!b)return;
-const text=[...b.closest('.song').querySelectorAll('ol.lines li')].map(li=>li.dataset.copy).join('\\n');
-try{await navigator.clipboard.writeText(text);}catch{const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}
-b.textContent='Copied \\u2713';setTimeout(()=>b.textContent='Copy English lines',1400);});
+const slides=[...document.querySelectorAll('.slide')],prev=document.getElementById('prev'),next=document.getElementById('next');
+let cur=-1,digits='',timer=0;
+function show(n){n=Math.max(0,Math.min(slides.length-1,n));if(n===cur)return;cur=n;
+slides.forEach((s,k)=>{s.hidden=k!==n;});prev.disabled=n===0;next.disabled=n===slides.length-1;
+try{history.replaceState(null,'','#'+slides[n].id);}catch{}}
+function find(id){return slides.findIndex(s=>s.id===id);}
+function fromHash(){const k=find(decodeURIComponent(location.hash.slice(1)));show(k<0?0:k);}
+function jump(){const v=Number(digits);digits='';const k=v===0?0:find('song-'+v);if(k>=0)show(k);}
+addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey)return;const key=e.key;
+if(/^[0-9]$/.test(key)){digits+=key;clearTimeout(timer);timer=setTimeout(jump,700);return;}
+if(key==='Enter'&&digits){clearTimeout(timer);e.preventDefault();jump();return;}
+const step={ArrowRight:1,ArrowDown:1,PageDown:1,' ':1,Enter:1,ArrowLeft:-1,ArrowUp:-1,PageUp:-1,Backspace:-1}[key];
+if(step){e.preventDefault();show(cur+step);}
+else if(key==='Home'){e.preventDefault();show(0);}
+else if(key==='End'){e.preventDefault();show(slides.length-1);}});
+prev.addEventListener('click',()=>{show(cur-1);prev.blur();});
+next.addEventListener('click',()=>{show(cur+1);next.blur();});
+addEventListener('hashchange',fromHash);fromHash();
 """
 
 
@@ -78,96 +69,93 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
-def slug(s):
-    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+def clauses(text):
+    """Keep each clause together, so a long line wraps after a comma, dash or sentence."""
+    parts = CLAUSE_END.split(text)
+    return " ".join(f'<span class="c">{esc(p)}</span>' for p in parts) if len(parts) > 1 else esc(text)
 
 
-def render_song(song, label):
-    level = song["level"]
-    lines_html = []
-    copy_lines = []
+def render_slide(song):
+    n = song["clip_no"]
+    lines = []
     for line in song["lines"]:
         rep = int(line.get("x", 1))
         rep_html = f'<span class="rep" title="sung {rep} times">×{rep}</span>' if rep > 1 else ""
-        copy_text = line["en"] + (f" (x{rep})" if rep > 1 else "")
-        copy_lines.append(copy_text)
-        lines_html.append(
-            f'<li data-copy="{esc(copy_text)}"><span class="en" lang="en">{esc(line["en"])}{rep_html}</span>'
-            f'<span class="cue">{esc(line["singer"])} · cue <q lang="hi-Latn">{esc(line["cue"])}</q></span></li>'
-        )
-    search = " ".join(
-        [song["title"], song["film"], str(song["year"]), song["singers"], level]
-        + [l["en"] for l in song["lines"]] + [l["cue"] for l in song["lines"]]
-    ).lower()
-    notes = f'<p class="notes">{esc(song["notes"])}</p>' if song.get("notes") else ""
-    return f"""<article class="song" id="{slug(song['title'])}" data-search="{esc(search)}">
-<header><h2><span class="num">{esc(label)}</span> {esc(song['title'])}</h2><span class="level {level.lower()}">{esc(level)}</span></header>
-<p class="meta">{esc(song['film'])} ({song['year']}) · {esc(song['singers'])}</p>
-<p class="section"><b>Hook:</b> {esc(song['section'])}</p>
-<ol class="lines">
-{chr(10).join(lines_html)}
-</ol>
-{notes}
-<div class="actions"><button class="copy" type="button" aria-label="Copy the English lines of {esc(song['title'])}">Copy English lines</button></div>
-</article>"""
+        lines.append(f"<p>{clauses(line['en'])}{rep_html}</p>")
+    # Many or long lines get a smaller size so the whole clip fits on one screen.
+    dense = len(song["lines"]) > 4 or max(len(l["en"]) for l in song["lines"]) > 42
+    cls = "lines dense" if dense else "lines"
+    return (
+        f'<section class="slide" id="song-{n}" aria-label="Song {n}" hidden>\n'
+        f'<p class="kicker">Song {n}</p>\n<div class="{cls}" lang="en">\n'
+        + "\n".join(lines)
+        + "\n</div>\n</section>"
+    )
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="backslashreplace")
     src = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else KARAOKE / "english-hooks.json"
     out = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else src.with_suffix(".html")
-    data = json.loads(src.read_text(encoding="utf-8"))
-    songs, not_captured = data["songs"], data.get("not_captured", [])
+    songs = json.loads(src.read_text(encoding="utf-8"))["songs"]
     for s in songs:
         missing = [k for k in REQUIRED if s.get(k) in (None, "", [])]
         bad = [i for i, l in enumerate(s.get("lines", []), 1) if not all(l.get(k) for k in ("cue", "singer", "en"))]
         if missing or bad:
             sys.exit(f"{s.get('title', '?')}: missing {', '.join(missing) or 'cue/singer/en in line ' + ', '.join(map(str, bad))}")
-    demo = [s for s in songs if s["level"] == "Demo"]
-    rest = sorted((s for s in songs if s["level"] != "Demo"), key=lambda s: (s["year"], s["order"]))
-    ordered = [(s, "Demo") for s in demo] + [(s, f"{i}.") for i, s in enumerate(rest, 1)]
 
-    index = "\n".join(
-        ('<li class="demo">' if label == "Demo" else f'<li value="{label.rstrip(".")}">')
-        + f'<a href="#{slug(s["title"])}">{"Demo: " if label == "Demo" else ""}{esc(s["title"])}</a> ({s["year"]})</li>'
-        for s, label in ordered
-    )
-    cards = "\n".join(render_song(s, label) for s, label in ordered)
-    n_lines = sum(len(s["lines"]) for s in songs)
+    clips = [s for s in songs if s.get("clip")]
+    wrong = [s["title"] for s in clips if type(s.get("clip_no")) is not int or s["clip_no"] < 1]
+    if wrong:
+        sys.exit(f"clip_no must be a whole number from 1 up: {', '.join(wrong)}")
+    nos = [s["clip_no"] for s in clips]
+    dupes = sorted({n for n in nos if nos.count(n) > 1})
+    if dupes:
+        sys.exit(f"clip_no used more than once: {', '.join(map(str, dupes))}")
+    clips.sort(key=lambda s: s["clip_no"])
 
+    folder = src.parent
+    for s in clips:
+        if not (folder / s["clip"]).is_file():
+            print(f"warning: {s['title']}: no clip named {s['clip']} in {folder}", file=sys.stderr)
+    used = {s["clip"].casefold() for s in clips}
+    waiting = sorted(p.name for p in folder.iterdir() if p.suffix.lower() in VIDEO and p.name.casefold() not in used)
+
+    count = f"{len(clips)} song{'' if len(clips) == 1 else 's'}"
+    slides = "\n".join(render_slide(s) for s in clips)
     page = f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bollywood Mixers: English hook lines</title>
+<title>Bollywood Mixers: guess the song</title>
 <style>{CSS}</style>
 </head>
 <body>
-<header class="top"><div>
-<h1>Bollywood Mixers: English hook lines</h1>
-<p>The hook of every captured song, translated into English to be voiced over the original music. {len(songs)} songs (the demo plus {len(rest)} from the shortlist), {n_lines} lines.</p>
-</div></header>
 <main>
-<div class="toolbar"><input id="q" type="search" placeholder="Search by song, film, year, singer or lyric…" aria-label="Search songs"><span id="count" aria-live="polite"></span></div>
-<p class="howto"><strong>How to read a card.</strong> Each numbered line is a faithful English translation of one line of the song's hook, in the order it's sung, and close to its syllable count so it fits the tune. Under it are the original singer (a best guess where voices trade lines; pick a matching voice) and the <strong>cue</strong>: the opening words of the Hindi line it replaces, so you can line it up in the clip. <strong>×2</strong> means the line is sung twice. Songs are in release order; the level is from the shortlist.</p>
-<nav class="index" aria-label="Songs"><ol>
-{index}
-</ol></nav>
-<section class="songs">
-{cards}
-<p id="empty" class="empty" hidden>No song matches that search.</p>
+<section class="slide cover" id="start" aria-label="Start">
+<p class="kicker">Bollywood Mixers</p>
+<h1>Guess the song!</h1>
+<p class="sub">{count} · press → to start</p>
 </section>
-<footer>
-{f'<p>Not captured, so not included: {esc(", ".join(not_captured))}.</p>' if not_captured else ''}
-<p>The English lines are our own translations of short hook excerpts, for a private party game. Cues give only the opening words of each Hindi line; no full lyrics are stored. Song audio and video are never committed to this repo.</p>
-</footer>
+{slides}
 </main>
+<nav class="controls" aria-label="Songs">
+<button type="button" id="prev" aria-label="Previous">‹</button>
+<button type="button" id="next" aria-label="Next">›</button>
+</nav>
 <script>{JS}</script>
 </body>
 </html>
 """
     out.write_text(page, encoding="utf-8", newline="\n")
-    print(f"wrote {out} ({len(songs)} songs, {n_lines} lines)")
+    print(f"wrote {out} ({count})")
+    for s in clips:
+        print(f"  Song {s['clip_no']}: {s['title']} ({s['clip']})")
+    if waiting:
+        print(f"clips with no lines yet: {', '.join(waiting)}")
 
 
 if __name__ == "__main__":
