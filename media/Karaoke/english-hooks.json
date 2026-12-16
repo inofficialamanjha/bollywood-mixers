@@ -892,26 +892,33 @@
       "year": 2016,
       "level": "Hard",
       "order": 34,
+      "clip_no": 19,
+      "clip": "Channa Mereya.mp4",
       "singers": "Arijit Singh",
-      "section": "Lead-in and chorus",
+      "section": "Opening verse",
       "lines": [
         {
-          "cue": "Andhera tera maine…",
+          "cue": "Achha chalta hoon…",
           "singer": "Arijit Singh",
-          "en": "I took your darkness for myself"
+          "en": "Okay, I'll be going. Remember me in your prayers"
         },
         {
-          "cue": "Mera ujla sitaara…",
+          "cue": "Mere zikar ka…",
           "singer": "Arijit Singh",
-          "en": "And gave my shining star to you"
+          "en": "Keep the taste of my name on your tongue"
         },
         {
-          "cue": "Channa mereya…",
+          "cue": "Dil ke sandookon…",
           "singer": "Arijit Singh",
-          "en": "O my moon, my moon… my beloved, O love"
+          "en": "Keep my good deeds in the chests of your heart"
+        },
+        {
+          "cue": "Chitthi taaron mein…",
+          "singer": "Arijit Singh",
+          "en": "Send my regards in your letters and telegrams too"
         }
       ],
-      "notes": "Channa (moon) is a Punjabi endearment for a beloved."
+      "notes": "Zikr is mention, a sandook is a trunk or chest and chitthi-taar are letters and telegrams. The title line isn't among these lines."
     },
     {
       "title": "Aankh Marey",
