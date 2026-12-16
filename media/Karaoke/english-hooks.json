@@ -348,25 +348,30 @@
       "year": 2001,
       "level": "Easy",
       "order": 13,
+      "clip_no": 4,
+      "clip": "Kabhi Khushi Kabhi Gam.mp4",
       "singers": "Lata Mangeshkar",
-      "section": "Chorus",
+      "section": "Opening lines",
       "lines": [
         {
-          "cue": "Kabhi khushi kabhie…",
+          "cue": "Meri saanson mein…",
           "singer": "Lata Mangeshkar",
-          "en": "Sometimes joy, sometimes sorrow"
+          "en": "In every breath I take, you live",
+          "x": 2
         },
         {
-          "cue": "Na judaa honge…",
+          "cue": "Mera jeevan to…",
           "singer": "Lata Mangeshkar",
-          "en": "We will never be apart"
+          "en": "My life is nothing but your shadow",
+          "x": 2
         },
         {
-          "cue": "Kabhi khushi kabhie…",
+          "cue": "Teri pooja karoon…",
           "singer": "Lata Mangeshkar",
-          "en": "Sometimes joy, sometimes sorrow"
+          "en": "I worship you every moment"
         }
-      ]
+      ],
+      "notes": "Sung as a prayer to Lord Krishna. Saaya means shadow; har-dam means every moment. The first two lines are sung twice as a pair. The title line isn't in this clip."
     },
     {
       "title": "Dil Chahta Hai",
