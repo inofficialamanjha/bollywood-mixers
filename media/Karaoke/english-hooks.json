@@ -293,20 +293,28 @@
       "year": 1995,
       "level": "Easy",
       "order": 9,
+      "clip_no": 12,
+      "clip": "Tujhe Dekha To Yeh Jaana Sanam.mp4",
       "singers": "Kumar Sanu, Lata Mangeshkar",
       "section": "Mukhda (opening refrain)",
       "lines": [
         {
-          "cue": "Tujhe dekha to…",
-          "singer": "Kumar Sanu",
-          "en": "When I saw you, that's when I knew, my love"
-        },
-        {
           "cue": "Pyaar hota hai…",
           "singer": "Kumar Sanu",
-          "en": "That love is a madness, my love"
+          "en": "Love is crazy, my beloved"
+        },
+        {
+          "cue": "Ab yahan se…",
+          "singer": "Kumar Sanu",
+          "en": "Now where would I go from here"
+        },
+        {
+          "cue": "Teri baahon mein…",
+          "singer": "Kumar Sanu",
+          "en": "Let me die in your arms"
         }
-      ]
+      ],
+      "notes": "Deewana means crazy (in love) and sanam means beloved. Hum (we) means I here. The title line isn't among these lines."
     },
     {
       "title": "Pardesi Pardesi",
