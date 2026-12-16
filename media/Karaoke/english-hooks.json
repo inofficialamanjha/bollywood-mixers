@@ -505,30 +505,29 @@
       "year": 2004,
       "level": "Easy",
       "order": 18,
+      "clip_no": 14,
+      "clip": "Mujhse Shaadi Karogi.mp4",
       "singers": "Sonu Nigam, Udit Narayan, Sunidhi Chauhan",
       "section": "Chorus",
       "lines": [
         {
           "cue": "Kab tak jawaani…",
           "singer": "Sonu Nigam & Udit Narayan",
-          "en": "How long will you hide your youth, my queen?"
+          "en": "How long will you hide your youth, my queen?",
+          "x": 2
         },
         {
           "cue": "Kanwaaron ko kitna…",
           "singer": "Sonu Nigam & Udit Narayan",
-          "en": "How long will you tease us bachelors, my queen?"
+          "en": "How much will you torment the bachelors, my queen?"
         },
         {
           "cue": "Kabhi to kisi ki…",
           "singer": "Sonu Nigam & Udit Narayan",
-          "en": "Someday you'll be somebody's bride"
-        },
-        {
-          "cue": "Mujhse shaadi karogi…",
-          "singer": "Sonu Nigam & Udit Narayan",
-          "en": "Will you marry me?"
+          "en": "Someday you'll be someone's bride"
         }
-      ]
+      ],
+      "notes": "Line 1 is sung twice (with haan, then arre). Jawaani is youth, kanwaare are bachelors and dulhaniya is bride. The title line isn't among these lines."
     },
     {
       "title": "Dus Bahane",
