@@ -983,21 +983,33 @@
       "year": 2022,
       "level": "Hard",
       "order": 38,
+      "clip_no": 11,
+      "clip": "Kesariya.mp4",
       "singers": "Arijit Singh",
-      "section": "Chorus",
+      "section": "Opening verse",
       "lines": [
         {
-          "cue": "Kesariya tera ishq…",
+          "cue": "Rabba ne…",
           "singer": "Arijit Singh",
-          "en": "Saffron is your love, my beloved"
+          "en": "When God was making you"
         },
         {
-          "cue": "Rang jaaun jo main…",
+          "cue": "Kardi hain husn…",
           "singer": "Arijit Singh",
-          "en": "One touch, and I'm dyed in its colour"
+          "en": "He emptied all of beauty's treasure chests"
+        },
+        {
+          "cue": "Kajal ki siyahi…",
+          "singer": "Arijit Singh",
+          "en": "With the ink of your kohl, you've written"
+        },
+        {
+          "cue": "Jaane kitno ki…",
+          "singer": "Arijit Singh",
+          "en": "The love stories of who knows how many"
         }
       ],
-      "notes": "Kesariya = saffron-coloured."
+      "notes": "Tijori is a safe or treasure chest; siyahi is ink and kajal is kohl. 'Love storiyaan' is English in the lyric too. The title refrain isn't among these lines; kesariya means saffron-coloured."
     },
     {
       "title": "What Jhumka?",
