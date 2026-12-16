@@ -320,27 +320,33 @@
       "year": 1998,
       "level": "Hard",
       "order": 12,
+      "clip_no": 5,
+      "clip": "Chaiya Chaiya.mp4",
       "singers": "Sukhwinder Singh, Sapna Awasthi",
-      "section": "Refrain and chorus",
+      "section": "Post-chorus",
       "lines": [
         {
-          "cue": "Jinke sar ho…",
-          "singer": "Sukhwinder Singh",
-          "en": "Those whose heads are shaded by love"
+          "cue": "Woh yaar hai…",
+          "singer": "Sukhwinder Singh & Sapna Awasthi",
+          "en": "That beloved who is like a fragrance"
         },
         {
-          "cue": "Paaon ke neeche…",
-          "singer": "Sukhwinder Singh",
-          "en": "Will find paradise beneath their feet"
+          "cue": "Jiski zubaan…",
+          "singer": "Sukhwinder Singh & Sapna Awasthi",
+          "en": "Whose speech is like Urdu"
         },
         {
-          "cue": "Chal chaiyya chaiyya…",
-          "singer": "Sukhwinder Singh & chorus",
-          "en": "Walk in the shade, the shade, the shade, the shade",
-          "x": 2
+          "cue": "Meri shaam raat…",
+          "singer": "Sukhwinder Singh & Sapna Awasthi",
+          "en": "My evening, my night, my universe"
+        },
+        {
+          "cue": "Woh yaar mera…",
+          "singer": "Sukhwinder Singh & Sapna Awasthi",
+          "en": "That beloved of mine, my love, my love"
         }
       ],
-      "notes": "Chaiyya = shade."
+      "notes": "Yaar and saiyaan both mean beloved. Zubaan is tongue or way of speaking, and Urdu stands for refined, poetic speech; kaaynaat means universe. The clip is the stanza's first pass (from 1:36 in the original); it returns near the end. The title refrain isn't among these lines; chaiyya means shade."
     },
     {
       "title": "Kabhi Khushi Kabhie Gham",
