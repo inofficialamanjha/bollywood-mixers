@@ -1078,6 +1078,40 @@
         }
       ],
       "notes": "Tauba tauba ≈ 'God forgive me!' or 'OMG'. The lyrics are Punjabi."
+    },
+    {
+      "title": "1 2 3 4 Get on the Dance Floor",
+      "film": "Chennai Express",
+      "year": 2013,
+      "level": "Medium",
+      "order": 41,
+      "clip_no": 15,
+      "clip": "1 2 3 4.mp4",
+      "singers": "Vishal Dadlani, Hamsika Iyer",
+      "section": "Female verse",
+      "lines": [
+        {
+          "cue": "Poonam ke chand…",
+          "singer": "Hamsika Iyer",
+          "en": "The full moon"
+        },
+        {
+          "cue": "Ghoonghat ke neeche…",
+          "singer": "Hamsika Iyer",
+          "en": "Hidden beneath my veil"
+        },
+        {
+          "cue": "Laayi tere…",
+          "singer": "Hamsika Iyer",
+          "en": "I've brought for you"
+        },
+        {
+          "cue": "Duniya se nazarein…",
+          "singer": "Hamsika Iyer",
+          "en": "Stealing past the eyes of the world"
+        }
+      ],
+      "notes": "Added after the original top 40. Poonam ka chand is the full moon, a ghoonghat is a veil drawn over the face and nazarein churana is to dodge someone's eyes. The title line isn't among these lines."
     }
   ]
 }
