@@ -730,21 +730,33 @@
       "year": 2010,
       "level": "Easy",
       "order": 28,
+      "clip_no": 16,
+      "clip": "Sheila ki Jawani.mp4",
       "singers": "Sunidhi Chauhan, Vishal Dadlani",
-      "section": "Chorus",
+      "section": "Verse",
       "lines": [
         {
-          "cue": "My name is Sheila…",
+          "cue": "Ab dil karta hai…",
           "singer": "Sunidhi Chauhan",
-          "en": "My name is Sheila, Sheila's in her prime"
+          "en": "Now, slowly, slowly, I feel like"
         },
         {
-          "cue": "I'm too sexy for you…",
+          "cue": "Main toh khudko…",
           "singer": "Sunidhi Chauhan",
-          "en": "I'm too sexy for you, you'll never get your hands on me"
+          "en": "Giving myself a hug"
+        },
+        {
+          "cue": "Kisi aur ki…",
+          "singer": "Sunidhi Chauhan",
+          "en": "Why would I need anyone else?"
+        },
+        {
+          "cue": "Main toh khud se…",
+          "singer": "Sunidhi Chauhan",
+          "en": "I'll fall in love with my own self"
         }
       ],
-      "notes": "'My name is Sheila' and 'I'm too sexy for you' are English in the original. The couplet repeats."
+      "notes": "Dil karta hai means 'I feel like', gale lagaana is to hug and pyaar jagaana is to awaken love. The title line isn't among these lines."
     },
     {
       "title": "Tum Hi Ho",
