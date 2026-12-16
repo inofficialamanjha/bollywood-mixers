@@ -12,28 +12,30 @@
       "year": 1998,
       "level": "Demo",
       "order": 0,
+      "clip_no": 6,
+      "clip": "Kuch Kuch Hota Hai.mp4",
       "singers": "Udit Narayan, Alka Yagnik",
       "section": "Mukhda (opening refrain)",
       "lines": [
         {
           "cue": "Tum paas aaye…",
           "singer": "Udit Narayan",
-          "en": "You came so close… you smiled just like this…"
+          "en": "You came close, you smiled like that"
         },
         {
           "cue": "Tumne na jaane…",
           "singer": "Udit Narayan",
-          "en": "Who knows what dreams you've shown to me"
+          "en": "Who knows what dreams you've shown me"
         },
         {
           "cue": "Ab to mera dil…",
           "singer": "Udit Narayan",
-          "en": "Now my heart can neither wake nor sleep"
+          "en": "Now my heart neither wakes nor sleeps"
         },
         {
           "cue": "Kya karoon haaye…",
           "singer": "Udit Narayan",
-          "en": "What do I do? Oh, something… something happens"
+          "en": "What do I do? Oh, something happens to me"
         }
       ],
       "notes": "Alka Yagnik then sings the same lines. The title literally means 'something, something happens'."
@@ -92,26 +94,43 @@
       "year": 1975,
       "level": "Easy",
       "order": 3,
+      "clip_no": 7,
+      "clip": "Yeh Dosti Hum Nahi.mp4",
       "singers": "Kishore Kumar, Manna Dey",
-      "section": "Mukhda (opening refrain)",
+      "section": "First verse",
       "lines": [
         {
-          "cue": "Yeh dosti hum…",
+          "cue": "Are meri jeet…",
           "singer": "Kishore Kumar & Manna Dey",
-          "en": "This friendship we will never break"
+          "en": "Hey, my win is your win"
         },
         {
-          "cue": "Todenge dam magar…",
+          "cue": "Teri haar…",
           "singer": "Kishore Kumar & Manna Dey",
-          "en": "We'd sooner breathe our last, but"
+          "en": "Your loss is my loss"
         },
         {
-          "cue": "Tera saath na…",
+          "cue": "Sun aye mere…",
           "singer": "Kishore Kumar & Manna Dey",
-          "en": "We'll never leave your side"
+          "en": "Listen, O my friend"
+        },
+        {
+          "cue": "Tera gham…",
+          "singer": "Kishore Kumar & Manna Dey",
+          "en": "Your sorrow is my sorrow"
+        },
+        {
+          "cue": "Meri jaan…",
+          "singer": "Kishore Kumar & Manna Dey",
+          "en": "My life is your life"
+        },
+        {
+          "cue": "Aisa apna…",
+          "singer": "Kishore Kumar & Manna Dey",
+          "en": "Such is our love"
         }
       ],
-      "notes": "'Dam todna' (to break one's breath) means to die, so line 2 plays on 'breaking'."
+      "notes": "Yaar means friend and jaan here means life. Lines 4–6 are the second voice's reply. The title refrain isn't among these lines."
     },
     {
       "title": "Ek Do Teen",
@@ -151,25 +170,33 @@
       "year": 1992,
       "level": "Medium",
       "order": 5,
+      "clip_no": 8,
+      "clip": "Pehla Nasha.mp4",
       "singers": "Udit Narayan, Sadhana Sargam",
-      "section": "Mukhda (opening refrain)",
+      "section": "First verse",
       "lines": [
         {
-          "cue": "Pehla nasha…",
+          "cue": "Udta hi phiroon…",
           "singer": "Udit Narayan",
-          "en": "First intoxication, first sweet haze"
+          "en": "Shall I fly about somewhere in these winds"
         },
         {
-          "cue": "Naya pyaar hai…",
+          "cue": "Ya main jhool…",
           "singer": "Udit Narayan",
-          "en": "It's a new love, a new kind of wait"
+          "en": "Or shall I swing somewhere in these clouds"
         },
         {
-          "cue": "Kar loon main kya…",
+          "cue": "Ek kar doon…",
           "singer": "Udit Narayan",
-          "en": "What do I do with the state I'm in? O restless heart, you tell me"
+          "en": "Shall I make the sky and earth one"
+        },
+        {
+          "cue": "Kaho yaaron…",
+          "singer": "Udit Narayan",
+          "en": "Tell me, friends, what to do and what not"
         }
-      ]
+      ],
+      "notes": "Ghata is a dark rain cloud. Zameen-aasmaan ek karna (to make earth and sky one) also means to move heaven and earth. The title refrain isn't among these lines."
     },
     {
       "title": "Ek Ladki Ko Dekha",
