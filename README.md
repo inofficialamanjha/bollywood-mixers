@@ -25,6 +25,7 @@ A house-party game played over LAN. Teams hear a Bollywood song whose **Hindi vo
 - [x] Demo vocal takes: six Indian-accent English takes of the *Kuch Kuch Hota Hai* hook (see [Media prep](#media-prep))
 - [x] Demo translated song: the English line on the *Kuch Kuch Hota Hai* karaoke tune (see [Translated songs](#translated-songs))
 - [ ] Pick the final 20 and their running order
+- [ ] English hook lines, added song by song as the hook clips are cut → [`docs/english-hooks.md`](docs/english-hooks.md)
 - [ ] Translated songs for the final 20 (kept locally, never committed)
 - [ ] Game server: teams, rounds, timestamps, countdown
 - [ ] Judging and scoring, including AI suggestions
@@ -80,7 +81,7 @@ python tools\mix\make_translated.py media\lines\kuch-kuch-hota-hai.json --all-ta
 
 ## Repo notes
 
-- `docs/` holds game design docs, starting with the song shortlist.
+- `docs/` holds game design docs: the song shortlist and the English hook lines.
 - `media/lines/` holds the per-song line specs, and `tools/` holds the media-prep scripts.
 - `.ref/` holds a local copy of *Office Scribble*, used as the reference codebase. It is not tracked because it has its own git repo.
 - Audio is **never committed**: song audio is copyrighted, and vocal takes can be regenerated. `.gitignore` blocks common audio and video formats.
