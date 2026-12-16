@@ -1,0 +1,989 @@
+{
+  "not_captured": [
+    "Dhoom Machale",
+    "Kajra Re",
+    "Beedi",
+    "Badtameez Dil"
+  ],
+  "songs": [
+    {
+      "title": "Kuch Kuch Hota Hai",
+      "film": "Kuch Kuch Hota Hai",
+      "year": 1998,
+      "level": "Demo",
+      "order": 0,
+      "singers": "Udit Narayan, Alka Yagnik",
+      "section": "Mukhda (opening refrain)",
+      "lines": [
+        {
+          "cue": "Tum paas aaye…",
+          "singer": "Udit Narayan",
+          "en": "You came so close… you smiled just like this…"
+        },
+        {
+          "cue": "Tumne na jaane…",
+          "singer": "Udit Narayan",
+          "en": "Who knows what dreams you've shown to me"
+        },
+        {
+          "cue": "Ab to mera dil…",
+          "singer": "Udit Narayan",
+          "en": "Now my heart can neither wake nor sleep"
+        },
+        {
+          "cue": "Kya karoon haaye…",
+          "singer": "Udit Narayan",
+          "en": "What do I do? Oh, something… something happens"
+        }
+      ],
+      "notes": "Alka Yagnik then sings the same lines. The title literally means 'something, something happens'."
+    },
+    {
+      "title": "Mere Sapnon Ki Rani",
+      "film": "Aradhana",
+      "year": 1969,
+      "level": "Easy",
+      "order": 1,
+      "singers": "Kishore Kumar",
+      "section": "Mukhda (opening refrain)",
+      "lines": [
+        {
+          "cue": "Mere sapnon ki raani…",
+          "singer": "Kishore Kumar",
+          "en": "Queen of my dreams, when will you come?"
+        },
+        {
+          "cue": "Aayi rut mastaani…",
+          "singer": "Kishore Kumar",
+          "en": "The heady season's here, when will you come?"
+        },
+        {
+          "cue": "Beeti jaaye zindagaani…",
+          "singer": "Kishore Kumar",
+          "en": "My life is slipping by, when will you come?"
+        }
+      ]
+    },
+    {
+      "title": "Chura Liya Hai Tumne Jo Dil Ko",
+      "film": "Yaadon Ki Baaraat",
+      "year": 1973,
+      "level": "Medium",
+      "order": 2,
+      "singers": "Asha Bhosle, Mohammed Rafi",
+      "section": "Mukhda (opening refrain)",
+      "lines": [
+        {
+          "cue": "Chura liya hai…",
+          "singer": "Asha Bhosle",
+          "en": "Now that you've stolen my heart away"
+        },
+        {
+          "cue": "Nazar nahin churaana…",
+          "singer": "Asha Bhosle",
+          "en": "Don't you steal your eyes away, my love"
+        }
+      ],
+      "notes": "'Nazar churaana' (to steal one's gaze) means to look away, so the line plays on 'stealing'."
+    },
+    {
+      "title": "Yeh Dosti",
+      "film": "Sholay",
+      "year": 1975,
+      "level": "Easy",
+      "order": 3,
+      "singers": "Kishore Kumar, Manna Dey",
+      "section": "Mukhda (opening refrain)",
+      "lines": [
+        {
+          "cue": "Yeh dosti hum…",
+          "singer": "Kishore Kumar & Manna Dey",
+          "en": "This friendship we will never break"
+        },
+        {
+          "cue": "Todenge dam magar…",
+          "singer": "Kishore Kumar & Manna Dey",
+          "en": "We'd sooner breathe our last, but"
+        },
+        {
+          "cue": "Tera saath na…",
+          "singer": "Kishore Kumar & Manna Dey",
+          "en": "We'll never leave your side"
+        }
+      ],
+      "notes": "'Dam todna' (to break one's breath) means to die, so line 2 plays on 'breaking'."
+    },
+    {
+      "title": "Ek Do Teen",
+      "film": "Tezaab",
+      "year": 1988,
+      "level": "Easy",
+      "order": 4,
+      "singers": "Alka Yagnik",
+      "section": "Counting chorus",
+      "lines": [
+        {
+          "cue": "Ek do teen chaar…",
+          "singer": "Alka Yagnik",
+          "en": "One, two, three, four, five, six, seven"
+        },
+        {
+          "cue": "Aath nau das…",
+          "singer": "Alka Yagnik",
+          "en": "Eight, nine, ten, eleven, twelve, thirteen"
+        },
+        {
+          "cue": "Tera karoon, tera karoon…",
+          "singer": "Alka Yagnik",
+          "en": "For you, for you, I count the days and wait"
+        },
+        {
+          "cue": "Aaja piya aayi…",
+          "singer": "Alka Yagnik",
+          "en": "Come, my love, the spring is here"
+        }
+      ],
+      "notes": "Lines 3–4 are sung twice. The count stops at terah (13), which rolls into tera (yours)."
+    },
+    {
+      "title": "Pehla Nasha",
+      "film": "Jo Jeeta Wohi Sikandar",
+      "year": 1992,
+      "level": "Medium",
+      "order": 5,
+      "singers": "Udit Narayan, Sadhana Sargam",
+      "section": "Mukhda (opening refrain)",
+      "lines": [
+        {
+          "cue": "Pehla nasha…",
+          "singer": "Udit Narayan",
+          "en": "First intoxication, first sweet haze"
+        },
+        {
+          "cue": "Naya pyaar hai…",
+          "singer": "Udit Narayan",
+          "en": "It's a new love, a new kind of wait"
+        },
+        {
+          "cue": "Kar loon main kya…",
+          "singer": "Udit Narayan",
+          "en": "What do I do with the state I'm in? O restless heart, you tell me"
+        }
+      ]
+    },
+    {
+      "title": "Ek Ladki Ko Dekha",
+      "film": "1942: A Love Story",
+      "year": 1994,
+      "level": "Medium",
+      "order": 6,
+      "singers": "Kumar Sanu",
+      "section": "Mukhda (opening refrain)",
+      "lines": [
+        {
+          "cue": "Ek ladki ko dekha…",
+          "singer": "Kumar Sanu",
+          "en": "I saw a girl, and this is how it felt"
+        },
+        {
+          "cue": "Jaise khilta gulaab…",
+          "singer": "Kumar Sanu",
+          "en": "Like a rose in bloom"
+        },
+        {
+          "cue": "Jaise shaayar ka…",
+          "singer": "Kumar Sanu",
+          "en": "Like a poet's dream"
+        }
+      ]
+    },
+    {
+      "title": "Tu Cheez Badi Hai Mast Mast",
+      "film": "Mohra",
+      "year": 1994,
+      "level": "Easy",
+      "order": 7,
+      "singers": "Udit Narayan, Kavita Krishnamurthy",
+      "section": "Chorus",
+      "lines": [
+        {
+          "cue": "Tu cheez badi hai…",
+          "singer": "Udit Narayan",
+          "en": "You're such a wild, wild thing, you're such a wild thing",
+          "x": 2
+        },
+        {
+          "cue": "Nahin tujhko koi…",
+          "singer": "Udit Narayan",
+          "en": "You're not aware, aware at all",
+          "x": 2
+        },
+        {
+          "cue": "Uspar joban ka…",
+          "singer": "Udit Narayan",
+          "en": "And on top of that, your youth's in full flow, flow"
+        }
+      ],
+      "notes": "The tune is based on Nusrat Fateh Ali Khan's 'Dam Mast Qalandar', so expect that as a reference."
+    },
+    {
+      "title": "Didi Tera Devar Deewana",
+      "film": "Hum Aapke Hain Koun..!",
+      "year": 1994,
+      "level": "Easy",
+      "order": 8,
+      "singers": "Lata Mangeshkar, S. P. Balasubrahmanyam",
+      "section": "Chorus",
+      "lines": [
+        {
+          "cue": "Didi tera devar…",
+          "singer": "Lata Mangeshkar",
+          "en": "Sister, your brother-in-law's gone crazy"
+        },
+        {
+          "cue": "Haaye Ram kudiyon…",
+          "singer": "Lata Mangeshkar",
+          "en": "Oh Lord, he's out there baiting the girls"
+        }
+      ],
+      "notes": "The couplet is sung twice. Devar = husband's younger brother; 'daana daalna' (to scatter grain) = to bait or flirt."
+    },
+    {
+      "title": "Tujhe Dekha To Yeh Jaana Sanam",
+      "film": "Dilwale Dulhania Le Jayenge",
+      "year": 1995,
+      "level": "Easy",
+      "order": 9,
+      "singers": "Kumar Sanu, Lata Mangeshkar",
+      "section": "Mukhda (opening refrain)",
+      "lines": [
+        {
+          "cue": "Tujhe dekha to…",
+          "singer": "Kumar Sanu",
+          "en": "When I saw you, that's when I knew, my love"
+        },
+        {
+          "cue": "Pyaar hota hai…",
+          "singer": "Kumar Sanu",
+          "en": "That love is a madness, my love"
+        }
+      ]
+    },
+    {
+      "title": "Pardesi Pardesi",
+      "film": "Raja Hindustani",
+      "year": 1996,
+      "level": "Easy",
+      "order": 10,
+      "singers": "Udit Narayan, Alka Yagnik, Sapna Awasthi",
+      "section": "Chorus",
+      "lines": [
+        {
+          "cue": "Pardesi pardesi jaana…",
+          "singer": "Udit Narayan, Alka Yagnik or Sapna Awasthi",
+          "en": "Stranger, O stranger, please don't go"
+        },
+        {
+          "cue": "Mujhe chhod ke…",
+          "singer": "Udit Narayan, Alka Yagnik or Sapna Awasthi",
+          "en": "Leaving me behind, leaving me behind"
+        }
+      ],
+      "notes": "The three singers trade these lines, so match the voice in your clip. Pardesi = stranger, someone from far away."
+    },
+    {
+      "title": "Dil To Pagal Hai",
+      "film": "Dil To Pagal Hai",
+      "year": 1997,
+      "level": "Easy",
+      "order": 11,
+      "singers": "Lata Mangeshkar, Udit Narayan",
+      "section": "Chorus",
+      "lines": [
+        {
+          "cue": "Hansaata hai yahi…",
+          "singer": "Lata Mangeshkar & Udit Narayan",
+          "en": "It's the one that makes you laugh, the one that makes you cry"
+        },
+        {
+          "cue": "Dil to pagal hai…",
+          "singer": "Lata Mangeshkar & Udit Narayan",
+          "en": "The heart is crazy, the heart is mad",
+          "x": 2
+        }
+      ],
+      "notes": "After the 'tu ru ru' vocalise, the song opens straight into line 2, sung twice."
+    },
+    {
+      "title": "Chaiyya Chaiyya",
+      "film": "Dil Se..",
+      "year": 1998,
+      "level": "Hard",
+      "order": 12,
+      "singers": "Sukhwinder Singh, Sapna Awasthi",
+      "section": "Refrain and chorus",
+      "lines": [
+        {
+          "cue": "Jinke sar ho…",
+          "singer": "Sukhwinder Singh",
+          "en": "Those whose heads are shaded by love"
+        },
+        {
+          "cue": "Paaon ke neeche…",
+          "singer": "Sukhwinder Singh",
+          "en": "Will find paradise beneath their feet"
+        },
+        {
+          "cue": "Chal chaiyya chaiyya…",
+          "singer": "Sukhwinder Singh & chorus",
+          "en": "Walk in the shade, the shade, the shade, the shade",
+          "x": 2
+        }
+      ],
+      "notes": "Chaiyya = shade."
+    },
+    {
+      "title": "Kabhi Khushi Kabhie Gham",
+      "film": "Kabhi Khushi Kabhie Gham...",
+      "year": 2001,
+      "level": "Easy",
+      "order": 13,
+      "singers": "Lata Mangeshkar",
+      "section": "Chorus",
+      "lines": [
+        {
+          "cue": "Kabhi khushi kabhie…",
+          "singer": "Lata Mangeshkar",
+          "en": "Sometimes joy, sometimes sorrow"
+        },
+        {
+          "cue": "Na judaa honge…",
+          "singer": "Lata Mangeshkar",
+          "en": "We will never be apart"
+        },
+        {
+          "cue": "Kabhi khushi kabhie…",
+          "singer": "Lata Mangeshkar",
+          "en": "Sometimes joy, sometimes sorrow"
+        }
+      ]
+    },
+    {
+      "title": "Dil Chahta Hai",
+      "film": "Dil Chahta Hai",
+      "year": 2001,
+      "level": "Medium",
+      "order": 14,
+      "singers": "Shankar Mahadevan",
+      "section": "Chorus",
+      "lines": [
+        {
+          "cue": "Dil chahta hai, kabhi…",
+          "singer": "Shankar Mahadevan",
+          "en": "The heart wants these shining days to never end"
+        },
+        {
+          "cue": "Dil chahta hai, hum…",
+          "singer": "Shankar Mahadevan",
+          "en": "The heart wants us never to be without our friends"
+        }
+      ]
+    },
+    {
+      "title": "Kal Ho Naa Ho",
+      "film": "Kal Ho Naa Ho",
+      "year": 2003,
+      "level": "Easy",
+      "order": 15,
+      "singers": "Sonu Nigam",
+      "section": "Mukhda (opening refrain)",
+      "lines": [
+        {
+          "cue": "Har ghadi badal…",
+          "singer": "Sonu Nigam",
+          "en": "Every moment, life keeps changing its face"
+        },
+        {
+          "cue": "Chhaon hai kabhi…",
+          "singer": "Sonu Nigam",
+          "en": "Sometimes it's shade, sometimes sunshine, this life"
+        },
+        {
+          "cue": "Har pal yahaan…",
+          "singer": "Sonu Nigam",
+          "en": "Live every moment here to the full"
+        },
+        {
+          "cue": "Jo hai sama…",
+          "singer": "Sonu Nigam",
+          "en": "This moment is here; tomorrow may not be"
+        }
+      ]
+    },
+    {
+      "title": "Main Hoon Na",
+      "film": "Main Hoon Na",
+      "year": 2004,
+      "level": "Easy",
+      "order": 16,
+      "singers": "Sonu Nigam, Shreya Ghoshal",
+      "section": "Chorus",
+      "lines": [
+        {
+          "cue": "Kiska hai ye…",
+          "singer": "Sonu Nigam",
+          "en": "Who is it you're waiting for? I'm here, aren't I?"
+        },
+        {
+          "cue": "Dekh lo idhar…",
+          "singer": "Sonu Nigam",
+          "en": "Just look this way once; I'm here, aren't I?"
+        }
+      ]
+    },
+    {
+      "title": "Mujhse Shaadi Karogi",
+      "film": "Mujhse Shaadi Karogi",
+      "year": 2004,
+      "level": "Easy",
+      "order": 18,
+      "singers": "Sonu Nigam, Udit Narayan, Sunidhi Chauhan",
+      "section": "Chorus",
+      "lines": [
+        {
+          "cue": "Kab tak jawaani…",
+          "singer": "Sonu Nigam & Udit Narayan",
+          "en": "How long will you hide your youth, my queen?"
+        },
+        {
+          "cue": "Kanwaaron ko kitna…",
+          "singer": "Sonu Nigam & Udit Narayan",
+          "en": "How long will you tease us bachelors, my queen?"
+        },
+        {
+          "cue": "Kabhi to kisi ki…",
+          "singer": "Sonu Nigam & Udit Narayan",
+          "en": "Someday you'll be somebody's bride"
+        },
+        {
+          "cue": "Mujhse shaadi karogi…",
+          "singer": "Sonu Nigam & Udit Narayan",
+          "en": "Will you marry me?"
+        }
+      ]
+    },
+    {
+      "title": "Dus Bahane",
+      "film": "Dus",
+      "year": 2005,
+      "level": "Easy",
+      "order": 20,
+      "singers": "KK, Shaan",
+      "section": "Chorus",
+      "lines": [
+        {
+          "cue": "I looked at you…",
+          "singer": "KK & Shaan",
+          "en": "I looked at you, you looked at me, and then came trouble"
+        },
+        {
+          "cue": "And you became…",
+          "singer": "KK & Shaan",
+          "en": "And you became my destiny, you're where I'm headed"
+        },
+        {
+          "cue": "Dus bahaane karke…",
+          "singer": "KK & Shaan",
+          "en": "With ten excuses you stole my heart, stole my heart",
+          "x": 3
+        }
+      ],
+      "notes": "'I looked at you' and 'And you became' are English in the original. Remade as 'Dus Bahane 2.0' in Baaghi 3 (2020)."
+    },
+    {
+      "title": "Rang De Basanti",
+      "film": "Rang De Basanti",
+      "year": 2006,
+      "level": "Medium",
+      "order": 21,
+      "singers": "Daler Mehndi, K. S. Chithra",
+      "section": "Chorus",
+      "lines": [
+        {
+          "cue": "Aur mohe tu rang…",
+          "singer": "Daler Mehndi",
+          "en": "And paint me in spring's saffron, my friend"
+        },
+        {
+          "cue": "Mohe tu rang de…",
+          "singer": "Daler Mehndi",
+          "en": "Paint me in spring's saffron"
+        },
+        {
+          "cue": "Mohe, mohe tu…",
+          "singer": "Daler Mehndi",
+          "en": "Me, oh me, paint me in saffron",
+          "x": 4
+        }
+      ],
+      "notes": "Basanti = the yellow-saffron of spring; the phrase echoes the patriotic song 'Mera Rang De Basanti Chola'."
+    },
+    {
+      "title": "Kabhi Alvida Naa Kehna",
+      "film": "Kabhi Alvida Naa Kehna",
+      "year": 2006,
+      "level": "Medium",
+      "order": 23,
+      "singers": "Sonu Nigam, Alka Yagnik",
+      "section": "Chorus",
+      "lines": [
+        {
+          "cue": "Ho raha hai judaa…",
+          "singer": "Sonu Nigam & Alka Yagnik",
+          "en": "Our two roads are drifting apart"
+        },
+        {
+          "cue": "Door jaake bhi…",
+          "singer": "Sonu Nigam & Alka Yagnik",
+          "en": "Even far from me, live on in my memories"
+        },
+        {
+          "cue": "Kabhi alvida…",
+          "singer": "Sonu Nigam & Alka Yagnik",
+          "en": "Never say goodbye",
+          "x": 2
+        }
+      ],
+      "notes": "Not to be confused with Kishore Kumar's 'Chalte Chalte' (1976), which also says 'never say goodbye'."
+    },
+    {
+      "title": "Chak De! India",
+      "film": "Chak De! India",
+      "year": 2007,
+      "level": "Easy",
+      "order": 24,
+      "singers": "Sukhwinder Singh, Salim Merchant, Marianne D'Cruz",
+      "section": "Chorus",
+      "lines": [
+        {
+          "cue": "O koi to chal…",
+          "singer": "Sukhwinder Singh",
+          "en": "Come on, let's dig in our heels for once"
+        },
+        {
+          "cue": "Doobe tariye…",
+          "singer": "Sukhwinder Singh",
+          "en": "Sink or swim, or die trying"
+        },
+        {
+          "cue": "O chak de…",
+          "singer": "Sukhwinder Singh & chorus",
+          "en": "Oh, go for it, oh, go for it, India!",
+          "x": 2
+        }
+      ],
+      "notes": "Chak de (Punjabi) = lift it, i.e. go for it."
+    },
+    {
+      "title": "Tujh Mein Rab Dikhta Hai",
+      "film": "Rab Ne Bana Di Jodi",
+      "year": 2008,
+      "level": "Easy",
+      "order": 25,
+      "singers": "Roop Kumar Rathod",
+      "section": "Chorus",
+      "lines": [
+        {
+          "cue": "Tujh mein rab…",
+          "singer": "Roop Kumar Rathod",
+          "en": "I see God in you, my love, what do I do?"
+        },
+        {
+          "cue": "Sajde sar jhukta…",
+          "singer": "Roop Kumar Rathod",
+          "en": "My head bows down in prayer, my love, what do I do?"
+        }
+      ]
+    },
+    {
+      "title": "Behti Hawa Sa Tha Woh",
+      "film": "3 Idiots",
+      "year": 2009,
+      "level": "Medium",
+      "order": 26,
+      "singers": "Shaan, Shantanu Moitra",
+      "section": "Chorus",
+      "lines": [
+        {
+          "cue": "Behti hawa sa…",
+          "singer": "Shaan",
+          "en": "He was like a flowing breeze"
+        },
+        {
+          "cue": "Udti patang sa…",
+          "singer": "Shaan",
+          "en": "He was like a flying kite"
+        },
+        {
+          "cue": "Kahan gaya usey…",
+          "singer": "Shaan",
+          "en": "Where did he go? Go find him"
+        }
+      ]
+    },
+    {
+      "title": "Munni Badnaam Hui",
+      "film": "Dabangg",
+      "year": 2010,
+      "level": "Easy",
+      "order": 27,
+      "singers": "Mamta Sharma, Aishwarya Nigam",
+      "section": "Chorus",
+      "lines": [
+        {
+          "cue": "Munni badnaam hui…",
+          "singer": "Mamta Sharma",
+          "en": "Munni's got a bad name, darling, all for you",
+          "x": 3
+        },
+        {
+          "cue": "Munni ke gaal…",
+          "singer": "Mamta Sharma",
+          "en": "Munni's cheeks are rosy, her eyes are tipsy, her walk is royal"
+        },
+        {
+          "cue": "Le Zandu Balm…",
+          "singer": "Mamta Sharma",
+          "en": "Look, she's turned into Zandu Balm, darling, for you"
+        }
+      ],
+      "notes": "'Darling' is English in the original. Zandu Balm is a popular Indian pain balm."
+    },
+    {
+      "title": "Sheila Ki Jawani",
+      "film": "Tees Maar Khan",
+      "year": 2010,
+      "level": "Easy",
+      "order": 28,
+      "singers": "Sunidhi Chauhan, Vishal Dadlani",
+      "section": "Chorus",
+      "lines": [
+        {
+          "cue": "My name is Sheila…",
+          "singer": "Sunidhi Chauhan",
+          "en": "My name is Sheila, Sheila's in her prime"
+        },
+        {
+          "cue": "I'm too sexy for you…",
+          "singer": "Sunidhi Chauhan",
+          "en": "I'm too sexy for you, you'll never get your hands on me"
+        }
+      ],
+      "notes": "'My name is Sheila' and 'I'm too sexy for you' are English in the original. The couplet repeats."
+    },
+    {
+      "title": "Tum Hi Ho",
+      "film": "Aashiqui 2",
+      "year": 2013,
+      "level": "Easy",
+      "order": 29,
+      "singers": "Arijit Singh",
+      "section": "Chorus",
+      "lines": [
+        {
+          "cue": "Kyunki tum hi ho…",
+          "singer": "Arijit Singh",
+          "en": "Because it's only you"
+        },
+        {
+          "cue": "Ab tum hi ho…",
+          "singer": "Arijit Singh",
+          "en": "Now it's only you"
+        },
+        {
+          "cue": "Zindagi ab tum…",
+          "singer": "Arijit Singh",
+          "en": "My life is only you now"
+        }
+      ]
+    },
+    {
+      "title": "London Thumakda",
+      "film": "Queen",
+      "year": 2014,
+      "level": "Medium",
+      "order": 31,
+      "singers": "Labh Janjua, Sonu Kakkar, Neha Kakkar",
+      "section": "Lead-in and chorus",
+      "lines": [
+        {
+          "cue": "Angrezi padhdi…",
+          "singer": "Labh Janjua",
+          "en": "You read English, you chit-chat away"
+        },
+        {
+          "cue": "Jiven queen saadi…",
+          "singer": "Labh Janjua",
+          "en": "Just like our Queen Victoria"
+        },
+        {
+          "cue": "Tu ghanti Big Ben…",
+          "singer": "Labh Janjua",
+          "en": "You're the bell of Big Ben, all of London's shaking its hips"
+        },
+        {
+          "cue": "Ho, jadon nachche…",
+          "singer": "Labh Janjua",
+          "en": "When the sister dances, all of London's shaking its hips"
+        }
+      ],
+      "notes": "'Khit-pit' = the sound of fast English chatter; a thumka is a hip-shake dance move."
+    },
+    {
+      "title": "Abhi Toh Party Shuru Hui Hai",
+      "film": "Khoobsurat",
+      "year": 2014,
+      "level": "Easy",
+      "order": 32,
+      "singers": "Badshah, Aastha Gill",
+      "section": "End of the pre-chorus into the chorus",
+      "lines": [
+        {
+          "cue": "Ye toh bas shuruaat…",
+          "singer": "Aastha Gill",
+          "en": "This is just the beginning",
+          "x": 2
+        },
+        {
+          "cue": "Arre, abhi toh party…",
+          "singer": "Badshah",
+          "en": "Hey, the party has only just begun!",
+          "x": 2
+        },
+        {
+          "cue": "Yeah (ye toh bas…)",
+          "singer": "Aastha Gill (echo)",
+          "en": "Yeah (this is just the beginning)"
+        }
+      ],
+      "notes": "'Party' is English in the original. If your clip starts earlier, at Aastha Gill's pre-chorus, the English for its first three lines is: 'It's only tonight, tomorrow the same old drama / So dance your heart out, there's no papa and no mama / We rule this club tonight, so what is there to fear?'"
+    },
+    {
+      "title": "Kala Chashma",
+      "film": "Baar Baar Dekho",
+      "year": 2016,
+      "level": "Easy",
+      "order": 33,
+      "singers": "Amar Arshi, Badshah, Neha Kakkar",
+      "section": "Chorus",
+      "lines": [
+        {
+          "cue": "Tenu kaala chashma…",
+          "singer": "Amar Arshi & Neha Kakkar",
+          "en": "Those black shades look so good on you"
+        },
+        {
+          "cue": "Jachda ae gore…",
+          "singer": "Amar Arshi & Neha Kakkar",
+          "en": "They look so good on your fair face"
+        }
+      ],
+      "notes": "The couplet is sung twice. Kaala chashma = black sunglasses."
+    },
+    {
+      "title": "Channa Mereya",
+      "film": "Ae Dil Hai Mushkil",
+      "year": 2016,
+      "level": "Hard",
+      "order": 34,
+      "singers": "Arijit Singh",
+      "section": "Lead-in and chorus",
+      "lines": [
+        {
+          "cue": "Andhera tera maine…",
+          "singer": "Arijit Singh",
+          "en": "I took your darkness for myself"
+        },
+        {
+          "cue": "Mera ujla sitaara…",
+          "singer": "Arijit Singh",
+          "en": "And gave my shining star to you"
+        },
+        {
+          "cue": "Channa mereya…",
+          "singer": "Arijit Singh",
+          "en": "O my moon, my moon… my beloved, O love"
+        }
+      ],
+      "notes": "Channa (moon) is a Punjabi endearment for a beloved."
+    },
+    {
+      "title": "Aankh Marey",
+      "film": "Simmba",
+      "year": 2018,
+      "level": "Easy",
+      "order": 35,
+      "singers": "Neha Kakkar, Mika Singh, Kumar Sanu",
+      "section": "Chorus",
+      "lines": [
+        {
+          "cue": "Haye dil dhadkaaye…",
+          "singer": "Mika Singh",
+          "en": "Oh, she sets hearts racing, she whistles"
+        },
+        {
+          "cue": "Beech sadak pe…",
+          "singer": "Mika Singh",
+          "en": "Right in the middle of the street she flaunts all her airs"
+        },
+        {
+          "cue": "Aankh maare, ho ladki…",
+          "singer": "Mika Singh",
+          "en": "She winks, oh, the girl winks",
+          "x": 2
+        }
+      ],
+      "notes": "A remake of 'Aankh Maare' from Tere Mere Sapne (1996). Neha Kakkar answers with the 'ladka' (boy) version."
+    },
+    {
+      "title": "Tera Ban Jaunga",
+      "film": "Kabir Singh",
+      "year": 2019,
+      "level": "Medium",
+      "order": 36,
+      "singers": "Akhil Sachdeva, Tulsi Kumar",
+      "section": "Chorus",
+      "lines": [
+        {
+          "cue": "Saath chhodunga na…",
+          "singer": "Akhil Sachdeva",
+          "en": "I won't leave your side, I'll follow you"
+        },
+        {
+          "cue": "Chheen lunga ya…",
+          "singer": "Akhil Sachdeva",
+          "en": "I'll snatch you away, or beg God for you"
+        },
+        {
+          "cue": "Tere naal taqdeeran…",
+          "singer": "Akhil Sachdeva",
+          "en": "I'll have my fate written with yours"
+        },
+        {
+          "cue": "Main tera ban…",
+          "singer": "Akhil Sachdeva",
+          "en": "I'll become yours",
+          "x": 2
+        }
+      ]
+    },
+    {
+      "title": "Raataan Lambiyan",
+      "film": "Shershaah",
+      "year": 2021,
+      "level": "Medium",
+      "order": 37,
+      "singers": "Jubin Nautiyal, Asees Kaur",
+      "section": "Chorus",
+      "lines": [
+        {
+          "cue": "Kaatun kaise raatan…",
+          "singer": "Jubin Nautiyal",
+          "en": "How do I get through these nights, my love?"
+        },
+        {
+          "cue": "Jiya nahi jaata…",
+          "singer": "Jubin Nautiyal",
+          "en": "I just can't live, listen, you crazy one"
+        },
+        {
+          "cue": "Ke raataan lambiyan…",
+          "singer": "Jubin Nautiyal",
+          "en": "These nights are long, so long"
+        },
+        {
+          "cue": "Kate tere sangeyan…",
+          "singer": "Jubin Nautiyal",
+          "en": "They only pass with you, with you"
+        }
+      ]
+    },
+    {
+      "title": "Kesariya",
+      "film": "Brahmastra Part One: Shiva",
+      "year": 2022,
+      "level": "Hard",
+      "order": 38,
+      "singers": "Arijit Singh",
+      "section": "Chorus",
+      "lines": [
+        {
+          "cue": "Kesariya tera ishq…",
+          "singer": "Arijit Singh",
+          "en": "Saffron is your love, my beloved"
+        },
+        {
+          "cue": "Rang jaaun jo main…",
+          "singer": "Arijit Singh",
+          "en": "One touch, and I'm dyed in its colour"
+        }
+      ],
+      "notes": "Kesariya = saffron-coloured."
+    },
+    {
+      "title": "What Jhumka?",
+      "film": "Rocky Aur Rani Kii Prem Kahaani",
+      "year": 2023,
+      "level": "Easy",
+      "order": 39,
+      "singers": "Arijit Singh, Jonita Gandhi (rap: Ranveer Singh)",
+      "section": "Hook",
+      "lines": [
+        {
+          "cue": "Arre pehen ke itna…",
+          "singer": "Arijit Singh",
+          "en": "Hey, wearing all that jewellery and gold"
+        },
+        {
+          "cue": "Tez hawa se…",
+          "singer": "Arijit Singh",
+          "en": "Watch out for the strong wind"
+        },
+        {
+          "cue": "Gir jaaye toh…",
+          "singer": "Arijit Singh",
+          "en": "If it falls, don't come crying 'My earring fell!'"
+        }
+      ],
+      "notes": "It quotes the 1966 classic 'Jhumka Gira Re' (Mera Saaya). A jhumka is a bell-shaped earring."
+    },
+    {
+      "title": "Tauba Tauba",
+      "film": "Bad Newz",
+      "year": 2024,
+      "level": "Hard",
+      "order": 40,
+      "singers": "Karan Aujla",
+      "section": "Chorus",
+      "lines": [
+        {
+          "cue": "Husn tera tauba…",
+          "singer": "Karan Aujla",
+          "en": "Your beauty: have mercy, have mercy!",
+          "x": 4
+        },
+        {
+          "cue": "Oh lai liya kudi…",
+          "singer": "Karan Aujla",
+          "en": "Oh, that girl has gone and taken my heart"
+        },
+        {
+          "cue": "Haale thoda saaf…",
+          "singer": "Karan Aujla",
+          "en": "But her intentions still don't look too clear"
+        }
+      ],
+      "notes": "Tauba tauba ≈ 'God forgive me!' or 'OMG'. The lyrics are Punjabi."
+    }
+  ]
+}

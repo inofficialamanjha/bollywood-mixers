@@ -78,4 +78,4 @@ Songs whose **hook line, sung in English over the original music, still gives th
 
 Pick the final **20** and their running order. A suggested mix is about 10 Easy, 7 Medium and 3 Hard, alternating eras, with a Hard song near the end to keep the scores tense.
 
-> **Copyright:** this repo stores song titles, short English renderings of those titles, and each song's hook section in our English version with only the opening Hindi words of each line (`docs/english-hooks.md`, plus `media/lines/` for vocal generation). It holds no full lyrics. Audio files are never committed (see `.gitignore`); use your own legally obtained tracks.
+> **Copyright:** this repo stores song titles, short English renderings of those titles, and each song's hook section in our English version with only the opening Hindi words of each line (`media/Karaoke/english-hooks.json` and its HTML page, plus `media/lines/` for vocal generation). It holds no full lyrics. Audio files are never committed (see `.gitignore`); use your own legally obtained tracks.
