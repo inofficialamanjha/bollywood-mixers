@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#160523">
   <title>KBC · Bollywood Edition</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%232b0a52' stroke='%23f2c14e'/%3E%3Cpath d='M13 21V10l10-3v11M13 14l10-3' fill='none' stroke='%23f2c14e' stroke-width='3'/%3E%3C/svg%3E">
@@ -51,10 +51,16 @@
     <h1 class="sr-only">Kaun Banega Crorepati, Bollywood Edition</h1>
     <div class="emblem poster-emblem" data-emblem="poster"></div>
     <p class="poster-tagline">GAANA PEHCHANO <span>·</span> CROREPATI BANO</p>
-    <div class="action landing-action rail-wrap">
-      <button id="startServerBtn" class="lozenge cta" type="button">
-        <span class="lozenge-inner">Start Server <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
-      </button>
+    <div class="poster-controls">
+      <div class="action landing-action rail-wrap">
+        <button id="startServerBtn" class="lozenge cta" type="button">
+          <span class="lozenge-inner">Start Server <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+        </button>
+      </div>
+      <div id="resumeAction" class="action resume-action rail-wrap" hidden>
+        <button id="resumeGameBtn" class="lozenge cta" type="button"><span class="lozenge-inner">Resume Game</span></button>
+        </div>
+      </div>
     </div>
     <p id="landingError" class="error" role="alert"></p>
   </main>
@@ -87,7 +93,7 @@
       <div id="startGameAction" class="action rail-wrap">
         <button id="startGameBtn" class="lozenge cta" type="button" disabled><span class="lozenge-inner">Waiting for Teams</span></button>
       </div>
-      <p id="startHint" class="start-hint">At least 2 teams needed</p>
+      <p id="startHint" class="start-hint">Waiting for a team to join</p>
       <p id="hostError" class="error" role="alert"></p>
     </div>
   </main>
@@ -125,15 +131,44 @@
     </div>
   </main>
 
-  <main id="screen-host-started" class="screen host-started" hidden>
-    <div class="emblem started-emblem" data-emblem="host-started"></div>
-    <h1>Chaliye, shuru karte hain!</h1>
-    <ul id="startedTeamList" class="started-teams" aria-label="Teams in the game"></ul>
+  <main id="screen-intro" class="screen host-intro" hidden>
+    <video id="introVideo" playsinline preload="none" aria-label="KBC intro"></video>
+    <button id="introPlay" class="media-play" type="button" aria-label="Play intro" hidden>▶</button>
   </main>
 
-  <main id="screen-phone-started" class="screen phone-screen" hidden>
+  <main id="screen-question" class="screen host-question" hidden>
+    <aside class="money-ladder"><ol id="moneyLadder" aria-label="Question ladder"></ol></aside>
+    <section id="hostBoard" class="host-board" aria-label="Question">
+      <div class="question-control">
+        <div id="showQuestionAction" class="rail-wrap action">
+          <button id="showQuestionBtn" class="lozenge cta" type="button"><span class="lozenge-inner">Computer Ji Prashn Dikhaye</span></button>
+        </div>
+        <div id="showAnswerAction" class="rail-wrap action" hidden>
+          <button id="showAnswerBtn" class="lozenge cta" type="button"><span class="lozenge-inner">Computer Ji Uttar Dikhaye</span></button>
+        </div>
+      </div>
+      <div id="hostClockSlot" class="host-clock-slot">
+        <div id="hostClock" class="kbc-clock" role="timer" aria-label="Seconds remaining"></div>
+      </div>
+      <div class="rail-wrap question-wrap">
+        <div id="hostQuestionPanel" class="lozenge question-lozenge">
+          <h1 id="hostQuestionLabel" class="question-label"></h1>
+          <div class="lozenge-inner"><div class="question-lines"><div id="hostQuestionText" class="question-text"></div></div></div>
+        </div>
+      </div>
+      <div id="hostOptions" class="options-grid host-options"></div>
+      <div class="next-control">
+        <div id="nextQuestionAction" class="rail-wrap action" hidden>
+          <button id="nextQuestionBtn" class="lozenge cta" type="button"><span class="lozenge-inner">Computer Ji Aagla Prashn</span></button>
+        </div>
+      </div>
+      <p id="gameHostError" class="error game-error" role="alert"></p>
+    </section>
+  </main>
+
+  <main id="screen-phone-started" class="screen phone-screen phone-holding" hidden>
     <div class="phone-content">
-      <div class="emblem phone-emblem" data-emblem="phone-started"></div>
+      <div class="emblem phone-emblem rotating-emblem" data-emblem="phone-started"></div>
       <h1>Game On!</h1>
       <p class="phone-subtitle showtime-copy">Eyes on the big screen</p>
       <div class="rail-wrap locked-team">
@@ -142,12 +177,77 @@
     </div>
   </main>
 
+  <main id="screen-phone-question" class="screen phone-question" hidden>
+    <div class="phone-clock-slot">
+      <div id="phoneClock" class="kbc-clock" role="timer" aria-label="Seconds remaining"></div>
+      <div id="phoneClockEmblem" class="emblem rotating-emblem" data-emblem="phone-clock" hidden></div>
+    </div>
+    <div class="rail-wrap question-wrap">
+      <div class="lozenge question-lozenge">
+        <h1 id="phoneQuestionLabel" class="question-label"></h1>
+        <div class="lozenge-inner"><div class="question-lines"><div id="phoneQuestionText" class="question-text"></div></div></div>
+      </div>
+    </div>
+    <div id="phoneOptions" class="options-grid phone-options"></div>
+    <div class="phone-question-footer">
+      <p id="tapHint">Tap to select · Double-tap to lock</p>
+      <p id="phoneQuestionError" class="error" role="alert"></p>
+    </div>
+  </main>
+
+  <main id="screen-standings" class="screen phone-standings" hidden>
+    <header class="standings-heading">
+      <div class="emblem rotating-emblem" data-emblem="standings"></div>
+      <h1 id="standingsTitle">Standings</h1>
+    </header>
+    <ol id="standingsList" class="standings-list" aria-label="Team scores"></ol>
+  </main>
+
+  <main id="screen-winner" class="screen winner-screen" hidden>
+    <div class="winner-rays" aria-hidden="true"></div>
+    <div id="winnerConfetti" class="winner-confetti" aria-hidden="true"></div>
+    <div class="emblem winner-emblem" data-emblem="winner"></div>
+    <p class="winner-prize">₹7 Crore</p>
+    <div id="winnerNames" class="winner-names" aria-live="polite"></div>
+    <button id="winnerPlay" class="media-play" type="button" aria-label="Play winner announcement" hidden>▶</button>
+  </main>
+
+  <main id="screen-scoreboard" class="screen final-scoreboard" hidden>
+    <header class="scoreboard-heading">
+      <div class="emblem" data-emblem="scoreboard"></div>
+      <h1>Final Scoreboard</h1>
+    </header>
+    <ol id="finalScoreboard" class="scoreboard-grid" aria-label="Final team ranking"></ol>
+  </main>
+
+  <div id="revealOverlay" class="reveal-overlay" role="dialog" aria-modal="true" aria-label="Reveal video" hidden>
+    <video id="revealVideo" playsinline preload="none"></video>
+    <button id="revealPlay" class="media-play" type="button" aria-label="Play reveal video" hidden>▶</button>
+  </div>
+
   <div id="connectionOverlay" class="connection-overlay" role="status" aria-live="polite" hidden>
     <div class="connection-card">
       <div class="spinner" aria-hidden="true"></div>
       <h2>Reconnecting to the studio…</h2>
     </div>
   </div>
+  <div id="otherHostOverlay" class="connection-overlay other-host-overlay" role="dialog" aria-modal="true" aria-labelledby="otherHostTitle" hidden>
+    <div class="connection-card">
+      <h2 id="otherHostTitle">Computer Ji is open in another tab</h2>
+      <div class="action rail-wrap">
+        <button id="claimHostBtn" class="lozenge cta" type="button"><span class="lozenge-inner">Use this tab</span></button>
+      </div>
+    </div>
+  </div>
+  <div id="gameJoinOverlay" class="game-join-overlay" role="dialog" aria-modal="true" aria-labelledby="gameJoinTitle" hidden>
+    <section class="join-card panel">
+      <h2 id="gameJoinTitle">Join from your phone</h2>
+      <div id="gameQrCode" class="qr-code" aria-label="Scan this QR code to join"></div>
+      <a id="gameJoinUrl" class="join-url" target="_blank" rel="noopener"></a>
+      <p class="wifi-hint">Use the same Wi-Fi as this screen</p>
+    </section>
+  </div>
+  <div id="hostNotifications" class="host-notifications" role="status" aria-live="polite"></div>
   <noscript>This studio needs JavaScript. Enable it, then reload to join the game.</noscript>
 </body>
 </html>

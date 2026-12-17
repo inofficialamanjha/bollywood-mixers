@@ -5,7 +5,7 @@
   "description": "KBC Bollywood Edition: LAN party game (host laptop + team phones)",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
+    "start": "node supervisor.js",
     "test": "node --test"
   },
   "engines": {

@@ -6,9 +6,9 @@ A house-party game played over LAN. Teams hear a Bollywood song whose **Hindi vo
 
 The game is played as **KBC (Kaun Banega Crorepati) for Bollywood**. The host controls the server on the laptop, and each team's group leader plays from a phone.
 
-- Guests split into **teams of about 5**. Each team joins the host's server from one phone.
-- A game has **20 songs**. For each one, teams pick the song from **four options** on their phone.
-- Among the teams that pick the right option, the order they pressed in decides the points:
+- Guests split into **teams of about 5**. Each team joins the host's server from one phone. One team is enough to play.
+- A game has **16 questions**, climbing KBC's money ladder from ₹1,000 to ₹7 Crore. Each question is the English translation of a famous song's lines, and teams have **30 seconds** to pick the song from **four options** on their phone.
+- Among the teams that lock the right option, the order they locked in decides the points:
 
   | Order | Points |
   |---|---|
@@ -21,7 +21,8 @@ The game is played as **KBC (Kaun Banega Crorepati) for Bollywood**. The host co
   - **50:50:** two wrong options are removed.
   - **Expert Advice:** the best hint for the song. It always names the film.
   - **2x:** an advantage rather than a lifeline. It doubles the team's score.
-- After 20 songs, the team with the **most points wins**.
+- After each answer, Computer Ji (the TV) plays the song's real clip with the English lines as captions.
+- After the 16th question, the team with the **most points wins** the ₹7 Crore.
 
 This replaces the first idea, where teams typed guesses into a timestamped chat and the host ranked them 3/2/0.
 
@@ -35,7 +36,10 @@ This replaces the first idea, where teams typed guesses into a timestamped chat 
 - [ ] Game clips: a ~20-second clip per song, with the English of its lines on the audience screen → [`media/Karaoke/english-hooks.html`](media/Karaoke/english-hooks.html) (in progress; see [Game clips](#game-clips))
 - [ ] Translated songs for the final 20 (kept locally, never committed)
 - [x] Game, phase 1: the KBC poster, Start Server, teams joining from their phones, and Start Game (see [The game app](#the-game-app))
-- [ ] Game, next phases: questions, lifelines, scoring and the winner
+- [x] Game, phase II: the intro, 16 timed questions, answer locks, reveal clips, standings between questions, the winner announcement and the final scoreboard, with rejoining, crash recovery and connectivity notices
+- [ ] Game, phase III: lifelines and a scoreboard on the phones
+- [ ] Game, phase IV: a narrated demo walkthrough before Q1
+- [ ] Tie-breakers for shared places
 
 ## Open decisions
 
@@ -43,7 +47,7 @@ This replaces the first idea, where teams typed guesses into a timestamped chat 
 
 ## The game app
 
-`game/` holds the game, built phase by phase. **Phase 1** is joining: the *KBC Bollywood Edition* poster with **Start Server**, a lobby that teams join from their phones, and **Start Game**. More detail is in [`game/README.md`](game/README.md).
+`game/` holds the game, built phase by phase. **Phase 1** is joining: the *KBC Bollywood Edition* poster with **Start Server**, a lobby that teams join from their phones, and **Start Game**. **Phase II** is the game itself: the KBC intro, then 16 questions, each with **Computer Ji Prashn Dikhaye** (the lines, four options and the 30-second clock), **Computer Ji Uttar Dikhaye** (the answer, then the real clip) and **Computer Ji Aagla Prashn**, and finally **Computer Ji Winner Ghoshit Kijiye** and the final scoreboard. More detail is in [`game/README.md`](game/README.md).
 
 ```powershell
 cd game
@@ -53,9 +57,11 @@ npm start
 
 - On the host laptop, open **http://localhost:3000**, put it on the TV, and select **Start Server**.
 - Each team leader scans the QR code on the screen, or opens the Teams URL the server prints, on the same Wi-Fi.
-- With at least 2 teams in, select **Start Game**.
+- With at least one team in, select **Start Game**.
 - If phones can't connect, allow Node through Windows Firewall on private networks.
-- Restarting the server clears the room. `npm test` runs the server tests.
+- A team whose phone closes the browser reopens the same link and gets its team, score and answer back.
+- The game is saved as it goes. If Node crashes, it restarts and resumes by itself; after a manual restart, the poster offers **Resume Game**. `npm test` runs the tests.
+- The game sounds, intro video and reveal clips stay local and are never committed; see [Game clips](#game-clips).
 
 ## Media prep
 
@@ -140,6 +146,20 @@ python tools\hooks\burn_captions.py "Kesariya"   # only the titles given
 ```
 
 It needs ffmpeg with libass; the winget build above has it.
+
+**Game sounds.** `tools\sfx\cut_kbc_sounds.py` cuts the game's sounds out of two sources in `game/assets/`, the KBC sound pack `KBC Multiple Effects.mp3` and `7 Crore Winner Announcement.m4a`. It writes the sounds to `game/assets/`; they are never committed. Each cut follows the host's timings, trimmed to the silence around the sound, with a short fade at each end. The pack's level is kept as it is. The winner announcement is about 9 dB quieter, so it gets +9 dB to match.
+
+| File | Cut from | Used for |
+|---|---|---|
+| `kbc-question-reveal.mp3` | Pack, 0:57.05–1:02.50 | **Computer Ji Prashn Dikhaye**, together with the 30-second clock |
+| `kbc-answer-reveal.mp3` | Pack, 2:50.45–2:53.85 | **Computer Ji Uttar Dikhaye** |
+| `kbc-winner.mp3` | Winner announcement, 0:17.00–0:31.10 | **Computer Ji Winner Ghoshit Kijiye**: a suspense tone, then a hit at 3.9 s that reveals the winning team, then applause |
+| `kbc-general-tune.mp3` | Pack, 0:28.10–0:50.45 | Loops on the final scoreboard |
+
+```powershell
+python tools\sfx\cut_kbc_sounds.py                 # all of them
+python tools\sfx\cut_kbc_sounds.py kbc-winner.mp3  # just one
+```
 
 ## Repo notes
 

@@ -56,14 +56,18 @@ export function createEmblem(label = 'studio') {
     <circle cx="320" cy="324" r="278" fill="#060314" opacity=".6"/>
     <circle cx="320" cy="320" r="276" fill="url(#${id}-ring)" stroke="url(#${id}-silver)" stroke-width="2.5"/>
     <circle cx="320" cy="320" r="270" fill="none" stroke="#c7a367" stroke-opacity=".5" stroke-width="1"/>
-    <circle cx="320" cy="320" r="225" fill="none" stroke="#a8a6bf" stroke-opacity=".45" stroke-width="1"/>
     <circle cx="320" cy="320" r="216" fill="url(#${id}-disc)" stroke="#8fd8ff" stroke-width="4"/>
-    <circle cx="320" cy="320" r="209" fill="none" stroke="#e0f6ff" stroke-opacity=".5" stroke-width="1"/>
-    <g fill="none" stroke="#bce9ff" stroke-width="1" opacity=".72">${ticks}</g>
+    <g class="emblem-rings">
+      <circle cx="320" cy="320" r="225" fill="none" stroke="#a8a6bf" stroke-opacity=".45" stroke-width="1"/>
+      <circle cx="320" cy="320" r="209" fill="none" stroke="#e0f6ff" stroke-opacity=".5" stroke-width="1"/>
+      <g fill="none" stroke="#bce9ff" stroke-width="1" opacity=".72">${ticks}</g>
+    </g>
+    <g class="emblem-art">
     <path d="${strings}" fill="none" stroke="url(#${id}-gold)" stroke-width="1.15" opacity=".62"/>
     <circle cx="320" cy="320" r="83" fill="none" stroke="#e9bd57" stroke-opacity=".45"/>
     <circle cx="320" cy="320" r="69" fill="none" stroke="#e9bd57" stroke-opacity=".25"/>
     <g fill="url(#${id}-gold)" stroke="#f8d67c" stroke-width=".45">${notes}</g>
+    </g>
     <g fill="url(#${id}-silver)" class="emblem-arc">
       <text font-size="32" letter-spacing="5.6" text-anchor="middle">
         <textPath href="#${id}-top-arc" startOffset="50%">KAUN BANEGA</textPath>

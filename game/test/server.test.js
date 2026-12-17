@@ -4,19 +4,24 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { setTimeout: delay } = require('node:timers/promises');
 const { io } = require('socket.io-client');
+const fs = require('node:fs/promises');
+const path = require('node:path');
 const { createServer, isLoopbackAddress, selectLanAddress } = require('../server');
 
 async function setup(t, lobbyGraceMs = 70) {
-  const studio = createServer({ port: 0, lobbyGraceMs });
+  const dataDir = await fs.mkdtemp(path.join(__dirname, '..', '.test-data-'));
+  const studio = createServer({ port: 0, lobbyGraceMs, dataDir });
   const address = await studio.listen();
   const sockets = [];
   t.after(async () => {
     sockets.forEach(socket => socket.disconnect());
     await studio.close();
+    await fs.rm(dataDir, { recursive: true, force: true });
   });
-  async function connect(host = '127.0.0.1') {
+  async function connect(host = '127.0.0.1', role = 'team') {
     const socket = io(`http://${host}:${address.port}`, {
       forceNew: true, reconnection: false, transports: ['websocket'], timeout: 2000,
+      auth: { role },
     });
     sockets.push(socket);
     await new Promise((resolve, reject) => {
@@ -25,7 +30,7 @@ async function setup(t, lobbyGraceMs = 70) {
     });
     return socket;
   }
-  const host = await connect();
+  const host = await connect('127.0.0.1', 'host');
   return { studio, host, connect, port: address.port };
 }
 
@@ -63,9 +68,15 @@ test('joins are refused until the host opens the room', async t => {
     ok: true, name: 'Disco Deewane', rejoined: false,
   });
   assert.deepEqual(studio.publicState(), {
+    gameId: studio.publicState().gameId, resumeAvailable: false,
     open: true, gameStarted: false,
-    teams: [{ name: 'Disco Deewane', connected: true, signal: 4 }],
-    connectedCount: 1, minTeams: 2,
+    phase: 'lobby',
+    teams: [{ name: 'Disco Deewane', connected: true, signal: 4, score: 0 }],
+    ranking: [{ place: 1, name: 'Disco Deewane', score: 0, connected: true }],
+    connectedCount: 1, minTeams: 1,
+    ladder: ['1,000', '2,000', '3,000', '5,000', '10,000', '20,000', '40,000', '80,000',
+      '1,60,000', '3,20,000', '6,40,000', '12,50,000', '25,00,000', '50,00,000', '1 Crore', '7 Crore'],
+    question: null, questionMs: 30000, remainingMs: 0, videoDone: false,
   });
 });
 
@@ -93,7 +104,7 @@ test('another device cannot take a connected name, but the same device can rejoi
   await emit(host, 'host:open');
   await emit(first, 'team:join', { name: 'Filmy Friends', deviceId: 'a' });
   assert.deepEqual(await emit(second, 'team:join', { name: 'FILMY FRIENDS', deviceId: 'b' }), {
-    ok: false, error: 'That team name is taken.',
+    ok: false, error: 'Filmy Friends is connected on another phone.',
   });
   assert.deepEqual(await emit(second, 'team:join', { name: 'Filmy Friends', deviceId: 'a' }), {
     ok: true, name: 'Filmy Friends', rejoined: true,
@@ -104,18 +115,18 @@ test('another device cannot take a connected name, but the same device can rejoi
   assert.equal(studio.publicState().teams.length, 1);
 });
 
-test('start is refused with one connected team and succeeds with two', async t => {
+test('the default minimum refuses an empty room and starts with one connected team', async t => {
   const { host, connect, studio } = await setup(t);
   assert.equal((await emit(host, 'host:startGame')).ok, false);
   await emit(host, 'host:open');
   const one = await connect();
-  const two = await connect();
+  assert.deepEqual(await emit(host, 'host:startGame'), {
+    ok: false, error: 'At least 1 connected team is needed.',
+  });
   await emit(one, 'team:join', { name: 'Team One', deviceId: 'a' });
-  assert.equal((await emit(host, 'host:startGame')).ok, false);
-  await emit(two, 'team:join', { name: 'Team Two', deviceId: 'b' });
   assert.deepEqual(await emit(host, 'host:startGame'), { ok: true });
   assert.equal(studio.publicState().gameStarted, true);
-  assert.equal((await emit(host, 'host:startGame')).ok, false);
+  assert.equal((await emit(host, 'host:startGame')).ok, true);
 });
 
 test('a lobby disconnect is broadcast offline, then removed after the grace', async t => {
@@ -168,21 +179,23 @@ test('after starting, offline teams persist, host refresh is harmless, and late 
   await emit(host, 'host:open');
   const one = await connect();
   const two = await connect();
+  const three = await connect();
   await emit(one, 'team:join', { name: 'Team One', deviceId: 'a' });
   await emit(two, 'team:join', { name: 'Team Two', deviceId: 'b' });
+  await emit(three, 'team:join', { name: 'Team Three', deviceId: 'c' });
   await emit(host, 'host:startGame');
   const offline = nextState(two, state => state.teams[0]?.connected === false);
   one.disconnect();
   host.disconnect();
   await offline;
   await delay(110);
-  const refreshedHost = await connect();
+  const refreshedHost = await connect('127.0.0.1', 'host');
   const late = await connect();
   assert.equal(studio.publicState().gameStarted, true);
-  assert.equal(studio.publicState().teams.length, 2);
-  assert.equal((await emit(late, 'team:join', { name: 'Late Legends', deviceId: 'c' })).ok, true);
+  assert.equal(studio.publicState().teams.length, 3);
+  assert.equal((await emit(late, 'team:join', { name: 'Late Legends', deviceId: 'd' })).ok, true);
   assert.equal((await emit(refreshedHost, 'host:joinInfo')).ok, true);
-  assert.equal(studio.publicState().connectedCount, 2);
+  assert.equal(studio.publicState().connectedCount, 3);
 });
 
 test('joinInfo supplies an actual-port URL and a dark-on-white SVG; static files are no-store', async t => {
@@ -247,23 +260,29 @@ test('a LAN client is denied every host-only event', async t => {
   if (isLoopbackAddress(lan)) return t.skip('No private LAN interface on this machine');
   const { connect, studio } = await setup(t);
   const phone = await connect(lan);
-  for (const event of ['host:open', 'host:joinInfo', 'host:startGame']) {
+  for (const event of ['host:open', 'host:resume', 'host:claim', 'host:joinInfo', 'host:startGame', 'host:introDone',
+    'host:showQuestion', 'host:showAnswer', 'host:videoDone', 'host:nextQuestion',
+    'host:announceWinner', 'host:celebrationDone']) {
     assert.deepEqual(await emit(phone, event), { ok: false, error: 'Host only' });
   }
   assert.equal(studio.publicState().open, false);
 });
 
 test('JOIN_HOST overrides LAN selection while preserving the actual listening port', async t => {
+  const dataDir = await fs.mkdtemp(path.join(__dirname, '..', '.test-data-'));
   const previous = process.env.JOIN_HOST;
   process.env.JOIN_HOST = 'party-studio.local';
   let studio;
   try {
-    studio = createServer({ port: 0 });
+    studio = createServer({ port: 0, dataDir });
   } finally {
     if (previous === undefined) delete process.env.JOIN_HOST;
     else process.env.JOIN_HOST = previous;
   }
-  t.after(() => studio.close());
+  t.after(async () => {
+    await studio.close();
+    await fs.rm(dataDir, { recursive: true, force: true });
+  });
   const address = await studio.listen();
   assert.equal(studio.getJoinUrl(), `http://party-studio.local:${address.port}`);
 });
