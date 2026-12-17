@@ -263,7 +263,8 @@ function startClient() {
         !['host:open', 'host:resume'].includes(action.event)) return false;
     if (action.event === 'host:open') return latest.open;
     if (action.event === 'host:resume' || action.event === 'host:startGame') return latest.gameStarted;
-    if (action.event === 'host:introDone') return q > 0;
+    if (action.event === 'host:introDone') return phase === 'demo' || q > 0;
+    if (action.event === 'host:demoDone') return q > 0;
     if (action.event === 'host:showQuestion') return q > action.payload.q || (q === action.payload.q && phase !== 'ready');
     if (action.event === 'host:showAnswer') return q > action.payload.q || ['answer', 'winner', 'scoreboard'].includes(phase);
     if (action.event === 'host:videoDone') return q > action.payload.q || latest.videoDone;
@@ -275,7 +276,7 @@ function startClient() {
   function hostAction(event, extra = {}) {
     if (!isHost || !hostActive || !socket.connected) return;
     if (hostPending) {
-      if (['host:introDone', 'host:videoDone', 'host:celebrationDone'].includes(event)) {
+      if (['host:introDone', 'host:demoDone', 'host:videoDone', 'host:celebrationDone'].includes(event)) {
         deferredHostAction = { event, extra, phase: latest.phase, gameId: latest.gameId };
       }
       return;
@@ -539,7 +540,7 @@ function startClient() {
   socket.on('host:joinInfoChanged', applyJoinInfo);
   socket.on('host:notification', ({ name, kind }) => {
     if (!isHost || !hostActive || !latest.gameStarted ||
-        !['intro', 'ready', 'asking', 'timeup', 'answer'].includes(latest.phase)) return;
+        !['intro', 'demo', 'ready', 'asking', 'timeup', 'answer'].includes(latest.phase)) return;
     const toast = document.createElement('div');
     toast.className = 'connectivity-toast';
     toast.textContent = `${name} – ${kind === 'disconnected' ? 'disconnected' : 'connectivity is low'}`;

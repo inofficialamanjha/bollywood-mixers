@@ -53,7 +53,8 @@ async function fixture(t, options = {}) {
   }
   async function boot(extra = {}) {
     const studio = createServer({
-      port: 0, dataDir, minTeams: 1, questionMs: 120, shuffle: songs => songs,
+      port: 0, dataDir, demoDir: path.join(dataDir, 'no-demo'),
+      minTeams: 1, questionMs: 120, shuffle: songs => songs,
       ...options, ...extra,
     });
     servers.push(studio);
@@ -515,6 +516,7 @@ test('a real supervised server crash restores the same live game and final lock'
   await emit(phone, 'team:join', { name: 'Crash Survivors' });
   await emit(host, 'host:startGame');
   await emit(host, 'host:introDone');
+  if ((await emit(host, 'state:get')).state.phase === 'demo') await emit(host, 'host:demoDone');
   await emit(host, 'host:showQuestion');
   await emit(phone, 'team:lock', { q: 1, option: 2 });
   const before = JSON.parse(await fs.readFile(path.join(dataDir, 'game.json'), 'utf8'));

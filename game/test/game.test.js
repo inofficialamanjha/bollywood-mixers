@@ -11,7 +11,10 @@ const { LADDER, loadQuestions } = require('../questions');
 
 async function setup(t, options = {}) {
   const dataDir = await fs.mkdtemp(path.join(__dirname, '..', '.test-data-'));
-  const studio = createServer({ port: 0, questionMs: 450, shuffle: songs => songs, dataDir, ...options });
+  const studio = createServer({
+    port: 0, questionMs: 450, shuffle: songs => songs, dataDir,
+    demoDir: path.join(dataDir, 'no-demo'), ...options,
+  });
   const { port } = await studio.listen();
   const sockets = [];
   t.after(async () => {
@@ -107,7 +110,7 @@ test('MIN_TEAMS is configurable and invalid minimums and durations are rejected'
 
 test('host transitions are phase-guarded; advancing needs videoDone and stops at Q19', async t => {
   const { host, studio, start } = await setup(t, { questionMs: 35 });
-  for (const event of ['host:introDone', 'host:showQuestion', 'host:showAnswer', 'host:videoDone',
+  for (const event of ['host:introDone', 'host:demoDone', 'host:showQuestion', 'host:showAnswer', 'host:videoDone',
     'host:nextQuestion', 'host:announceWinner', 'host:celebrationDone']) {
     assert.equal((await emit(host, event)).ok, false, event);
   }

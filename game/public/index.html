@@ -137,6 +137,43 @@
     <button id="introPlay" class="media-play" type="button" aria-label="Play intro" hidden>▶</button>
   </main>
 
+  <main id="screen-demo" class="screen host-demo" aria-label="Game walkthrough" hidden>
+    <video id="demoVideo" playsinline preload="none" aria-label="Narrated KBC walkthrough">
+      <track id="demoTrack" kind="captions" srclang="en" label="Hinglish" default>
+    </video>
+    <header class="demo-heading">
+      <span class="demo-kicker">KBC · BOLLYWOOD EDITION</span>
+      <h1>How to play</h1>
+      <p id="demoChapter">Swagat</p>
+    </header>
+    <div id="demoRipple" class="demo-ripple" role="status" aria-live="polite" hidden></div>
+    <p id="demoCaption" class="demo-caption" aria-live="off" hidden></p>
+    <section id="demoControls" class="demo-controls" aria-label="Walkthrough controls">
+      <div class="demo-timeline">
+        <div id="demoSeekArea" class="demo-seek-area">
+          <label class="sr-only" for="demoSeek">Demo position</label>
+          <input id="demoSeek" class="demo-seek" type="range" min="0" max="1" step="0.01" value="0">
+          <div id="demoTicks" class="demo-ticks" aria-label="Chapters"></div>
+          <output id="demoSeekTitle" class="demo-seek-title" for="demoSeek" hidden></output>
+        </div>
+        <div class="demo-audio-row">
+          <time id="demoTime">0:00 / 0:00</time>
+          <span class="demo-key-hint">Space · Play / pause &nbsp; | &nbsp; Double ← / → · 10 s</span>
+          <button id="demoCaptionsBtn" class="demo-small-button" type="button" aria-label="Toggle captions (C)" aria-pressed="true">CC</button>
+          <button id="demoMuteBtn" class="demo-small-button" type="button" aria-label="Mute (M)" aria-pressed="false">Sound on</button>
+          <label class="sr-only" for="demoVolume">Volume</label>
+          <input id="demoVolume" class="demo-volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume">
+        </div>
+      </div>
+      <div class="demo-actions">
+        <div class="rail-wrap action"><button id="demoPauseBtn" class="lozenge cta" type="button"><span class="lozenge-inner">Computer Ji Rukiye</span></button></div>
+        <div class="rail-wrap action"><button id="demoPlayBtn" class="lozenge cta" type="button" disabled><span class="lozenge-inner">Computer Ji Aage Badhe</span></button></div>
+        <div class="rail-wrap action"><button id="demoDoneBtn" class="lozenge cta" type="button"><span class="lozenge-inner">Khel Ka Aarambh</span></button></div>
+      </div>
+      <p id="demoError" class="demo-error error" role="alert"></p>
+    </section>
+  </main>
+
   <main id="screen-question" class="screen host-question" hidden>
     <aside class="money-ladder"><ol id="moneyLadder" aria-label="Question ladder"></ol></aside>
     <section id="hostBoard" class="host-board" aria-label="Question">
@@ -170,8 +207,8 @@
   <main id="screen-phone-started" class="screen phone-screen phone-holding" hidden>
     <div class="phone-content">
       <div class="emblem phone-emblem rotating-emblem" data-emblem="phone-started"></div>
-      <h1>Game On!</h1>
-      <p class="phone-subtitle showtime-copy">Eyes on the big screen</p>
+      <h1 id="phoneHoldingTitle">Game On!</h1>
+      <p id="phoneHoldingCopy" class="phone-subtitle showtime-copy">Eyes on the big screen</p>
       <div class="rail-wrap locked-team">
         <div class="lozenge locked"><span id="startedTeamName" class="lozenge-inner"></span></div>
       </div>

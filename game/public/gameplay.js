@@ -1,4 +1,5 @@
 import { LIFELINES } from './lifelines.js';
+import { createDemoPlayer } from './demo.js';
 
 const CLOCK_VOLUME = 0.35;
 const LOCK_TAP_MS = 600;
@@ -14,6 +15,7 @@ export function createGameplay({ isHost, socket, showScreen, hostAction, refresh
   const hostBoard = el('hostBoard');
   const phoneBoard = el('screen-phone-question');
   const intro = el('introVideo');
+  const demo = isHost ? createDemoPlayer({ socket, hostAction }) : null;
   const video = el('revealVideo');
   const overlay = el('revealOverlay');
   const hostOptions = createOptions(el('hostOptions'), true);
@@ -193,6 +195,12 @@ export function createGameplay({ isHost, socket, showScreen, hostAction, refresh
       return;
     }
     stopIntro();
+    if (latest.phase === 'demo') {
+      showScreen('demo');
+      demo.render(latest, renderOptions.pending);
+      return;
+    }
+    demo.stop();
     if (['winner', 'scoreboard'].includes(latest.phase)) {
       renderFinal(previous);
       return;
@@ -298,12 +306,15 @@ export function createGameplay({ isHost, socket, showScreen, hostAction, refresh
     const { phase, question } = latest;
     renderPhoneTools();
     el('startedTeamName').textContent = renderOptions.name || '';
+    el('phoneHoldingTitle').textContent = phase === 'demo' ? 'Watch Computer Ji' : 'Game On!';
+    el('phoneHoldingCopy').textContent = phase === 'demo'
+      ? 'Your walkthrough is on the big screen' : 'Eyes on the big screen';
     if (phase === 'scoreboard') {
       showScreen('standings');
       renderStandings();
       return;
     }
-    if (phase === 'intro' || phase === 'winner' || (phase === 'ready' && question.number === 1)) {
+    if (['intro', 'demo', 'winner'].includes(phase) || (phase === 'ready' && question.number === 1)) {
       showScreen('phone-started');
       return;
     }
@@ -459,7 +470,7 @@ export function createGameplay({ isHost, socket, showScreen, hostAction, refresh
   }
 
   function renderPhoneTools() {
-    const hidden = latest.phase === 'intro' ||
+    const hidden = ['intro', 'demo'].includes(latest.phase) ||
       (latest.question?.number === latest.ladder.length && ['answer', 'winner'].includes(latest.phase));
     el('scoreboardBtn').hidden = hidden;
     if (hidden) closeScoreboard();
@@ -874,6 +885,7 @@ export function createGameplay({ isHost, socket, showScreen, hostAction, refresh
     stopCelebration();
     scoreboardAwaitGesture = false;
     stopIntro();
+    demo?.stop();
     closeVideo(false);
     if (sounds) Object.values(sounds).forEach(stopAudio);
   }
@@ -954,7 +966,10 @@ export function createGameplay({ isHost, socket, showScreen, hostAction, refresh
   setInterval(tick, 100);
   return {
     render, leave,
-    setError(message) { el('gameHostError').textContent = message; },
+    setError(message) {
+      el('gameHostError').textContent = message;
+      demo?.setError(message);
+    },
   };
 }
 

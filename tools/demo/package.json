@@ -1,0 +1,12 @@
+{
+  "name": "kbc-demo-production",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Spoiler-free Edge scene capture for the KBC walkthrough",
+  "scripts": {
+    "capture": "node capture.cjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.58.2"
+  }
+}

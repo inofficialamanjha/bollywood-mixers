@@ -27,7 +27,7 @@
       "Sometimes shade, sometimes sunshine - that's life.",
       "Live this moment fully... tomorrow may never come."
     ],
-    "options": ["Kal Ho Naa Ho", "Kabhi Alvida Naa Kehna", "Main Hoon Na", "Tum Hi Ho"],
+    "options": ["Kal Ho Naa Ho", "Maahi Ve", "Main Hoon Na", "Tum Hi Ho"],
     "answer": 0,
     "keep": 1,
     "expert": "This is the title song of a 2003 film set in New York."
@@ -176,7 +176,7 @@
       "id": "winner",
       "title": "Vijeta",
       "lines": [
-        { "say": "उन्नीस सवालों के बाद, Computer Ji करेंगे विजेता की घोषणा… सात करोड़ वाली team!", "caption": "Unnees sawaalon ke baad, Computer Ji karenge vijeta ki ghoshna… saat crore waali team!", "scene": "tv-winner", "cue": "winner", "style": "excited" },
+        { "say": "उन्नीस सवालों के बाद, Computer Ji करेंगे विजेता की घोषणा। सात करोड़ वाली team!", "caption": "Unnees sawaalon ke baad, Computer Ji karenge vijeta ki ghoshna. Saat crore waali team!", "scene": "tv-winner", "cue": "winner", "style": "excited", "pauseAfterSentenceMs": 700 },
         { "say": "फिर आएगा final scoreboard। पहली, दूसरी और तीसरी team, और बाक़ी सभी teams के points और total time।", "caption": "Phir aayega final scoreboard. Pehli, doosri aur teesri team, aur baaki sabhi teams ke points aur total time.", "scene": "tv-final-scoreboard" },
         { "say": "और अगर सबसे ज़्यादा points पर दो या ज़्यादा teams बराबर रहीं, तो जीतेगी वो team, जिसका total time सबसे कम है। यानी हर सवाल पर, जितनी जल्दी, उतना अच्छा!", "caption": "Aur agar sabse zyaada points par do ya zyaada teams baraabar rahin, toh jeetegi woh team, jiska total time sabse kam hai. Yaani har sawaal par, jitni jaldi, utna achha!", "scene": "tv-total-time" }
       ]

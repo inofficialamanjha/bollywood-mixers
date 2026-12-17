@@ -1,6 +1,6 @@
 # KBC · Bollywood Edition
 
-Phase III: LAN joining, the intro, 19 timed questions, five once-per-game lifelines, reveal videos, phone Round Results and a live scoreboard, a winner announcement, and the final scoreboard. Score ties are resolved by total response time, without extra tie-breaker rounds. No 2x.
+Phase IV: LAN joining, the intro, a narrated demo walkthrough, 19 timed questions, five once-per-game lifelines, reveal videos, phone Round Results and a live scoreboard, a winner announcement, and the final scoreboard. Score ties are resolved by total response time, without extra tie-breaker rounds. No 2x.
 
 ## Run a game night
 
@@ -25,12 +25,14 @@ All fonts, scripts, graphics, and media are local. Internet is needed to install
 ## Flow and controls
 
 - **Start Game** plays the intro on the TV. Phones show the rotating KBC medallion. If autoplay is blocked, select the centred **▶**.
-- After the intro, Q1 is ready. The TV displays the ladder, question number and amount, but no lines or options.
+- After the intro, the **demo walkthrough** plays full-screen with narration, the tune bed, real sound cues and Hinglish captions. Phones (including late joiners) show the rotating KBC medallion and **Watch Computer Ji**, without 🏆. If any of the three demo files are absent, Q1 is ready directly instead.
+- **Computer Ji Rukiye** pauses, **Computer Ji Aage Badhe** resumes, and **Khel Ka Aarambh** stops the demo and readies Q1. The inapplicable play/pause button dims. The slider seeks by click/drag, with chapter ticks, hover/drag titles and elapsed/total time. Double ← / PageUp goes back 10 s; double → / PageDown goes forward 10 s (within **400 ms**; singles never seek). A centred ripple confirms the seek. Space plays/pauses, C toggles captions (on by default), M mutes; a volume slider and mute button control the mixed audio. Clicked buttons blur, so Space cannot accidentally activate Aarambh. Controls hide after 3 seconds of playback, return on mouse/key activity, and stay visible while paused.
+- The end of the demo also readies Q1. The TV displays the ladder, question number and amount, but no lines or options.
 - **Computer Ji Prashn Dikhaye** reveals the English lines and four song-name options. Both TV and phones show a **30-second** circular clock. The server accepts an additional **500 ms of network grace**, then sends time-up.
 - Phones: **single tap** to select (cyan); **two taps on the same option within 600 ms** to lock (orange). Enter/Space use the same two-press timing. A single tap never locks. Successful locks vibrate for 30 ms when supported. A lock is final, except that Double Dip permits one additional, different lock.
 - The phone prompt changes from **Double-tap an option to lock it**, to **Tap C again to lock**, to a persistent **🔒 Locked: C**. At time-up an unlocked phone explicitly says **No answer locked**; a green answer alone never implies a scored lock.
 - **Lifelines:** single tap an oval to highlight it and show its name/availability; double-tap within **600 ms**, just like options, to use it (Enter/Space also work). The pane says **Double-tap to use · 1 per question, 5 per game**, under options in portrait and beside them in landscape. A red **✕** means used in an earlier question; after using one this question, the other lifelines dim and the pane shows the result.
-- **🏆**, beside the phone's network bars, opens a live scoreboard sheet; **✕** or Esc closes it. Rows rank by **total score descending, then total time ascending**, showing both totals and five lifeline icons (used = ✕), highlighting your team and dimming offline teams. Places are shared only when both totals match. The final phone Scoreboard uses these same rows. The button is hidden during intro, and from **Q19's reveal through the winner announcement**; an open sheet closes at that reveal and returns only on the final scoreboard.
+- **🏆**, beside the phone's network bars, opens a live scoreboard sheet; **✕** or Esc closes it. Rows rank by **total score descending, then total time ascending**, showing both totals and five lifeline icons (used = ✕), highlighting your team and dimming offline teams. Places are shared only when both totals match. The final phone Scoreboard uses these same rows. The button is hidden during intro/demo, and from **Q19's reveal through the winner announcement**; an open sheet closes at that reveal and returns only on the final scoreboard.
 - At server time-up, phone options freeze and the clock is replaced with the rotating medallion. No answer or correctness data is sent yet.
 - **Computer Ji Uttar Dikhaye** publishes the correct option, animates it green with readable white text on the TV, and colours phone options green/red. A private **five-second phone result** distinguishes **Correct! +3/+2/+1 points**, **Correct, but 3 teams were faster · +0**, **Wrong answer · you locked C**, **No answer locked**, or **Passed · +3**. A wrong Double Dip lists both locks, e.g. **Wrong answer · you locked A + C**. After five seconds, phones show **Round N Results**. A phone reloading during this phase goes straight to the round board.
 - Select **▶ Play Video** inside the correct option. The reveal plays full-screen with sound. Finishing or skipping it enables **Computer Ji Aagla Prashn** at the bottom. The correct option returns to its own slot.
@@ -42,7 +44,7 @@ All fonts, scripts, graphics, and media are local. Internet is needed to install
 
 The phone's network bars remain visible throughout the game. Pings run every two seconds; a phone with no fresh ping for five seconds drops to one bar. During intro through the final answer, the TV shows two-second low-connectivity/disconnection notices (maximum three; 20-second cooldown per team **and notice kind**). A disconnect still appears after a low-signal notice; only repeats of the same kind are suppressed. Engine.IO heartbeats use a five-second interval/eight-second timeout. Returning to a phone tab, going online or restoring the page requests a fresh clock anchor when connected, or connects only when the socket is inactive; an in-progress connection/backoff stays with the Manager.
 
-The clock audio plays at **0.35** volume and is allowed to finish its time-up sting; **Uttar Dikhaye** stops it. A host reload during a question seeks the clock audio to the elapsed question time if autoplay is allowed. A reload during an answer restores the green option and whether the video was watched. A reload during the winner phase replays the celebration. The general tune loops **only** on the final scoreboard, at **0.75** volume; if autoplay is blocked, the first click or key starts it.
+The clock audio plays at **0.35** volume and is allowed to finish its time-up sting; **Uttar Dikhaye** stops it. A host refresh during the demo restores its localStorage position keyed by game ID; a crash or manual Resume in `demo` restarts it (a fresh server playback-run ID prevents a stale position from being reused). A host reload during a question seeks the clock audio to the elapsed question time if autoplay is allowed. A reload during an answer restores the green option and whether the video was watched. A reload during the winner phase replays the celebration. The general tune loops **only** on the final scoreboard, at **0.75** volume; if autoplay is blocked, the first click or key starts it. Its separate, ducked demo bed is mixed into the movie itself.
 
 ### Phone Round Results
 
@@ -109,6 +111,9 @@ Expected files in `game\assets\`:
 | File | Use |
 |---|---|
 | `kbc_intro_music.mp4` | Full-screen intro, with sound |
+| `kbc-demo.mp4` | Narrated, spoiler-free 1080p walkthrough |
+| `kbc-demo.vtt` | Sentence-timed Hinglish demo captions |
+| `kbc-demo.json` | Demo chapter ticks and duration |
 | `30 second tic tic kbc clock.mp3` | Ticks and time-up sting |
 | `kbc-question-reveal.mp3` | Question reveal |
 | `kbc-answer-reveal.mp3` | Answer animation |
@@ -117,9 +122,19 @@ Expected files in `game\assets\`:
 
 The question/answer reveal sounds come from the user's sound pack, cut with `python tools\sfx\cut_kbc_sounds.py` (run from the repository root). The winner track is already cut and level-matched.
 
-Each song's `clip` names a captioned MP4 under `game\reveal\`. An absent/broken intro advances to Q1; an absent/broken reveal counts as watched. Missing sounds never block the game; missing winner audio uses the same reveal/completion timeline on timers. Startup preflight prints the playable count, lists only clipped songs needing lines/options (not the unclipped shortlist), lists missing media with restore commands, and refuses Start Game clearly if fewer than 19 songs are playable. Captioned clips are generated with `python tools\hooks\burn_captions.py` from the repository root.
+Each song's `clip` names a captioned MP4 under `game\reveal\`. An absent/broken intro advances to the demo (or Q1 when demo outputs are missing); an absent/broken reveal counts as watched. A broken demo still offers **Khel Ka Aarambh**. Missing sounds never block the game; missing winner audio uses the same reveal/completion timeline on timers. Startup preflight prints the playable count, lists only clipped songs needing lines/options (not the unclipped shortlist), lists missing media with restore/build commands, and refuses Start Game clearly if fewer than 19 songs are playable. Captioned clips are generated with `python tools\hooks\burn_captions.py` from the repository root.
 
-Media is served with Range support using `sendFile`, only to loopback clients, at `/media/intro`, `/media/clock`, `/media/question-reveal`, `/media/answer-reveal`, `/media/reveal/:n`, `/media/winner`, and `/media/general-tune`. A reveal route is available only for the current question in `answer`. Direct `/assets` and `/reveal` file URLs are not served.
+Rebuild the demo from the repository root (one-time `npm ci --prefix tools\demo`; Edge, Python, ffmpeg and the host's Azure CLI login required):
+
+```powershell
+python tools\demo\narrate.py
+node tools\demo\capture.cjs
+python tools\demo\build_demo.py
+```
+
+The voice is the script's **stock Microsoft Hindi voice only**, never an imitation of any real person. Sentence synthesis is cached; long MAI silences are capped and the narration is transcribed back for review. Captures use only the mock question, fail if any mock title/option matches the game data, and run on ports >=3100 with disposable saves. Outputs and production intermediates are gitignored. For the host's own per-line WAVs, only `narrate.py --recordings DIR` and the build need rerunning. See [`tools\demo\README.md`](..\tools\demo\README.md) for setup, recordings, timings and QA.
+
+Media is served with Range support using `sendFile`, only to loopback clients, at `/media/intro`, `/media/demo`, `/media/demo-captions`, `/media/demo-chapters`, `/media/clock`, `/media/question-reveal`, `/media/answer-reveal`, `/media/reveal/:n`, `/media/winner`, and `/media/general-tune`. A reveal route is available only for the current question in `answer`. Direct `/assets` and `/reveal` file URLs are not served.
 
 ## LAN configuration
 
@@ -148,7 +163,7 @@ npm start
 - **A lifeline won't activate:** **1 per question, 5 per game**: tap once to see why, then use two taps within 600 ms. You need a running clock, an unused kind and no other lifeline this question. Poll/50:50/Expert must precede your first lock. Solo/no-locks polls are deliberately unavailable and not spent.
 - **A second lock won't work:** only Double Dip permits it, it must differ from the first, and it must arrive before time-up plus network grace. Pass forbids all further locks.
 - **“I picked the correct option but got no score”:** look for **🔒 Locked** before time-up. A single tap only selects; a second tap on the same option within **600 ms** locks. At reveal, the result line distinguishes no lock, a wrong lock, a top-three award and a correct lock outside the top three.
-- **🏆 disappeared:** this is intentional during intro and from the final reveal until Final Scoreboard. Pending 3/2/1 points are also deliberately hidden before Uttar Dikhaye.
+- **🏆 disappeared:** this is intentional during intro/demo and from the final reveal until Final Scoreboard. Pending 3/2/1 points are also deliberately hidden before Uttar Dikhaye.
 - Keep the phone's browser zoom at its default. Portrait 360×740 / 390×844 and their landscape orientations fit without page scrolling; a long Round Results list scrolls inside its own pane. Use the poll/sheet close buttons to return to the question.
 
 ## Tests and extension points
@@ -159,9 +174,9 @@ npm test
 
 Tests use isolated servers on ephemeral ports, with `node:test` and `socket.io-client`. The crash-recovery integration test also launches and crashes its own supervised child server. Disposable data directories live under `game\` and are removed afterwards; tests never touch the real save or port 3000.
 
-`createServer({ port, lobbyGraceMs = 15000, minTeams, questionMs = 30000, shuffle, dataDir, autoResume, staleMs = 5000 })` exports `listen()`, `close()`, `publicState()`, `getJoinUrl()`, `preflight`, `app`, `io`, and `httpServer`. `minTeams` defaults to `MIN_TEAMS` or 1. `shuffle` receives a copy of the playable pool and returns its permutation; tests use an identity/reverse shuffle. `listen()` resolves with the bound address; `close()` flushes saves, clears timers and closes sockets/HTTP. Importing the module never starts a listener. `isLoopbackAddress()`, `selectLanAddress()` and `PASS_POINTS` are exported for tests.
+`createServer({ port, lobbyGraceMs = 15000, minTeams, questionMs = 30000, shuffle, dataDir, autoResume, staleMs = 5000, questionData, demoDir })` exports `listen()`, `close()`, `publicState()`, `getJoinUrl()`, `preflight`, `app`, `io`, and `httpServer`. `minTeams` defaults to `MIN_TEAMS` or 1. `shuffle` receives a copy of the playable pool and returns its permutation; tests use an identity/reverse shuffle. Test/demo tools may inject `questionData: { pool, invalid?, error? }`; normal play always loads the production files. `demoDir` defaults to `game\assets` and lets tests isolate demo-file presence without editing real media. Neither seam is exposed over HTTP or an environment-controlled question override. `listen()` resolves with the bound address; `close()` flushes saves, clears timers and closes sockets/HTTP. Importing the module never starts a listener. `isLoopbackAddress()`, `selectLanAddress()` and `PASS_POINTS` are exported for tests.
 
-Phases: `lobby → intro → ready → asking → timeup → answer → ready … → winner → scoreboard`. Host controls require loopback **and active host ownership**, are phase-checked, exception-guarded, and acknowledged: `host:open`, `host:resume`, `host:joinInfo`, `host:startGame`, `host:introDone`, `host:showQuestion`, `host:showAnswer`, `host:videoDone`, `host:nextQuestion`, `host:announceWinner`, `host:celebrationDone`. `host:claim` explicitly claims ownership.
+Phases: `lobby → intro → demo → ready → asking → timeup → answer → ready … → winner → scoreboard`. Missing demo files bypass `demo`. Host controls require loopback **and active host ownership**, are phase-checked, exception-guarded, and acknowledged: `host:open`, `host:resume`, `host:joinInfo`, `host:startGame`, `host:introDone`, `host:demoDone`, `host:showQuestion`, `host:showAnswer`, `host:videoDone`, `host:nextQuestion`, `host:announceWinner`, `host:celebrationDone`. `host:claim` explicitly claims ownership. Both intro/demo completion events are idempotent and atomically saved. `demo` keeps q=0 and `question: null`; only `demoDone` readies Q1. Its public `demoRunId` survives host refresh, not a server restore; the playback position itself never enters the game save.
 
 `state` includes `gameId`, `resumeAvailable`, `phase`, `question`, `remainingMs` (not wall-clock times), `videoDone`, `passPoints`, the 19-rung ladder, and teams `{ name, connected, signal, score, lifelines }`, alongside the lobby fields. `lifelines` is an object of boolean used flags keyed by `poll`, `fifty`, `expert`, `pass`, `doubleDip`. Ready questions contain only `number` and `amount`; asking adds English lines and song-name options; only answer adds the answer index.
 

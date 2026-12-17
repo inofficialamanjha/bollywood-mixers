@@ -51,7 +51,8 @@ async function setup(t, options = {}) {
   }
   async function boot(extra = {}) {
     const studio = createServer({
-      port: 0, dataDir, questionMs: 450, shuffle: songs => songs, ...options, ...extra,
+      port: 0, dataDir, demoDir: path.join(dataDir, 'no-demo'),
+      questionMs: 450, shuffle: songs => songs, ...options, ...extra,
     });
     servers.push(studio);
     await studio.listen();

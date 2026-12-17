@@ -19,6 +19,10 @@
 # Node
 node_modules/
 
+# Generated demo media and reproducible production intermediates
+game/assets/kbc-demo.*
+tools/demo/out/
+
 # Python
 __pycache__/
 

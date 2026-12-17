@@ -10,7 +10,7 @@ const { createServer, isLoopbackAddress, selectLanAddress } = require('../server
 
 async function setup(t, lobbyGraceMs = 70) {
   const dataDir = await fs.mkdtemp(path.join(__dirname, '..', '.test-data-'));
-  const studio = createServer({ port: 0, lobbyGraceMs, dataDir });
+  const studio = createServer({ port: 0, lobbyGraceMs, dataDir, demoDir: path.join(dataDir, 'no-demo') });
   const address = await studio.listen();
   const sockets = [];
   t.after(async () => {
@@ -265,7 +265,7 @@ test('a LAN client is denied every host-only event', async t => {
   if (isLoopbackAddress(lan)) return t.skip('No private LAN interface on this machine');
   const { connect, studio } = await setup(t);
   const phone = await connect(lan);
-  for (const event of ['host:open', 'host:resume', 'host:claim', 'host:joinInfo', 'host:startGame', 'host:introDone',
+  for (const event of ['host:open', 'host:resume', 'host:claim', 'host:joinInfo', 'host:startGame', 'host:introDone', 'host:demoDone',
     'host:showQuestion', 'host:showAnswer', 'host:videoDone', 'host:nextQuestion',
     'host:announceWinner', 'host:celebrationDone']) {
     assert.deepEqual(await emit(phone, event), { ok: false, error: 'Host only' });

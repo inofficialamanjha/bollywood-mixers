@@ -20,7 +20,12 @@ const LIFELINES = {
   poll: 'Audience Poll', fifty: '50:50', expert: 'Expert Advice', pass: 'Pass', doubleDip: 'Double Dip',
 };
 const PORT_BUSY_EXIT = 98;
-const PHASES = ['lobby', 'intro', 'ready', 'asking', 'timeup', 'answer', 'winner', 'scoreboard'];
+const PHASES = ['lobby', 'intro', 'demo', 'ready', 'asking', 'timeup', 'answer', 'winner', 'scoreboard'];
+const DEMO_FILES = {
+  demo: 'kbc-demo.mp4',
+  'demo-captions': 'kbc-demo.vtt',
+  'demo-chapters': 'kbc-demo.json',
+};
 const MEDIA_FILES = {
   intro: 'kbc_intro_music.mp4',
   clock: '30 second tic tic kbc clock.mp3',
@@ -91,6 +96,7 @@ function createServer({
   staleMs = 5000,
   networkInterfaces = os.networkInterfaces,
   questionData = loadQuestions(),
+  demoDir = path.join(__dirname, 'assets'),
   logger = console,
 } = {}) {
   if (!Number.isInteger(port) || port < 0 || port > 65535) throw new RangeError('Invalid port');
@@ -120,6 +126,7 @@ function createServer({
   let joinInfoCache;
   let lastJoinUrl;
   let activeHost = null;
+  let demoRunId = randomUUID();
   let questionTimer;
   let lockOrder = 0;
   let pendingAwards = new Map();
@@ -147,6 +154,11 @@ function createServer({
       ? `Copy-Item '<your ${kind} file>' 'game\\assets\\${file}'`
       : `python tools\\sfx\\cut_kbc_sounds.py ${file}`;
     preflight.push(`Missing game\\assets\\${file}\n  Restore: ${fix}`);
+  }
+  for (const file of Object.values(DEMO_FILES)) {
+    if (fs.existsSync(path.join(demoDir, file))) continue;
+    preflight.push(`Missing game\\assets\\${file}\n` +
+      '  Build: python tools\\demo\\narrate.py; node tools\\demo\\capture.cjs; python tools\\demo\\build_demo.py');
   }
   const missingClips = pool.filter(song => !fs.existsSync(path.join(__dirname, 'reveal', song.clip)));
   if (missingClips.length) {
@@ -195,6 +207,7 @@ function createServer({
           !Array.isArray(value.order) || new Set(value.order).size !== value.order.length ||
           (value.gameStarted && value.order.length !== LADDER.length) ||
           value.order.some(id => !pool.some(song => song.id === id)) ||
+          (value.phase === 'demo' && (!value.gameStarted || value.q !== 0)) ||
           (['ready', 'asking', 'timeup', 'answer', 'winner', 'scoreboard'].includes(value.phase) && !value.q) ||
           (['winner', 'scoreboard'].includes(value.phase) && value.q !== LADDER.length) ||
           (value.phase === 'asking' && (!Number.isFinite(value.deadline) || value.deadline <= 0))) {
@@ -264,6 +277,7 @@ function createServer({
   }
 
   function restore(value) {
+    demoRunId = randomUUID();
     questions = value.order.map(id => pool.find(song => song.id === id));
     Object.assign(state, {
       gameId: value.gameId, open: Boolean(value.open), gameStarted: Boolean(value.gameStarted),
@@ -307,7 +321,7 @@ function createServer({
     next();
   });
   function sendMedia(res, file) {
-    res.sendFile(file, error => {
+    res.sendFile(file, { dotfiles: 'allow' }, error => {
       if (error && !res.headersSent) res.status(error.statusCode || 404).end();
     });
   }
@@ -320,6 +334,9 @@ function createServer({
     sendMedia(res, path.join(__dirname, 'reveal', clip));
   });
   app.get('/media/:asset', (req, res) => {
+    if (Object.hasOwn(DEMO_FILES, req.params.asset)) {
+      return sendMedia(res, path.join(demoDir, DEMO_FILES[req.params.asset]));
+    }
     if (!Object.hasOwn(MEDIA_FILES, req.params.asset)) return res.sendStatus(404);
     sendMedia(res, path.join(__dirname, 'assets', MEDIA_FILES[req.params.asset]));
   });
@@ -340,6 +357,7 @@ function createServer({
     return {
       gameId: state.gameId, resumeAvailable: Boolean(saved),
       open: state.open, gameStarted: state.gameStarted, phase: state.phase,
+      ...(state.phase === 'demo' ? { demoRunId } : {}),
       teams: state.teams.map(({ name, connected, signal, score, lifelines }) => ({
         name, connected, signal, score, lifelines: { ...lifelines },
       })),
@@ -542,7 +560,7 @@ function createServer({
   }
 
   function notify(team, kind) {
-    if (!state.gameStarted || !['intro', 'ready', 'asking', 'timeup', 'answer'].includes(state.phase)) return;
+    if (!state.gameStarted || !['intro', 'demo', 'ready', 'asking', 'timeup', 'answer'].includes(state.phase)) return;
     const now = Date.now();
     const key = `${team.key}:${kind}`;
     if (now - (notificationTimes.get(key) ?? -Infinity) < 20000) return;
@@ -720,6 +738,15 @@ function createServer({
       });
 
       hostEvent('host:introDone', ['intro'], async () => {
+        const available = Object.values(DEMO_FILES).every(file => fs.existsSync(path.join(demoDir, file)));
+        state.phase = available ? 'demo' : 'ready';
+        state.q = available ? 0 : 1;
+        demoRunId = randomUUID();
+        await changed();
+        return { ok: true };
+      });
+
+      hostEvent('host:demoDone', ['demo'], async () => {
         state.q = 1;
         state.phase = 'ready';
         await changed();
