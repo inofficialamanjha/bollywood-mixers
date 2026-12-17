@@ -71,12 +71,17 @@ test('joins are refused until the host opens the room', async t => {
     gameId: studio.publicState().gameId, resumeAvailable: false,
     open: true, gameStarted: false,
     phase: 'lobby',
-    teams: [{ name: 'Disco Deewane', connected: true, signal: 4, score: 0 }],
-    ranking: [{ place: 1, name: 'Disco Deewane', score: 0, connected: true }],
+    teams: [{
+      name: 'Disco Deewane', connected: true, signal: 4, score: 0,
+      lifelines: { poll: false, fifty: false, expert: false, pass: false, doubleDip: false },
+    }],
+    ranking: [{ place: 1, name: 'Disco Deewane', score: 0, totalMs: 0, connected: true }],
     connectedCount: 1, minTeams: 1,
     ladder: ['1,000', '2,000', '3,000', '5,000', '10,000', '20,000', '40,000', '80,000',
-      '1,60,000', '3,20,000', '6,40,000', '12,50,000', '25,00,000', '50,00,000', '1 Crore', '7 Crore'],
+      '1,60,000', '3,20,000', '6,40,000', '12,50,000', '25,00,000', '50,00,000',
+      '75,00,000', '1 Crore', '2 Crore', '5 Crore', '7 Crore'],
     question: null, questionMs: 30000, remainingMs: 0, videoDone: false,
+    passPoints: 3,
   });
 });
 

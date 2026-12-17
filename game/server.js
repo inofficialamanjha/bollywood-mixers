@@ -14,6 +14,11 @@ const { LADDER, loadQuestions, shuffleQuestions } = require('./questions');
 
 const MAX_TEAMS = 12;
 const LOCK_GRACE_MS = 500;
+const PASS_POINTS = 3;
+const POLL_MS = 5000;
+const LIFELINES = {
+  poll: 'Audience Poll', fifty: '50:50', expert: 'Expert Advice', pass: 'Pass', doubleDip: 'Double Dip',
+};
 const PORT_BUSY_EXIT = 98;
 const PHASES = ['lobby', 'intro', 'ready', 'asking', 'timeup', 'answer', 'winner', 'scoreboard'];
 const MEDIA_FILES = {
@@ -67,6 +72,14 @@ function identity(value) {
   return typeof value === 'string' ? value.trim().slice(0, 128) : '';
 }
 
+function unusedLifelines() {
+  return Object.fromEntries(Object.keys(LIFELINES).map(kind => [kind, false]));
+}
+
+function emptyRound() {
+  return { lifeline: null, removed: [], hint: null, poll: null, pollUntil: 0, passed: false, points: 0, passMs: null };
+}
+
 function createServer({
   port = Number(process.env.PORT || 3000),
   lobbyGraceMs = 15000,
@@ -92,7 +105,6 @@ function createServer({
   const { pool, invalid = [], error: dataError } = questionData;
   const store = createStore({ directory: dataDir, logger });
   let questions = [];
-  let tieBreakers = [];
   const app = express();
   const httpServer = http.createServer(app);
   const io = new Server(httpServer, {
@@ -127,7 +139,7 @@ function createServer({
   if (dataError) preflight.push(dataError);
   if (invalid.length) preflight.push(`Clipped songs with incomplete data: ${invalid.join(', ')}`);
   if (pool.length < LADDER.length) {
-    preflight.push(`Only ${pool.length} playable songs. At least 16 questions with lines and options are required.`);
+    preflight.push(`Only ${pool.length} playable songs. At least ${LADDER.length} questions with lines and options are required.`);
   }
   for (const [kind, file] of Object.entries(MEDIA_FILES)) {
     if (fs.existsSync(path.join(__dirname, 'assets', file))) continue;
@@ -161,9 +173,9 @@ function createServer({
       version: 1, savedAt: Date.now(),
       gameId: state.gameId, open: state.open, gameStarted: state.gameStarted,
       phase: state.phase, q: state.q, videoDone: state.videoDone, deadline: state.deadline, questionMs,
-      order: [...questions, ...tieBreakers].map(song => song.id),
-      teams: state.teams.map(({ key, name, deviceId, score, locks }) => ({
-        key, name, deviceId, score, locks: [...locks],
+      order: questions.map(song => song.id),
+      teams: state.teams.map(({ key, name, deviceId, score, locks, lifelines, rounds }) => ({
+        key, name, deviceId, score, locks: [...locks], lifelines: { ...lifelines }, rounds: [...rounds],
       })),
       pendingAwards: [...pendingAwards], lastHostAction, completedActions: [...completedActions],
     };
@@ -179,11 +191,12 @@ function createServer({
     try {
       if (value.version !== 1 || !identity(value.gameId) || !PHASES.includes(value.phase) ||
           !Array.isArray(value.teams) || value.teams.length > MAX_TEAMS ||
-          !Number.isInteger(value.q) || value.q < 0 || value.q > 16 ||
+          !Number.isInteger(value.q) || value.q < 0 || value.q > LADDER.length ||
           !Array.isArray(value.order) || new Set(value.order).size !== value.order.length ||
-          (value.gameStarted && (value.order.length < 16 || value.order.length > 19)) ||
+          (value.gameStarted && value.order.length !== LADDER.length) ||
           value.order.some(id => !pool.some(song => song.id === id)) ||
           (['ready', 'asking', 'timeup', 'answer', 'winner', 'scoreboard'].includes(value.phase) && !value.q) ||
+          (['winner', 'scoreboard'].includes(value.phase) && value.q !== LADDER.length) ||
           (value.phase === 'asking' && (!Number.isFinite(value.deadline) || value.deadline <= 0))) {
         throw new Error('The saved phase or question data is invalid.');
       }
@@ -193,10 +206,48 @@ function createServer({
         if (normalizeName(team.name) !== team.name || !team.name || team.key !== team.name.toLowerCase() ||
             keys.has(team.key) || !identity(team.deviceId) || devices.has(team.deviceId) ||
             !Number.isInteger(team.score) || team.score < 0 || !Array.isArray(team.locks) ||
-            team.locks.some(([q, lock]) => !Number.isInteger(q) || q < 1 || q > 16 ||
-              !lock || !Number.isInteger(lock.option) || lock.option < 0 || lock.option > 3 ||
-              !Number.isFinite(lock.ms) || lock.ms < 0 || !Number.isInteger(lock.order) || lock.order < 0)) {
+            new Set(team.locks.map(([q]) => q)).size !== team.locks.length ||
+            team.locks.some(([q, savedLocks]) => {
+              const locks = Array.isArray(savedLocks) ? savedLocks : [savedLocks];
+              return !Number.isInteger(q) || q < 1 || q > LADDER.length || !locks.length || locks.length > 2 ||
+                new Set(locks.map(lock => lock?.option)).size !== locks.length ||
+                locks.some(lock => !lock || !Number.isInteger(lock.option) || lock.option < 0 || lock.option > 3 ||
+                  !Number.isFinite(lock.ms) || lock.ms < 0 || !Number.isInteger(lock.order) || lock.order < 0);
+            })) {
           throw new Error('The saved teams or locks are invalid.');
+        }
+        const lifelines = { ...unusedLifelines(), ...team.lifelines };
+        const rounds = team.rounds ?? [];
+        const used = new Set();
+        if ((team.lifelines !== undefined && (!team.lifelines || typeof team.lifelines !== 'object')) ||
+            Object.keys(LIFELINES).some(kind => typeof lifelines[kind] !== 'boolean') ||
+            !Array.isArray(rounds) || new Set(rounds.map(([q]) => q)).size !== rounds.length ||
+            rounds.some(([q, round]) => {
+              if (!Number.isInteger(q) || q < 1 || q > LADDER.length || !round ||
+                  !Object.hasOwn(LIFELINES, round.lifeline) || !lifelines[round.lifeline] ||
+                  used.has(round.lifeline)) return true;
+              used.add(round.lifeline);
+              return !Array.isArray(round.removed) ||
+                round.removed.some(option => !Number.isInteger(option) || option < 0 || option > 3) ||
+                new Set(round.removed).size !== round.removed.length ||
+                round.removed.length !== (round.lifeline === 'fifty' ? 2 : 0) ||
+                (round.lifeline === 'expert' ? typeof round.hint !== 'string' || !round.hint.trim() : round.hint !== null) ||
+                typeof round.passed !== 'boolean' || round.passed !== (round.lifeline === 'pass') ||
+                !Number.isInteger(round.points) || (round.passed ? round.points < 0 : round.points !== 0) ||
+                (round.passMs != null && (!round.passed || !Number.isFinite(round.passMs) || round.passMs < 0)) ||
+                !Number.isFinite(round.pollUntil) || round.pollUntil < 0 ||
+                (round.lifeline === 'poll'
+                  ? !round.poll || !Array.isArray(round.poll.percentages) || round.poll.percentages.length !== 4 ||
+                    round.poll.percentages.some(percent => !Number.isInteger(percent) || percent < 0 || percent > 100) ||
+                    round.poll.percentages.reduce((sum, percent) => sum + percent, 0) !== 100 ||
+                    !Number.isInteger(round.poll.teamsLocked) || round.poll.teamsLocked < 1 ||
+                    round.poll.teamsLocked >= MAX_TEAMS || round.pollUntil <= 0
+                  : round.poll !== null || round.pollUntil !== 0);
+            }) ||
+            Object.keys(LIFELINES).some(kind => lifelines[kind] !== used.has(kind)) ||
+            team.locks.some(([q, locks]) => Array.isArray(locks) && locks.length === 2 &&
+              !rounds.some(([number, round]) => number === q && round.lifeline === 'doubleDip'))) {
+          throw new Error('The saved lifelines are invalid.');
         }
         keys.add(team.key);
         devices.add(team.deviceId);
@@ -213,24 +264,26 @@ function createServer({
   }
 
   function restore(value) {
-    questions = value.order.slice(0, 16).map(id => pool.find(song => song.id === id));
-    tieBreakers = value.order.slice(16, 19).map(id => pool.find(song => song.id === id));
+    questions = value.order.map(id => pool.find(song => song.id === id));
     Object.assign(state, {
       gameId: value.gameId, open: Boolean(value.open), gameStarted: Boolean(value.gameStarted),
       phase: value.phase, q: value.q, videoDone: Boolean(value.videoDone), deadline: value.deadline || 0,
       teams: value.teams.map(team => ({
         key: team.key, name: team.name, deviceId: team.deviceId, score: team.score,
-        locks: new Map(team.locks), connected: false, signal: 0, reportedSignal: 4,
+        locks: new Map(team.locks.map(([q, locks]) => [q, Array.isArray(locks) ? locks : [locks]])),
+        lifelines: { ...unusedLifelines(), ...team.lifelines }, rounds: new Map(team.rounds || []),
+        connected: false, signal: 0, reportedSignal: 4,
         socketId: null, removal: null, lastPing: 0,
       })),
     });
     if (Number.isFinite(value.questionMs) && value.questionMs > 0) questionMs = value.questionMs;
     pendingAwards = new Map(value.pendingAwards);
+    if (state.phase === 'answer' && !pendingAwards.size) pendingAwards = questionAwards();
     lastHostAction = value.lastHostAction || null;
     completedActions.clear();
     for (const [id, action] of value.completedActions || []) completedActions.set(id, action);
     lockOrder = Math.max(0, ...state.teams.flatMap(team =>
-      [...team.locks.values()].map(lock => lock.order + 1)));
+      [...team.locks.values()].flatMap(locks => locks.map(lock => lock.order + 1))));
     if (state.phase === 'asking') {
       if (state.deadline <= Date.now()) finishQuestion(true);
       else armQuestion();
@@ -287,24 +340,87 @@ function createServer({
     return {
       gameId: state.gameId, resumeAvailable: Boolean(saved),
       open: state.open, gameStarted: state.gameStarted, phase: state.phase,
-      teams: state.teams.map(({ name, connected, signal, score }) => ({ name, connected, signal, score })),
+      teams: state.teams.map(({ name, connected, signal, score, lifelines }) => ({
+        name, connected, signal, score, lifelines: { ...lifelines },
+      })),
       connectedCount: state.teams.filter(team => team.connected).length,
       minTeams, ladder: [...LADDER], question, questionMs, remainingMs: remainingMs(),
       videoDone: state.videoDone,
+      passPoints: PASS_POINTS,
       ranking: ranking(),
-      ...(team ? { you: { name: team.name, locked: team.locks.get(state.q)?.option ?? null } } : {}),
+      ...(state.phase === 'answer' || (state.phase === 'ready' && state.q > 1)
+        ? { roundResults: questionResults(state.phase === 'ready' ? state.q - 1 : state.q) } : {}),
+      ...(team ? { you: privateState(team) } : {}),
     };
+  }
+
+  function otherLocks(team) {
+    return state.teams.filter(other => other !== team && other.locks.get(state.q)?.length);
+  }
+
+  function privateState(team) {
+    const round = team.rounds.get(state.q) || emptyRound();
+    const locks = (team.locks.get(state.q) || []).map(lock => lock.option);
+    return {
+      name: team.name, locked: locks[0] ?? null, locks, lifelines: { ...team.lifelines },
+      otherLockedTeams: otherLocks(team).length,
+      round: {
+        lifeline: round.lifeline, removed: [...round.removed], hint: round.hint,
+        poll: round.poll ? { ...round.poll, percentages: [...round.poll.percentages] } : null,
+        pollRemainingMs: Math.max(0, round.pollUntil - Date.now()), passed: round.passed, points: round.points,
+      },
+      ...(state.phase === 'answer' ? { result: teamResult(team, round) } : {}),
+    };
+  }
+
+  function teamResult(team, round) {
+    const locks = team.locks.get(state.q) || [];
+    const correct = locks.find(lock => lock.option === questions[state.q - 1].answer);
+    return {
+      award: round.passed ? round.points : pendingAwards.get(team.key) || 0,
+      correct: !round.passed && Boolean(correct),
+      locked: (correct || locks[0])?.option ?? null, passed: round.passed,
+    };
+  }
+
+  function lifelineResult(round) {
+    return {
+      ok: true, kind: round.lifeline, removed: [...round.removed], hint: round.hint,
+      poll: round.poll ? { ...round.poll, percentages: [...round.poll.percentages] } : null,
+      passed: round.passed, points: round.points,
+    };
+  }
+
+  function pollSnapshot(teams) {
+    const counts = [0, 0, 0, 0];
+    for (const team of teams) {
+      for (const lock of team.locks.get(state.q)) counts[lock.option]++;
+    }
+    const total = counts.reduce((sum, count) => sum + count, 0);
+    const exact = counts.map(count => count / total * 100);
+    const percentages = exact.map(Math.floor);
+    const remainderOrder = exact.map((value, index) => ({ index, fraction: value - percentages[index] }))
+      .sort((a, b) => b.fraction - a.fraction || a.index - b.index);
+    const left = 100 - percentages.reduce((sum, percent) => sum + percent, 0);
+    for (let index = 0; index < left; index++) percentages[remainderOrder[index].index]++;
+    return { percentages, teamsLocked: teams.length };
   }
 
   function ranking() {
     let place = 0;
-    let previous;
-    return state.teams.map((team, index) => ({ team, index }))
-      .sort((a, b) => b.team.score - a.team.score || a.index - b.index)
-      .map(({ team }, index) => {
-        if (previous !== team.score) place = index + 1;
-        previous = team.score;
-        return { place, name: team.name, score: team.score, connected: team.connected };
+    let previousScore;
+    let previousMs;
+    const revealed = ['answer', 'winner', 'scoreboard'].includes(state.phase) ? state.q : Math.max(0, state.q - 1);
+    return state.teams.map((team, index) => {
+      let totalMs = 0;
+      for (let number = 1; number <= revealed; number++) totalMs += questionResponse(team, number).ms;
+      return { team, index, totalMs };
+    }).sort((a, b) => b.team.score - a.team.score || a.totalMs - b.totalMs || a.index - b.index)
+      .map(({ team, totalMs }, index) => {
+        if (previousScore !== team.score || previousMs !== totalMs) place = index + 1;
+        previousScore = team.score;
+        previousMs = totalMs;
+        return { place, name: team.name, score: team.score, totalMs, connected: team.connected };
       });
   }
 
@@ -344,12 +460,49 @@ function createServer({
     if (!force && Date.now() < state.deadline + LOCK_GRACE_MS) return armQuestion();
     clearTimeout(questionTimer);
     state.phase = 'timeup';
-    const correct = state.teams
-      .map(team => ({ team, lock: team.locks.get(state.q) }))
-      .filter(({ lock }) => lock?.option === questions[state.q - 1].answer)
-      .sort((a, b) => a.lock.ms - b.lock.ms || a.lock.order - b.lock.order);
-    pendingAwards = new Map(correct.slice(0, 3).map(({ team }, index) => [team.key, 3 - index]));
+    pendingAwards = questionAwards();
     return changed();
+  }
+
+  function questionResponse(team, number) {
+    const round = team.rounds.get(number);
+    const locks = team.locks.get(number) || [];
+    const correct = locks.find(lock => lock.option === questions[number - 1].answer);
+    const lock = correct || locks[0];
+    const elapsed = round?.passed ? round.passMs ?? questionMs : lock?.ms ?? questionMs;
+    return {
+      round, lock, elapsed, ms: Math.min(questionMs, elapsed),
+      status: round?.passed ? 'passed' : correct ? 'correct' : locks.length ? 'wrong' : 'none',
+    };
+  }
+
+  function questionResults(number = state.q) {
+    const statuses = ['correct', 'passed', 'wrong', 'none'];
+    const responses = state.teams.map((team, index) => ({
+      team, index, ...questionResponse(team, number),
+    })).sort((a, b) => statuses.indexOf(a.status) - statuses.indexOf(b.status) ||
+      (['correct', 'wrong'].includes(a.status)
+        ? a.lock.ms - b.lock.ms || a.lock.order - b.lock.order
+        : a.elapsed - b.elapsed || a.index - b.index));
+    let position = 0;
+    return {
+      number,
+      rows: responses.map(({ team, round, ms, status }) => {
+        const place = status === 'correct' ? ++position : null;
+        return {
+          name: team.name, status, position: place,
+          ms,
+          points: status === 'passed' ? round.points : place ? Math.max(0, 4 - place) : 0,
+          lifeline: round?.lifeline ?? null,
+        };
+      }),
+    };
+  }
+
+  function questionAwards(number = state.q) {
+    return new Map(questionResults(number).rows
+      .filter(row => row.status === 'correct' && row.points)
+      .map(row => [row.name.toLowerCase(), row.points]));
   }
 
   function expireQuestion() {
@@ -548,15 +701,14 @@ function createServer({
           };
         }
         if (pool.length < LADDER.length) {
-          return { ok: false, error: `Only ${pool.length} playable songs. At least 16 questions with lines and options are required.` };
+          return { ok: false, error: `Only ${pool.length} playable songs. At least ${LADDER.length} questions with lines and options are required.` };
         }
         const order = shuffle([...pool]);
         if (!Array.isArray(order) || order.length !== pool.length ||
             new Set(order).size !== pool.length || order.some(song => !pool.includes(song))) {
           return { ok: false, error: 'Could not prepare the questions.' };
         }
-        questions = order.slice(0, 16);
-        tieBreakers = order.slice(16, 19);
+        questions = order.slice(0, LADDER.length);
         for (const team of [...state.teams]) {
           if (!team.connected) removeTeam(team);
           else clearRemoval(team);
@@ -586,7 +738,6 @@ function createServer({
       hostEvent('host:showAnswer', ['timeup'], async () => {
         state.phase = 'answer';
         for (const team of state.teams) team.score += pendingAwards.get(team.key) || 0;
-        pendingAwards.clear();
         await changed();
         return { ok: true };
       });
@@ -601,6 +752,7 @@ function createServer({
         if (!state.videoDone) return { ok: false, error: 'Play the video before the next question.' };
         if (state.q >= questions.length) return { ok: false, error: 'There is no next question.' };
         state.q++;
+        pendingAwards.clear();
         state.phase = 'ready';
         state.videoDone = false;
         await changed();
@@ -608,7 +760,7 @@ function createServer({
       });
 
       hostEvent('host:announceWinner', ['answer'], async () => {
-        if (state.q !== 16 || !state.videoDone) {
+        if (state.q !== LADDER.length || !state.videoDone) {
           return { ok: false, error: 'Finish the final video before announcing the winner.' };
         }
         state.phase = 'winner';
@@ -648,7 +800,9 @@ function createServer({
           return ack({ ok: false, error: 'The studio is full.' });
         }
         previous.forEach(removeTeam);
-        const team = existing || { key, name, deviceId, score: 0, locks: new Map() };
+        const team = existing || {
+          key, name, deviceId, score: 0, locks: new Map(), lifelines: unusedLifelines(), rounds: new Map(),
+        };
         Object.assign(team, { name, deviceId });
         if (!existing) state.teams.push(team);
         bindTeam(socket, team);
@@ -661,11 +815,18 @@ function createServer({
         const team = socketTeam(socket);
         if (!team?.connected) return ack({ ok: false, error: 'Join a team first.' });
         if (payload?.q !== state.q) return ack({ ok: false, error: 'This question is closed.' });
-        const lock = team.locks.get(state.q);
-        if (lock) {
-          return ack(payload.option === lock.option
-            ? { ok: true, locked: lock.option }
-            : { ok: false, locked: lock.option, error: 'Your answer is already locked.' });
+        const round = team.rounds.get(state.q) || emptyRound();
+        const locks = team.locks.get(state.q) || [];
+        if (round.passed) return ack({ ok: false, error: 'You have passed this question and cannot lock.' });
+        if (locks.some(lock => lock.option === payload.option)) {
+          await persist();
+          return ack({ ok: true, locked: payload.option });
+        }
+        if (locks.length >= (round.lifeline === 'doubleDip' ? 2 : 1)) {
+          return ack({
+            ok: false, locked: locks[0].option,
+            error: round.lifeline === 'doubleDip' ? 'Both answers are already locked.' : 'Your answer is already locked.',
+          });
         }
         if (state.phase !== 'asking' || receivedAt > state.deadline + LOCK_GRACE_MS) {
           await expireQuestion();
@@ -674,12 +835,62 @@ function createServer({
         if (!Number.isInteger(payload.option) || payload.option < 0 || payload.option > 3) {
           return ack({ ok: false, error: 'Choose an option.' });
         }
-        team.locks.set(state.q, {
+        if (round.removed.includes(payload.option)) {
+          return ack({ ok: false, error: 'That option was removed by 50:50.' });
+        }
+        team.locks.set(state.q, [...locks, {
           option: payload.option, ms: Math.max(0, receivedAt - (state.deadline - questionMs)), order: lockOrder++,
-        });
-        await persist();
-        socket.emit('state', socketState(socket));
+        }]);
+        await changed();
         ack({ ok: true, locked: payload.option });
+      });
+
+      on(socket, 'team:lifeline', async (payload, ack) => {
+        const receivedAt = Date.now();
+        const team = socketTeam(socket);
+        if (!team?.connected) return ack({ ok: false, error: 'Join a team first.' });
+        if (!state.q || payload?.q !== state.q) return ack({ ok: false, error: 'This is not the current question.' });
+        const kind = payload?.kind;
+        if (!Object.hasOwn(LIFELINES, kind)) return ack({ ok: false, error: 'Choose a valid lifeline.' });
+        const round = team.rounds.get(state.q) || emptyRound();
+        if (round.lifeline === kind) {
+          await persist();
+          return ack(lifelineResult(round));
+        }
+        if (state.phase !== 'asking' || receivedAt > state.deadline + LOCK_GRACE_MS) {
+          await expireQuestion();
+          return ack({ ok: false, error: 'Lifelines are only available while the clock is running.' });
+        }
+        if (round.passed) return ack({ ok: false, error: 'You have passed this question.' });
+        if (team.lifelines[kind]) return ack({ ok: false, error: `${LIFELINES[kind]} was already used this game.` });
+        if (round.lifeline) return ack({ ok: false, error: 'Another lifeline was already used this question.' });
+        const locks = team.locks.get(state.q) || [];
+        if (locks.length && ['poll', 'fifty', 'expert'].includes(kind)) {
+          return ack({ ok: false, error: `Use ${LIFELINES[kind]} before locking an answer.` });
+        }
+        if (kind === 'poll') {
+          if (state.teams.length === 1) return ack({ ok: false, error: 'Solo game: Audience Poll is unavailable.' });
+          const others = otherLocks(team);
+          if (!others.length) return ack({ ok: false, error: 'No locks yet from other teams.' });
+          round.poll = pollSnapshot(others);
+          round.pollUntil = receivedAt + POLL_MS;
+        } else if (kind === 'fifty') {
+          const { answer, keep } = questions[state.q - 1];
+          round.removed = [0, 1, 2, 3].filter(option => option !== answer && option !== keep);
+        } else if (kind === 'expert') {
+          round.hint = questions[state.q - 1].expert;
+        } else if (kind === 'pass') {
+          round.passed = true;
+          round.points = PASS_POINTS;
+          round.passMs = Math.max(0, receivedAt - (state.deadline - questionMs));
+          team.score += PASS_POINTS;
+        }
+        round.lifeline = kind;
+        team.lifelines[kind] = true;
+        team.rounds.set(state.q, round);
+        await changed();
+        io.sockets.sockets.get(activeHost)?.emit('host:lifeline', { name: team.name, kind });
+        ack(lifelineResult(round));
       });
 
       on(socket, 'ping:check', async (_payload, ack) => {
@@ -767,7 +978,7 @@ function createServer({
   return { app, io, httpServer, listen, close, publicState, getJoinUrl, preflight };
 }
 
-module.exports = { createServer, isLoopbackAddress, selectLanAddress, PORT_BUSY_EXIT };
+module.exports = { createServer, isLoopbackAddress, selectLanAddress, PORT_BUSY_EXIT, PASS_POINTS };
 
 if (require.main === module) {
   let studio;

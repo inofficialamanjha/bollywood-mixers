@@ -1,5 +1,6 @@
 import { createEmblem } from './emblem.js';
 import { createGameplay } from './gameplay.js';
+import { LIFELINES } from './lifelines.js';
 
 document.addEventListener('DOMContentLoaded', startClient, { once: true });
 
@@ -42,6 +43,8 @@ function startClient() {
   };
   const screens = new Map(Array.from(document.querySelectorAll('.screen'), screen => [screen.id, screen]));
   const rows = new Map();
+  const notificationQueue = [];
+  const notificationTimers = new Set();
   let latest = { open: false, gameStarted: false, teams: [], connectedCount: 0, minTeams: 1 };
   let currentScreen = '';
   let receivedState = false;
@@ -88,7 +91,7 @@ function startClient() {
     currentScreen = name;
     for (const [id, screen] of screens) screen.hidden = id !== `screen-${name}`;
     document.body.dataset.screen = name;
-    elements.signal.classList.toggle('compact', ['phone-question', 'standings'].includes(name));
+    elements.signal.classList.toggle('compact', ['phone-question', 'standings', 'phone-started'].includes(name));
   }
 
   function buttonLabel(button, text) {
@@ -101,7 +104,7 @@ function startClient() {
     if (isHost && receivedState && !hostActive) {
       gameplay.leave();
       elements.gameJoinOverlay.hidden = true;
-      elements.notifications.replaceChildren();
+      clearNotifications();
       return;
     }
     if (latest.gameStarted && (isHost || hasJoined)) {
@@ -211,6 +214,31 @@ function startClient() {
       link.textContent = info.url;
       link.href = info.url;
     }
+  }
+
+  function clearNotifications() {
+    notificationQueue.length = 0;
+    for (const timer of notificationTimers) clearTimeout(timer);
+    notificationTimers.clear();
+    elements.notifications.replaceChildren();
+  }
+
+  function drainNotifications() {
+    while (elements.notifications.children.length < 3 && notificationQueue.length) {
+      const toast = notificationQueue.shift();
+      elements.notifications.append(toast);
+      const timer = setTimeout(() => {
+        notificationTimers.delete(timer);
+        toast.remove();
+        drainNotifications();
+      }, 2000);
+      notificationTimers.add(timer);
+    }
+  }
+
+  function queueNotification(toast) {
+    notificationQueue.push(toast);
+    drainNotifications();
   }
 
   function requestJoinInfo(force = false) {
@@ -397,9 +425,6 @@ function startClient() {
         elements.hostError.textContent = '';
         elements.landingError.textContent = '';
       }
-      if (!['intro', 'ready', 'asking', 'timeup', 'answer'].includes(state.phase)) {
-        elements.notifications.replaceChildren();
-      }
     } else {
       hasJoined = Boolean(state.you);
       if (state.you) {
@@ -518,9 +543,21 @@ function startClient() {
     const toast = document.createElement('div');
     toast.className = 'connectivity-toast';
     toast.textContent = `${name} – ${kind === 'disconnected' ? 'disconnected' : 'connectivity is low'}`;
-    while (elements.notifications.children.length >= 3) elements.notifications.firstElementChild.remove();
-    elements.notifications.append(toast);
-    setTimeout(() => toast.remove(), 2000);
+    queueNotification(toast);
+  });
+  socket.on('host:lifeline', ({ name, kind }) => {
+    if (!isHost || !hostActive || !latest.gameStarted) return;
+    const lifeline = LIFELINES.find(item => item.kind === kind);
+    if (!lifeline) return;
+    const toast = document.createElement('div');
+    toast.className = 'connectivity-toast lifeline-toast';
+    const icon = document.createElement('span');
+    icon.className = 'lifeline-toast-icon';
+    icon.innerHTML = lifeline.icon;
+    const message = document.createElement('span');
+    message.textContent = `${name} used ${lifeline.name}`;
+    toast.append(icon, message);
+    queueNotification(toast);
   });
   socket.on('disconnect', () => {
     gameplay.leave();
@@ -534,7 +571,7 @@ function startClient() {
     signalPending = false;
     needsRejoin = !superseded && Boolean(myTeamName);
     elements.gameJoinOverlay.hidden = true;
-    elements.notifications.replaceChildren();
+    clearNotifications();
     updateSignal(0, 'Disconnected');
     elements.overlay.hidden = false;
     render();

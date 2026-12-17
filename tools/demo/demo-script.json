@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "title": "KBC Bollywood Edition - Demo Walkthrough",
+  "notes": [
+    "Narration plays on the TV after the KBC intro and before Q1. 'say' is what the voice reads (Devanagari plus English words in Latin script); 'caption' is the on-screen Hinglish caption.",
+    "Stock Microsoft neural voice only: never clone or imitate a real person's voice.",
+    "No spoilers: the mock question uses a song that is not in the game. Never show one of the game's songs, options or clips.",
+    "If PASS_POINTS changes from 3, update the Pass line (lifelines-8) and re-run the narration."
+  ],
+  "voice": {
+    "engine": "speech",
+    "name": "hi-IN-Dhruv:MAI-Voice-2.1",
+    "style": "determined",
+    "rate": "+0%",
+    "fallback": "hi-IN-MadhurNeural",
+    "locale": "hi-IN",
+    "why": "Voice audition: deepest native Hindi voice (median 107 Hz) with even, dramatic pauses. MAI voices sometimes insert 3-13 s of digital silence, so narration is synthesized per sentence and internal silences are capped at maxPauseMs. Madhur (127 Hz) is steady and is the fallback."
+  },
+  "timing": { "pauseAfterSentenceMs": 300, "pauseAfterLineMs": 450, "pauseAfterChapterMs": 900, "maxPauseMs": 800, "leadInMs": 1200, "tailMs": 2500 },
+  "music": { "bed": "kbc-general-tune.mp3", "bedGainDb": -20, "duckUnderVoiceDb": -12, "cueGainDb": -6 },
+  "mockQuestion": {
+    "id": "demo-kal-ho-naa-ho",
+    "title": "Kal Ho Naa Ho",
+    "film": "Kal Ho Naa Ho",
+    "year": 2003,
+    "lines": [
+      "Sometimes shade, sometimes sunshine - that's life.",
+      "Live this moment fully... tomorrow may never come."
+    ],
+    "options": ["Kal Ho Naa Ho", "Kabhi Alvida Naa Kehna", "Main Hoon Na", "Tum Hi Ho"],
+    "answer": 0,
+    "keep": 1,
+    "expert": "This is the title song of a 2003 film set in New York."
+  },
+  "scenes": {
+    "tv-poster": { "layout": "tv", "tv": "Host poster with the KBC medallion." },
+    "tv-lobby": { "layout": "tv", "tv": "Lobby with five joined bot teams." },
+    "tv-ladder": { "layout": "tv", "tv": "Question screen; slow zoom up the money ladder from Rs 1,000 to Rs 7 Crore." },
+    "tv-question": { "layout": "tv", "tv": "Mock question lines shown, options not yet emphasised; zoom on the English lines." },
+    "tv-question-options": { "layout": "tv", "tv": "Mock question with the four options; highlight the 2x2 grid." },
+    "phone-question-portrait": { "layout": "split", "tv": "tv-question-options", "phone": "Portrait 390x844 question screen: clock, network icon, trophy button, stacked options." },
+    "phone-question-landscape": { "layout": "split", "tv": "tv-question-options", "phone": "Landscape 844x390 question screen with 2x2 options." },
+    "phone-clock-network": { "layout": "phone", "phone": "Portrait question screen; ring highlight on the clock, then on the network icon." },
+    "tv-connectivity-toast": { "layout": "tv", "tv": "Top-left toast '<team> - connectivity is low' (capture with a throttled bot)." },
+    "phone-highlight": { "layout": "phone", "phone": "One option highlighted (single tap), hint 'Tap A again to lock'; show a tap ripple." },
+    "phone-locked": { "layout": "phone", "phone": "Option locked orange, hint '🔒 Locked: A'." },
+    "tv-clock-running": { "layout": "split", "tv": "Clock running on the TV after Prashn Dikhaye.", "phone": "Portrait question screen with the clock counting." },
+    "phone-timeup": { "layout": "phone", "phone": "Time up: the clock replaced by the rotating KBC logo." },
+    "tv-answer": { "layout": "tv", "tv": "Uttar Dikhaye: the correct option turns green." },
+    "phone-result-wrong": { "layout": "phone", "phone": "Reveal on a phone that locked a wrong option: own lock red, correct green, result line 'Wrong answer'." },
+    "phone-result-correct": { "layout": "phone", "phone": "Reveal on a phone that locked first: correct green, result line 'Correct! +3 points'." },
+    "points-card": { "layout": "card", "card": "KBC-styled card: 1st correct lock +3, 2nd +2, 3rd +1, later correct locks +0. Animate the three rows in on the spoken numbers." },
+    "time-card": { "layout": "card", "card": "KBC-styled card 'Total Time': every question adds the team's time - its lock time (right or wrong), its Pass time, or the full 30 s with no answer. Show three example rounds adding up to a total." },
+    "tv-play-video": { "layout": "tv", "tv": "Answer screen with the ▶ Play Video button inside the correct option; no game clip is played." },
+    "tv-next-question": { "layout": "tv", "tv": "Answer screen with 'Computer Ji Aagla Prashn' at the bottom." },
+    "phone-round-results": { "layout": "phone", "phone": "Round Results board with the rotating KBC logo: the fastest correct team in the biggest box, then 2nd and 3rd; every row shows the response time, round points, lifelines left, total score and total time." },
+    "phone-scoreboard": { "layout": "phone", "phone": "Trophy button tapped: scoreboard sheet with ranks, scores, total times and five lifeline icons per team." },
+    "phone-lifeline-pane": { "layout": "phone", "phone": "Question screen with the five lifeline ovals; highlight the pane." },
+    "phone-poll": { "layout": "phone", "phone": "Audience Poll overlay with % bars, 'N teams locked' and the close button." },
+    "phone-5050": { "layout": "phone", "phone": "50:50 used: two options removed, the answer and the kept option remain." },
+    "phone-expert": { "layout": "phone", "phone": "Expert Advice used: the hint replaces the lifeline icons." },
+    "phone-pass": { "layout": "phone", "phone": "Pass used: 'Passed · +3' in the pane." },
+    "phone-double-dip": { "layout": "phone", "phone": "Double Dip: first option locked, pane says 'Double Dip: lock a second option', then a second lock." },
+    "tv-lifeline-toast": { "layout": "tv", "tv": "Top-left gold toast '<team> used <lifeline>'." },
+    "phone-scoreboard-used": { "layout": "phone", "phone": "Scoreboard sheet where used lifelines show the red ✕." },
+    "phone-rejoin": { "layout": "phone", "phone": "Phone reopening the link and landing back on its team with the same score." },
+    "phone-join": { "layout": "phone", "phone": "Join screen with the team name typed in." },
+    "tv-winner": { "layout": "tv", "tv": "Winner celebration: '₹7 Crore' then the team name." },
+    "tv-final-scoreboard": { "layout": "tv", "tv": "Final scoreboard: 1st biggest, 2nd and 3rd smaller, the rest equal; every card shows points and total time." },
+    "tv-total-time": { "layout": "tv", "tv": "Winner or final scoreboard where the top two teams are tied on points: highlight both total times (the faster team is 1st) and the 'Tied on N points - won on total time' line." }
+  },
+  "cues": {
+    "question-reveal": "kbc-question-reveal.mp3",
+    "answer-reveal": "kbc-answer-reveal.mp3",
+    "winner": "kbc-winner.mp3",
+    "general-tune-swell": "kbc-general-tune.mp3"
+  },
+  "chapters": [
+    {
+      "id": "swagat",
+      "title": "Swagat",
+      "lines": [
+        { "say": "देवियों और सज्जनों… आप सभी का स्वागत है, कौन बनेगा करोड़पति के Bollywood Edition में!", "caption": "Deviyon aur Sajjanon… aap sabhi ka swagat hai, Kaun Banega Crorepati ke Bollywood Edition mein!", "scene": "tv-poster" },
+        { "say": "और इस खेल को चलाएँगे, हमारे Computer Ji!", "caption": "Aur is khel ko chalaayenge, hamare Computer Ji!", "scene": "tv-poster" },
+        { "say": "आज मुक़ाबला होगा teams के बीच। हर team के पास होगा एक phone, और उसी phone से जाएगा आपका हर जवाब।", "caption": "Aaj muqabla hoga teams ke beech. Har team ke paas hoga ek phone, aur usi phone se jaayega aapka har jawaab.", "scene": "tv-lobby" },
+        { "say": "उन्नीस सवाल… एक हज़ार रुपये से शुरू होकर… सात करोड़ तक!", "caption": "Unnees sawaal… ek hazaar rupaye se shuru hokar… saat crore tak!", "scene": "tv-ladder", "style": "excited" },
+        { "say": "हर सवाल में होंगी किसी मशहूर Bollywood गाने की lines, लेकिन… English में!", "caption": "Har sawaal mein hongi kisi mashhoor Bollywood gaane ki lines, lekin… English mein!", "scene": "tv-question" },
+        { "say": "आपको पहचानना है कि असली गाना कौन सा है। चार options, और सही सिर्फ़ एक।", "caption": "Aapko pehchaanna hai ki asli gaana kaun sa hai. Chaar options, aur sahi sirf ek.", "scene": "tv-question-options" }
+      ]
+    },
+    {
+      "id": "phone",
+      "title": "Aapka Phone",
+      "lines": [
+        { "say": "अब ज़रा अपने phone की screen देखिए।", "caption": "Ab zara apne phone ki screen dekhiye.", "scene": "phone-question-portrait" },
+        { "say": "Phone सीधा रखें, तो options एक के नीचे एक दिखेंगे। Phone घुमा दें, तो दो-दो की जोड़ी में।", "caption": "Phone seedha rakhein, toh options ek ke neeche ek dikhenge. Phone ghuma dein, toh do-do ki jodi mein.", "scene": "phone-question-landscape" },
+        { "say": "ऊपर चलती घड़ी है, और कोने में network का निशान, जो बताता है कि आपका connection कैसा है।", "caption": "Upar chalti ghadi hai, aur kone mein network ka nishaan, jo batata hai ki aapka connection kaisa hai.", "scene": "phone-clock-network" },
+        { "say": "Signal कमज़ोर हुआ, तो Computer Ji को भी फ़ौरन पता चल जाएगा।", "caption": "Signal kamzor hua, toh Computer Ji ko bhi fauran pata chal jaayega.", "scene": "tv-connectivity-toast" }
+      ]
+    },
+    {
+      "id": "lock",
+      "title": "Tap aur Lock",
+      "lines": [
+        { "say": "जवाब देना बहुत आसान है। किसी option पर एक बार tap कीजिए, वह चमक उठेगा। लेकिन अभी वह lock नहीं हुआ है।", "caption": "Jawaab dena bahut aasaan hai. Kisi option par ek baar tap kijiye, woh chamak uthega. Lekin abhi woh lock nahin hua hai.", "scene": "phone-highlight" },
+        { "say": "Lock करने के लिए, उसी option पर जल्दी से दो बार tap कीजिए। Double tap!", "caption": "Lock karne ke liye, usi option par jaldi se do baar tap kijiye. Double tap!", "scene": "phone-highlight" },
+        { "say": "Option नारंगी हो जाएगा, और नीचे लिखा आएगा, Locked.", "caption": "Option naarangi ho jaayega, aur neeche likha aayega: 🔒 Locked.", "scene": "phone-locked" },
+        { "say": "और याद रखिए, lock किया हुआ जवाब बदला नहीं जा सकता। तो… सोच समझकर!", "caption": "Aur yaad rakhiye, lock kiya hua jawaab badla nahin ja sakta. Toh… soch samajhkar!", "scene": "phone-locked" }
+      ]
+    },
+    {
+      "id": "clock",
+      "title": "Ghadi",
+      "lines": [
+        { "say": "जैसे ही Computer Ji सवाल दिखाएँगे, घड़ी चल पड़ेगी। पूरे तीस seconds।", "caption": "Jaise hi Computer Ji sawaal dikhayenge, ghadi chal padegi. Poore 30 seconds.", "scene": "tv-clock-running", "cue": "question-reveal" },
+        { "say": "Time ख़त्म होते ही घड़ी की जगह घूमने लगेगा KBC का logo, और फिर कोई lock नहीं होगा।", "caption": "Time khatam hote hi ghadi ki jagah ghoomne lagega KBC ka logo, aur phir koi lock nahin hoga.", "scene": "phone-timeup" }
+      ]
+    },
+    {
+      "id": "points",
+      "title": "Uttar aur Points",
+      "lines": [
+        { "say": "फिर Computer Ji दिखाएँगे सही उत्तर।", "caption": "Phir Computer Ji dikhayenge sahi uttar.", "scene": "tv-answer", "cue": "answer-reveal" },
+        { "say": "सही option हरा हो जाएगा। और अगर आपका lock ग़लत था, तो वह लाल।", "caption": "Sahi option hara ho jaayega. Aur agar aapka lock galat tha, toh woh laal.", "scene": "phone-result-wrong" },
+        { "say": "आपके phone पर साफ़ लिखा आएगा: सही, ग़लत, या कोई जवाब lock ही नहीं हुआ। और साथ में, कितने points मिले।", "caption": "Aapke phone par saaf likha aayega: sahi, galat, ya koi jawaab lock hi nahin hua. Aur saath mein, kitne points mile.", "scene": "phone-result-correct" },
+        { "say": "Points का हिसाब सीधा है। सबसे पहले सही lock करने वाली team को तीन points, दूसरी को दो, और तीसरी को एक।", "caption": "Points ka hisaab seedha hai. Sabse pehle sahi lock karne waali team ko 3 points, doosri ko 2, aur teesri ko 1.", "scene": "points-card" },
+        { "say": "उसके बाद सही जवाब पर भी, शून्य। यानी सिर्फ़ सही होना काफ़ी नहीं, तेज़ होना भी ज़रूरी है!", "caption": "Uske baad sahi jawaab par bhi, shunya. Yaani sirf sahi hona kaafi nahin, tez hona bhi zaroori hai!", "scene": "points-card" },
+        { "say": "और एक बात। हर सवाल पर लगा आपका समय जुड़ता जाएगा, आपके total time में। जवाब नहीं दिया, तो पूरे तीस seconds जुड़ेंगे।", "caption": "Aur ek baat. Har sawaal par laga aapka samay judta jaayega, aapke total time mein. Jawaab nahin diya, toh poore 30 seconds judenge.", "scene": "time-card" }
+      ]
+    },
+    {
+      "id": "song",
+      "title": "Asli Gaana",
+      "lines": [
+        { "say": "उत्तर के बाद आता है असली मज़ा। Computer Ji बजाएँगे उसी गाने का असली video, नीचे English lines के साथ।", "caption": "Uttar ke baad aata hai asli maza. Computer Ji bajaayenge usi gaane ka asli video, neeche English lines ke saath.", "scene": "tv-play-video" },
+        { "say": "तो गाइए, नाचिए, और अगले सवाल के लिए तैयार हो जाइए!", "caption": "Toh gaaiye, naachiye, aur agle sawaal ke liye taiyaar ho jaaiye!", "scene": "tv-next-question" }
+      ]
+    },
+    {
+      "id": "standings",
+      "title": "Sawaalon Ke Beech",
+      "lines": [
+        { "say": "हर सवाल के बाद आपके phone पर आएगा उस round का result। किसने सबसे पहले सही जवाब दिया, कितने seconds में, और किसे कितने points मिले।", "caption": "Har sawaal ke baad aapke phone par aayega us round ka result. Kisne sabse pehle sahi jawaab diya, kitne seconds mein, aur kise kitne points mile.", "scene": "phone-round-results" },
+        { "say": "सबसे तेज़ team सबसे बड़े box में, फिर दूसरी, फिर तीसरी। साथ में हर team का total score, total time, और उनकी बची हुई lifelines।", "caption": "Sabse tez team sabse bade box mein, phir doosri, phir teesri. Saath mein har team ka total score, total time, aur unki bachi hui lifelines.", "scene": "phone-round-results" },
+        { "say": "और जब तक अगला सवाल नहीं आता, घूमता रहेगा KBC का logo। Pressure बना रहेगा!", "caption": "Aur jab tak agla sawaal nahin aata, ghoomta rahega KBC ka logo. Pressure bana rahega!", "scene": "phone-round-results" },
+        { "say": "Trophy वाला button दबाकर आप कभी भी पूरा scoreboard देख सकते हैं, यानी कौन किस नंबर पर है।", "caption": "🏆 button dabaakar aap kabhi bhi poora scoreboard dekh sakte hain, yaani kaun kis number par hai.", "scene": "phone-scoreboard" }
+      ]
+    },
+    {
+      "id": "lifelines",
+      "title": "Lifelines",
+      "lines": [
+        { "say": "अब बात आपकी सबसे बड़ी ताक़त की, lifelines! हर team के पास हैं पाँच lifelines।", "caption": "Ab baat aapki sabse badi taaqat ki: lifelines! Har team ke paas hain paanch lifelines.", "scene": "phone-lifeline-pane" },
+        { "say": "हर lifeline पूरे खेल में सिर्फ़ एक बार, और एक सवाल पर सिर्फ़ एक। Lifeline भी double tap से चलती है, और घड़ी रुकती नहीं।", "caption": "Har lifeline poore khel mein sirf ek baar, aur ek sawaal par sirf ek. Lifeline bhi double tap se chalti hai, aur ghadi rukti nahin.", "scene": "phone-lifeline-pane" },
+        { "say": "पहली, Audience Poll। पाँच seconds के लिए दिखेगा कि बाक़ी teams ने अब तक कौन से options lock किए हैं।", "caption": "Pehli: Audience Poll. Paanch seconds ke liye dikhega ki baaki teams ne ab tak kaun se options lock kiye hain.", "scene": "phone-poll" },
+        { "say": "जब तक कोई और team lock न करे, यह lifeline बंद रहती है, ताकि बेकार न जाए।", "caption": "Jab tak koi aur team lock na kare, yeh lifeline band rehti hai, taaki bekaar na jaaye.", "scene": "phone-poll" },
+        { "say": "दूसरी, Fifty-Fifty। दो ग़लत options हट जाएँगे, बचेंगे सिर्फ़ दो।", "caption": "Doosri: 50:50. Do galat options hat jaayenge, bachenge sirf do.", "scene": "phone-5050" },
+        { "say": "तीसरी, Expert Advice। Lifelines की जगह आपको मिलेगा एक hint।", "caption": "Teesri: Expert Advice. Lifelines ki jagah aapko milega ek hint.", "scene": "phone-expert" },
+        { "say": "ये तीनों lifelines, lock करने से पहले ही ली जा सकती हैं।", "caption": "Yeh teenon lifelines, lock karne se pehle hi li ja sakti hain.", "scene": "phone-expert" },
+        { "say": "चौथी, Pass। सवाल छोड़िए, और तुरंत पाइए तीन points। Lock से पहले या बाद में, कभी भी। बस उस सवाल की तीन, दो, एक की दौड़ से आप बाहर हो जाएँगे।", "caption": "Chauthi: Pass. Sawaal chhodiye, aur turant paaiye 3 points. Lock se pehle ya baad mein, kabhi bhi. Bas us sawaal ki 3-2-1 ki daud se aap bahar ho jaayenge.", "scene": "phone-pass" },
+        { "say": "पाँचवीं, Double Dip। एक नहीं, दो options lock कीजिए। दोनों में से एक भी सही, तो जवाब सही।", "caption": "Paanchvi: Double Dip. Ek nahin, do options lock kijiye. Dono mein se ek bhi sahi, toh jawaab sahi.", "scene": "phone-double-dip" },
+        { "say": "Lifeline का नतीजा सिर्फ़ आपके phone पर दिखेगा। Computer Ji बस इतना बताएँगे कि किस team ने कौन सी lifeline ली।", "caption": "Lifeline ka nateeja sirf aapke phone par dikhega. Computer Ji bas itna bataayenge ki kis team ne kaun si lifeline li.", "scene": "tv-lifeline-toast" },
+        { "say": "और scoreboard पर, इस्तेमाल हो चुकी lifeline पर लग जाएगा लाल cross!", "caption": "Aur scoreboard par, istemaal ho chuki lifeline par lag jaayega laal ✕!", "scene": "phone-scoreboard-used" }
+      ]
+    },
+    {
+      "id": "rejoin",
+      "title": "Phone Ki Pareshaani",
+      "lines": [
+        { "say": "Battery ख़त्म? Browser ग़लती से बंद हो गया? घबराइए मत!", "caption": "Battery khatam? Browser galti se band ho gaya? Ghabraaiye mat!", "scene": "phone-rejoin" },
+        { "say": "बस वही link दोबारा खोलिए। आपकी team, आपके points, और आपकी lifelines, सब वापस।", "caption": "Bas wahi link dobaara kholiye. Aapki team, aapke points, aur aapki lifelines: sab waapas.", "scene": "phone-rejoin" },
+        { "say": "चाहें तो किसी दूसरे phone से, उसी team के नाम से join कर लीजिए, बशर्ते पहला phone offline हो।", "caption": "Chaahein toh kisi doosre phone se, usi team ke naam se join kar lijiye, basharte pehla phone offline ho.", "scene": "phone-join" }
+      ]
+    },
+    {
+      "id": "winner",
+      "title": "Vijeta",
+      "lines": [
+        { "say": "उन्नीस सवालों के बाद, Computer Ji करेंगे विजेता की घोषणा… सात करोड़ वाली team!", "caption": "Unnees sawaalon ke baad, Computer Ji karenge vijeta ki ghoshna… saat crore waali team!", "scene": "tv-winner", "cue": "winner", "style": "excited" },
+        { "say": "फिर आएगा final scoreboard। पहली, दूसरी और तीसरी team, और बाक़ी सभी teams के points और total time।", "caption": "Phir aayega final scoreboard. Pehli, doosri aur teesri team, aur baaki sabhi teams ke points aur total time.", "scene": "tv-final-scoreboard" },
+        { "say": "और अगर सबसे ज़्यादा points पर दो या ज़्यादा teams बराबर रहीं, तो जीतेगी वो team, जिसका total time सबसे कम है। यानी हर सवाल पर, जितनी जल्दी, उतना अच्छा!", "caption": "Aur agar sabse zyaada points par do ya zyaada teams baraabar rahin, toh jeetegi woh team, jiska total time sabse kam hai. Yaani har sawaal par, jitni jaldi, utna achha!", "scene": "tv-total-time" }
+      ]
+    },
+    {
+      "id": "aarambh",
+      "title": "Aarambh",
+      "lines": [
+        { "say": "तो नियम साफ़ हैं, phones तैयार हैं, और Computer Ji भी तैयार हैं।", "caption": "Toh niyam saaf hain, phones taiyaar hain, aur Computer Ji bhi taiyaar hain.", "scene": "tv-poster" },
+        { "say": "तो चलिए… आरंभ करते हैं यह अद्भुत खेल!", "caption": "Toh chaliye… aarambh karte hain yeh adbhut khel!", "scene": "tv-poster", "cue": "general-tune-swell", "style": "excited" }
+      ]
+    }
+  ]
+}

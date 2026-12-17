@@ -7,7 +7,7 @@ const { io } = require('socket.io-client');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { createServer, selectLanAddress, isLoopbackAddress } = require('../server');
-const { loadQuestions } = require('../questions');
+const { LADDER, loadQuestions } = require('../questions');
 
 async function setup(t, options = {}) {
   const dataDir = await fs.mkdtemp(path.join(__dirname, '..', '.test-data-'));
@@ -105,7 +105,7 @@ test('MIN_TEAMS is configurable and invalid minimums and durations are rejected'
   }
 });
 
-test('host transitions are phase-guarded; advancing needs videoDone and stops at Q16', async t => {
+test('host transitions are phase-guarded; advancing needs videoDone and stops at Q19', async t => {
   const { host, studio, start } = await setup(t, { questionMs: 35 });
   for (const event of ['host:introDone', 'host:showQuestion', 'host:showAnswer', 'host:videoDone',
     'host:nextQuestion', 'host:announceWinner', 'host:celebrationDone']) {
@@ -113,7 +113,7 @@ test('host transitions are phase-guarded; advancing needs videoDone and stops at
   }
   await start();
   assert.deepEqual(studio.publicState().question, { number: 1, amount: '1,000' });
-  for (let q = 1; q <= 16; q++) {
+  for (let q = 1; q <= LADDER.length; q++) {
     assert.equal((await emit(host, 'host:showAnswer')).ok, false);
     assert.equal((await emit(host, 'host:videoDone')).ok, false);
     assert.equal((await emit(host, 'host:showQuestion')).ok, true);
@@ -124,8 +124,8 @@ test('host transitions are phase-guarded; advancing needs videoDone and stops at
     assert.equal((await emit(host, 'host:showAnswer')).ok, true);
     assert.equal((await emit(host, 'host:nextQuestion')).ok, false);
     assert.equal((await emit(host, 'host:videoDone')).ok, true);
-    assert.equal((await emit(host, 'host:nextQuestion')).ok, q < 16);
-    assert.equal(studio.publicState().question.number, Math.min(q + 1, 16));
+    assert.equal((await emit(host, 'host:nextQuestion')).ok, q < LADDER.length);
+    assert.equal(studio.publicState().question.number, Math.min(q + 1, LADDER.length));
   }
 });
 
@@ -163,17 +163,18 @@ test('3/2/1 uses correct lock order; current awards and correctness stay secret 
   await waitFor(() => studio.publicState().phase === 'timeup');
   await delay(20);
   const publicHttp = await (await fetch(`http://127.0.0.1:${port}/api/state`)).json();
-  const forbidden = /^(answer|correct|result|title|film|clip|clipNo|keep|expert|deadline|askedAt|ms|order)$/;
-  function check(payload) {
+  const forbidden = /^(answer|correct|result|roundResults|title|film|clip|clipNo|keep|expert|deadline|askedAt|ms|passMs|order)$/;
+  function check(payload, parent = '') {
     if (!payload || typeof payload !== 'object') return;
     for (const [key, value] of Object.entries(payload)) {
-      assert.equal(forbidden.test(key), false, `Secret field: ${key}`);
-      check(value);
+      if (parent === 'lifelines') assert.equal(typeof value, 'boolean', 'Only used flags are public');
+      else assert.equal(forbidden.test(key), false, `Secret field: ${key}`);
+      check(value, key);
     }
     if (Array.isArray(payload.teams)) {
       assert.ok(payload.teams.every(team => team.score === 0));
       assert.deepEqual(payload.ranking, payload.teams.map(({ name, score, connected }) =>
-        ({ place: 1, name, score, connected })));
+        ({ place: 1, name, score, totalMs: 0, connected })));
     }
   }
   for (const socket of recipients) {
@@ -206,14 +207,15 @@ test('3/2/1 uses correct lock order; current awards and correctness stay secret 
     assert.deepEqual(snapshot.teams.map(team => team.score), [0, 2, 0, 3, 1, 0, 0]);
     assert.deepEqual(snapshot.ranking, publishedRanking);
     assert.equal(snapshot.question.answer, undefined);
+    assert.equal(Object.hasOwn(snapshot, 'roundResults'), false);
   }
   await emit(host, 'host:showAnswer');
   assert.deepEqual(studio.publicState().teams.map(team => team.score), [3, 2, 0, 3, 1, 0, 0]);
   assert.deepEqual(studio.publicState().ranking.map(({ place, name, score }) => ({ place, name, score })), [
-    { place: 1, name: 'Team 1', score: 3 }, { place: 1, name: 'Team 4', score: 3 },
+    { place: 1, name: 'Team 1', score: 3 }, { place: 2, name: 'Team 4', score: 3 },
     { place: 3, name: 'Team 2', score: 2 }, { place: 4, name: 'Team 5', score: 1 },
-    { place: 5, name: 'Team 3', score: 0 }, { place: 5, name: 'Team 6', score: 0 },
-    { place: 5, name: 'Late Team', score: 0 },
+    { place: 5, name: 'Team 3', score: 0 }, { place: 6, name: 'Team 6', score: 0 },
+    { place: 6, name: 'Late Team', score: 0 },
   ]);
 });
 
@@ -266,7 +268,7 @@ test('media is loopback-only, supports Range, and reveal clips wait for the curr
   assert.equal((await fetch(`http://127.0.0.1:${port}/media/reveal/2`)).status, 409);
 });
 
-test('the injected shuffle selects 16 unique questions and reserves the remaining three without leaking the order', async t => {
+test('the injected shuffle draws all 19 songs as main questions without leaking the order', async t => {
   async function playOrder(shuffle) {
     let shuffled;
     const game = await setup(t, {
@@ -278,7 +280,7 @@ test('the injected shuffle selects 16 unique questions and reserves the remainin
     });
     await game.start();
     const titles = [];
-    for (let q = 1; q <= 16; q++) {
+    for (let q = 1; q <= LADDER.length; q++) {
       assert.deepEqual(game.studio.publicState().question, {
         number: q, amount: game.studio.publicState().ladder[q - 1],
       });
@@ -288,12 +290,10 @@ test('the injected shuffle selects 16 unique questions and reserves the remainin
       const current = game.studio.publicState().question;
       titles.push(current.options[current.answer]);
       await emit(game.host, 'host:videoDone');
-      if (q < 16) await emit(game.host, 'host:nextQuestion');
+      if (q < LADDER.length) await emit(game.host, 'host:nextQuestion');
     }
-    assert.equal(new Set(titles).size, 16);
-    assert.deepEqual(titles, shuffled.slice(0, 16).map(song => song.title));
-    const reserved = shuffled.slice(16, 19).map(song => song.title);
-    assert.equal(new Set([...titles, ...reserved]).size, 19);
+    assert.equal(new Set(titles).size, LADDER.length);
+    assert.deepEqual(titles, shuffled.slice(0, LADDER.length).map(song => song.title));
     return titles;
   }
   const forward = await playOrder(songs => songs);
@@ -301,23 +301,24 @@ test('the injected shuffle selects 16 unique questions and reserves the remainin
   assert.notDeepEqual(forward, reverse);
 });
 
-test('winner announcement needs the final watched video; rankings share places and keep join order', async t => {
+test('a full 19-question game reaches the winner and scoreboard only after the final watched video', async t => {
   const { host, studio, start } = await setup(t, { questionMs: 70 });
   const phones = await start();
   const { pool } = loadQuestions();
-  for (let q = 1; q <= 16; q++) {
+  for (let q = 1; q <= LADDER.length; q++) {
     assert.equal((await emit(host, 'host:celebrationDone')).ok, false);
     await emit(host, 'host:showQuestion');
     if (q <= 2) {
-      for (const index of q === 1 ? [0, 1, 2] : [1, 0, 2]) {
+      for (const index of [0, 1, 2]) {
         await emit(phones[index], 'team:lock', { q, option: pool[q - 1].answer });
       }
     }
     await waitFor(() => studio.publicState().phase === 'timeup');
     await emit(host, 'host:showAnswer');
+    assert.equal(studio.publicState().roundResults.number, q);
     assert.equal((await emit(host, 'host:announceWinner')).ok, false);
     await emit(host, 'host:videoDone');
-    if (q < 16) {
+    if (q < LADDER.length) {
       assert.equal((await emit(host, 'host:announceWinner')).ok, false);
       await emit(host, 'host:nextQuestion');
     }
@@ -325,14 +326,16 @@ test('winner announcement needs the final watched video; rankings share places a
   assert.equal((await emit(host, 'host:nextQuestion')).ok, false);
   assert.equal((await emit(host, 'host:announceWinner')).ok, true);
   assert.equal(studio.publicState().phase, 'winner');
+  assert.equal(Object.hasOwn(studio.publicState(), 'roundResults'), false);
   assert.deepEqual(studio.publicState().ranking.map(({ place, name, score }) => ({ place, name, score })), [
-    { place: 1, name: 'Team 1', score: 5 }, { place: 1, name: 'Team 2', score: 5 },
+    { place: 1, name: 'Team 1', score: 6 }, { place: 2, name: 'Team 2', score: 4 },
     { place: 3, name: 'Team 3', score: 2 },
   ]);
   assert.equal((await emit(host, 'host:nextQuestion')).ok, false);
   assert.equal((await emit(host, 'host:announceWinner')).ok, true);
   assert.equal((await emit(host, 'host:celebrationDone')).ok, true);
   assert.equal(studio.publicState().phase, 'scoreboard');
+  assert.equal(Object.hasOwn(studio.publicState(), 'roundResults'), false);
   assert.equal((await emit(host, 'host:celebrationDone')).ok, true);
 });
 
@@ -341,10 +344,11 @@ for (const count of [1, 2]) {
     const { host, studio, start } = await setup(t, { questionMs: 90 });
     const phones = await start(count);
     const { pool } = loadQuestions();
-    for (let q = 1; q <= 16; q++) {
+    const totals = new Map(phones.map((_, index) => [`Team ${index + 1}`, 0]));
+    for (let q = 1; q <= LADDER.length; q++) {
       assert.equal((await emit(host, 'host:showQuestion')).ok, true);
       if (q <= count) {
-        for (const phone of q === 1 ? phones : [...phones].reverse()) {
+        for (const phone of phones) {
           assert.equal((await emit(phone, 'team:lock', { q, option: pool[q - 1].answer })).ok, true);
         }
         if (q === count) {
@@ -354,12 +358,16 @@ for (const count of [1, 2]) {
       }
       await waitFor(() => studio.publicState().phase === 'timeup');
       assert.equal((await emit(host, 'host:showAnswer')).ok, true);
+      for (const row of studio.publicState().roundResults.rows) {
+        totals.set(row.name, totals.get(row.name) + row.ms);
+      }
       assert.equal((await emit(host, 'host:videoDone')).ok, true);
-      if (q < 16) assert.equal((await emit(host, 'host:nextQuestion')).ok, true);
+      if (q < LADDER.length) assert.equal((await emit(host, 'host:nextQuestion')).ok, true);
     }
     assert.equal((await emit(host, 'host:announceWinner')).ok, true);
     const expected = phones.map((_, index) => ({
-      place: 1, name: `Team ${index + 1}`, score: count === 1 ? 3 : 5, connected: false,
+      place: index + 1, name: `Team ${index + 1}`, score: count === 1 ? 3 : index === 0 ? 6 : 4,
+      totalMs: totals.get(`Team ${index + 1}`), connected: false,
     }));
     assert.deepEqual(studio.publicState().ranking, expected);
     assert.equal((await emit(host, 'host:celebrationDone')).ok, true);

@@ -7,7 +7,7 @@ A house-party game played over LAN. Teams hear a Bollywood song whose **Hindi vo
 The game is played as **KBC (Kaun Banega Crorepati) for Bollywood**. The host controls the server on the laptop, and each team's group leader plays from a phone.
 
 - Guests split into **teams of about 5**. Each team joins the host's server from one phone. One team is enough to play.
-- A game has **16 questions**, climbing KBC's money ladder from ₹1,000 to ₹7 Crore. Each question is the English translation of a famous song's lines, and teams have **30 seconds** to pick the song from **four options** on their phone.
+- A game has **19 questions**, using all 19 playable songs and climbing KBC's money ladder from ₹1,000 to ₹7 Crore. Each question is the English translation of a famous song's lines, and teams have **30 seconds** to pick the song from **four options** on their phone.
 - Among the teams that lock the right option, the order they locked in decides the points:
 
   | Order | Points |
@@ -16,13 +16,17 @@ The game is played as **KBC (Kaun Banega Crorepati) for Bollywood**. The host co
   | 2nd | 2 |
   | 3rd | 1 |
 
-- Teams can use **lifelines**:
-  - **Audience Poll:** see the answers the other teams submitted.
+- Each team has **five lifelines for the whole game**, each kind usable once and **at most one per question**:
+  - **Audience Poll:** see anonymous percentages from other teams' locks so far; unavailable in a solo game or before another team locks.
   - **50:50:** two wrong options are removed.
   - **Expert Advice:** the best hint for the song. It always names the film.
-  - **2x:** an advantage rather than a lifeline. It doubles the team's score.
+  - **Pass:** take 3 points immediately and leave that question's 3/2/1 scoring.
+  - **Double Dip:** lock a second, different option; either can be correct, timed by the correct lock.
 - After each answer, Computer Ji (the TV) plays the song's real clip with the English lines as captions.
-- After the 16th question, the team with the **most points wins** the ₹7 Crore.
+- After the 19th question, the team with the **most points wins** the ₹7 Crore. Equal points are decided by **lowest total response time**, not extra questions. A place is shared only when both points and exact total milliseconds match; join order breaks display ties.
+- Each revealed round contributes its correct scoring lock's time, its first wrong lock's time, or the time Pass was used. Double Dip uses the correct lock, otherwise its first lock. No answer, being offline or not yet joined counts the full **30 seconds**; all times are capped at 30 seconds. Only revealed rounds enter the total. Round Results, phone scoreboards and the TV final scoreboard show times to two decimals.
+
+The ladder has **19 rungs**: ₹1,000 · 2,000 · 3,000 · 5,000 · 10,000 · 20,000 · 40,000 · 80,000 · 1,60,000 · 3,20,000 · 6,40,000 · 12,50,000 · 25,00,000 · 50,00,000 · 75,00,000 · 1 Crore · 2 Crore · 5 Crore · 7 Crore. Q5 and Q10 remain milestones. There are no reserved songs or tie-breaker rounds.
 
 This replaces the first idea, where teams typed guesses into a timestamped chat and the host ranked them 3/2/0.
 
@@ -31,23 +35,18 @@ This replaces the first idea, where teams typed guesses into a timestamped chat 
 - [x] Song shortlist: 40 songs + 1 demo → [`docs/song-shortlist.md`](docs/song-shortlist.md)
 - [x] Demo vocal takes: six Indian-accent English takes of the *Kuch Kuch Hota Hai* hook (see [Media prep](#media-prep))
 - [x] Demo translated song: the English line on the *Kuch Kuch Hota Hai* karaoke tune (see [Translated songs](#translated-songs))
-- [ ] Pick the final 20 and their running order
+- [x] 19 playable songs selected; each game shuffles all 19 into its main rounds
 - [x] English hook lines for all 37 captured songs (the demo + 36 of the shortlist), kept as reference in `media/Karaoke/english-hooks.json`
 - [ ] Game clips: a ~20-second clip per song, with the English of its lines on the audience screen → [`media/Karaoke/english-hooks.html`](media/Karaoke/english-hooks.html) (in progress; see [Game clips](#game-clips))
-- [ ] Translated songs for the final 20 (kept locally, never committed)
+- [ ] Translated songs for the 19 main-round songs (kept locally, never committed)
 - [x] Game, phase 1: the KBC poster, Start Server, teams joining from their phones, and Start Game (see [The game app](#the-game-app))
-- [x] Game, phase II: the intro, 16 timed questions, answer locks, reveal clips, standings between questions, the winner announcement and the final scoreboard, with rejoining, crash recovery and connectivity notices
-- [ ] Game, phase III: lifelines and a scoreboard on the phones
+- [x] Game, phase II: the intro, timed questions, answer locks, reveal clips, standings between questions, the winner announcement and the final scoreboard, with rejoining, crash recovery and connectivity notices
+- [x] Game, phase III: five once-per-game lifelines (one per question), phone Round Results and scoreboards, 19 main questions and total-time ranking
 - [ ] Game, phase IV: a narrated demo walkthrough before Q1
-- [ ] Tie-breakers for shared places
-
-## Open decisions
-
-- **Tie for the overall win:** the tie-break rule is still to be decided.
 
 ## The game app
 
-`game/` holds the game, built phase by phase. **Phase 1** is joining: the *KBC Bollywood Edition* poster with **Start Server**, a lobby that teams join from their phones, and **Start Game**. **Phase II** is the game itself: the KBC intro, then 16 questions, each with **Computer Ji Prashn Dikhaye** (the lines, four options and the 30-second clock), **Computer Ji Uttar Dikhaye** (the answer, then the real clip) and **Computer Ji Aagla Prashn**, and finally **Computer Ji Winner Ghoshit Kijiye** and the final scoreboard. More detail is in [`game/README.md`](game/README.md).
+`game/` holds the game, built phase by phase. **Phase 1** is joining: the *KBC Bollywood Edition* poster with **Start Server**, a lobby that teams join from their phones, and **Start Game**. **Phase II** is the game itself: the KBC intro, each question with **Computer Ji Prashn Dikhaye** (the lines, four options and the 30-second clock), **Computer Ji Uttar Dikhaye** (the answer, then the real clip) and **Computer Ji Aagla Prashn**, and finally **Computer Ji Winner Ghoshit Kijiye** and the final scoreboard. **Phase III** adds the lifelines and live phone scoreboards; the game now runs all **19 questions**, ranking by score then total time. Q19's phone Round Results hides both totals until the TV winner reveal. More detail is in [`game/README.md`](game/README.md).
 
 ```powershell
 cd game

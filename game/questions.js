@@ -7,7 +7,7 @@ const { randomInt } = require('node:crypto');
 const LADDER = [
   '1,000', '2,000', '3,000', '5,000', '10,000', '20,000', '40,000', '80,000',
   '1,60,000', '3,20,000', '6,40,000', '12,50,000', '25,00,000', '50,00,000',
-  '1 Crore', '7 Crore',
+  '75,00,000', '1 Crore', '2 Crore', '5 Crore', '7 Crore',
 ];
 
 function parseQuestions(hooks, choices) {
@@ -29,6 +29,8 @@ function parseQuestions(hooks, choices) {
         !Array.isArray(options?.options) || options.options.length !== 4 ||
         !options.options.every(option => Array.isArray(option) && typeof option[0] === 'string' && option[0].trim()) ||
         !Number.isInteger(options.answer) || options.answer < 0 || options.answer > 3 ||
+        !Number.isInteger(options.keep) || options.keep < 0 || options.keep > 3 || options.keep === options.answer ||
+        typeof options.expert !== 'string' || !options.expert.trim() ||
         ids.has(String(song.clip_no))) {
       invalid.push(song.title || `clip ${song.clip_no ?? '?'}`);
       continue;

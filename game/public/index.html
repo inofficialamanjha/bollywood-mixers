@@ -47,6 +47,7 @@
     <span class="signal-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     <span id="signalLabel">Connecting…</span>
   </div>
+  <button id="scoreboardBtn" class="scoreboard-toggle" type="button" aria-label="Open scoreboard" aria-haspopup="dialog" hidden>🏆</button>
   <main id="screen-landing" class="screen host-landing" hidden>
     <h1 class="sr-only">Kaun Banega Crorepati, Bollywood Edition</h1>
     <div class="emblem poster-emblem" data-emblem="poster"></div>
@@ -189,8 +190,16 @@
       </div>
     </div>
     <div id="phoneOptions" class="options-grid phone-options"></div>
+    <section id="lifelinePane" class="lifeline-pane" aria-label="Lifelines">
+      <div id="lifelineIcons" class="lifeline-icons" role="group" aria-label="Double-tap a lifeline to use it"></div>
+      <div id="lifelineStatus" class="lifeline-status" role="status" aria-live="polite">
+        <strong id="lifelineName">Lifelines</strong>
+        <p id="lifelineMessage">Double-tap to use · 1 per question, 5 per game</p>
+      </div>
+    </section>
     <div class="phone-question-footer">
-      <p id="tapHint">Tap to select · Double-tap to lock</p>
+      <p id="tapHint">Double-tap an option to lock it</p>
+      <p id="phoneResult" class="phone-result" role="status" hidden></p>
       <p id="phoneQuestionError" class="error" role="alert"></p>
     </div>
   </main>
@@ -198,8 +207,13 @@
   <main id="screen-standings" class="screen phone-standings" hidden>
     <header class="standings-heading">
       <div class="emblem rotating-emblem" data-emblem="standings"></div>
-      <h1 id="standingsTitle">Standings</h1>
+      <div class="standings-heading-copy">
+        <h1 id="standingsTitle">Round Results</h1>
+        <p id="roundTotalsNote" hidden>Totals at the winner reveal</p>
+        <p id="roundNoCorrect" role="status" hidden>No correct answers this round</p>
+      </div>
     </header>
+    <ol id="roundResultsList" class="round-results-list" aria-label="Round results" tabindex="0" hidden></ol>
     <ol id="standingsList" class="standings-list" aria-label="Team scores"></ol>
   </main>
 
@@ -209,6 +223,7 @@
     <div class="emblem winner-emblem" data-emblem="winner"></div>
     <p class="winner-prize">₹7 Crore</p>
     <div id="winnerNames" class="winner-names" aria-live="polite"></div>
+    <p id="winnerTie" class="winner-tie" hidden></p>
     <button id="winnerPlay" class="media-play" type="button" aria-label="Play winner announcement" hidden>▶</button>
   </main>
 
@@ -245,6 +260,27 @@
       <div id="gameQrCode" class="qr-code" aria-label="Scan this QR code to join"></div>
       <a id="gameJoinUrl" class="join-url" target="_blank" rel="noopener"></a>
       <p class="wifi-hint">Use the same Wi-Fi as this screen</p>
+    </section>
+  </div>
+  <div id="scoreboardSheet" class="scoreboard-sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+    <section class="scoreboard-sheet-card">
+      <header class="sheet-heading">
+        <h2 id="sheetTitle">🏆 Scoreboard</h2>
+        <button id="closeScoreboardBtn" class="sheet-close" type="button" aria-label="Close scoreboard">✕</button>
+      </header>
+      <ol id="sheetStandings" class="standings-list" aria-label="Live team scores"></ol>
+    </section>
+  </div>
+  <div id="pollOverlay" class="poll-overlay" role="dialog" aria-modal="true" aria-labelledby="pollTitle" hidden>
+    <section class="poll-card">
+      <header class="sheet-heading">
+        <h2 id="pollTitle">Audience Poll</h2>
+        <button id="closePollBtn" class="sheet-close" type="button" aria-label="Close audience poll">✕</button>
+      </header>
+      <p id="pollTeams" class="poll-teams"></p>
+      <div id="pollBars" class="poll-bars" aria-label="Anonymous locked answers"></div>
+      <p id="pollCountdown" class="poll-countdown"></p>
+      <p class="poll-caption">Snapshot of other teams · The clock keeps running</p>
     </section>
   </div>
   <div id="hostNotifications" class="host-notifications" role="status" aria-live="polite"></div>

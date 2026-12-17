@@ -97,7 +97,10 @@ test('persistence round-trip restores scores, locks, order and watched state wit
   assert.equal(restored.phase, 'answer');
   assert.equal(restored.videoDone, true);
   assert.deepEqual(restored.question, before.question);
-  assert.deepEqual(restored.teams, [{ name: 'Team 1', score: 3, connected: false, signal: 0 }]);
+  assert.deepEqual(restored.teams, [{
+    name: 'Team 1', score: 3, connected: false, signal: 0,
+    lifelines: { poll: false, fifty: false, expert: false, pass: false, doubleDip: false },
+  }]);
   const rejoined = await f.connect(second.studio, { role: 'team', deviceId: 'device-0', gameId });
   assert.equal(rejoined.states.at(-1).you.locked, before.question.answer);
   assert.equal(rejoined.states.at(-1).teams[0].score, 3);
@@ -231,7 +234,7 @@ test('locks are idempotent and accept network grace without changing the origina
   await delay(50);
   assert.deepEqual(await emit(first, 'team:lock', { q: 1, option: 2 }), { ok: true, locked: 2 });
   const before = JSON.parse(await fs.readFile(path.join(f.dataDir, 'game.json'), 'utf8')).teams[0].locks;
-  assert.ok(before[0][1].ms >= 80);
+  assert.ok(before[0][1][0].ms >= 80);
   assert.deepEqual(await emit(first, 'team:lock', { q: 1, option: 2 }), { ok: true, locked: 2 });
   assert.deepEqual(JSON.parse(await fs.readFile(path.join(f.dataDir, 'game.json'), 'utf8')).teams[0].locks, before);
   assert.equal((await emit(first, 'team:lock', { q: 1, option: 1 })).locked, 2);
@@ -344,7 +347,10 @@ test('join QR data is rebuilt when the selected LAN address changes', async t =>
 
 test('invalid songs are dropped and an undersized pool refuses Start Game clearly', async t => {
   const valid = { title: 'Valid', clip_no: 1, clip: 'valid.mp4', lines: [{ en: 'One line' }] };
-  const options = { title: 'Valid', answer: 0, options: [['Valid'], ['B'], ['C'], ['D']] };
+  const options = {
+    title: 'Valid', answer: 0, keep: 1, expert: 'A helpful hint.',
+    options: [['Valid'], ['B'], ['C'], ['D']],
+  };
   const data = parseQuestions({ songs: [
     valid, { ...valid, clip_no: 2, title: 'Invalid' }, { title: 'Pending clip', lines: [] },
     { title: 'Unclipped shortlist song', lines: [] }, null,
@@ -359,7 +365,7 @@ test('invalid songs are dropped and an undersized pool refuses Start Game clearl
   await emit(phone, 'team:join', { name: 'Team', deviceId: 'a' });
   const result = await emit(game.host, 'host:startGame');
   assert.equal(result.ok, false);
-  assert.match(result.error, /Only 1 playable songs.*At least 16/);
+  assert.match(result.error, /Only 1 playable songs.*At least 19/);
   assert.equal(game.studio.publicState().phase, 'lobby');
 });
 
