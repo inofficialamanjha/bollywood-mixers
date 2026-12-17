@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#160523">
+  <title>KBC · Bollywood Edition</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%232b0a52' stroke='%23f2c14e'/%3E%3Cpath d='M13 21V10l10-3v11M13 14l10-3' fill='none' stroke='%23f2c14e' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="preload" href="/fonts/cinzel/files/cinzel-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/barlow-semi-condensed/files/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/socket.io/socket.io.js" defer></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div class="studio-backdrop" aria-hidden="true">
+    <div class="light-rays"></div>
+    <div class="studio-haze"></div>
+    <div class="twinkles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="stage-floor">
+      <svg viewBox="0 0 1920 340" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="floor-light" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#1f5bff" stop-opacity="0"/>
+            <stop offset=".6" stop-color="#1f5bff" stop-opacity=".8"/>
+            <stop offset="1" stop-color="#8fd8ff" stop-opacity=".2"/>
+          </linearGradient>
+          <linearGradient id="stage-rim">
+            <stop stop-color="#8fd8ff" stop-opacity="0"/><stop offset=".5" stop-color="#d5ddf3" stop-opacity=".8"/>
+            <stop offset="1" stop-color="#8fd8ff" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke="url(#floor-light)" stroke-width="3">
+          <path d="M910 0-600 340M922 0-160 340M934 0 200 340M946 0 510 340M955 0 755 340M965 0 1165 340M974 0 1410 340M986 0 1720 340M998 0 2080 340M1010 0 2520 340"/>
+        </g>
+        <g fill="none">
+          <ellipse cx="960" cy="261" rx="760" ry="116" stroke="#1f5bff" stroke-width="2" opacity=".7"/>
+          <ellipse cx="960" cy="261" rx="645" ry="94" stroke="url(#stage-rim)" stroke-width="2"/>
+          <ellipse cx="960" cy="261" rx="630" ry="90" stroke="#8fd8ff" opacity=".2"/>
+        </g>
+      </svg>
+    </div>
+    <div class="vignette"></div>
+  </div>
+
+  <div id="signal" class="signal" role="status" aria-label="Connection strength" hidden>
+    <span class="signal-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span id="signalLabel">Connecting…</span>
+  </div>
+  <main id="screen-landing" class="screen host-landing" hidden>
+    <h1 class="sr-only">Kaun Banega Crorepati, Bollywood Edition</h1>
+    <div class="emblem poster-emblem" data-emblem="poster"></div>
+    <p class="poster-tagline">GAANA PEHCHANO <span>·</span> CROREPATI BANO</p>
+    <div class="action landing-action rail-wrap">
+      <button id="startServerBtn" class="lozenge cta" type="button">
+        <span class="lozenge-inner">Start Server <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+      </button>
+    </div>
+    <p id="landingError" class="error" role="alert"></p>
+  </main>
+
+  <main id="screen-lobby" class="screen host-lobby" hidden>
+    <header class="lobby-heading">
+      <div class="emblem lobby-emblem" data-emblem="lobby"></div>
+      <h1>Waiting for Teams to Join</h1>
+    </header>
+    <div class="lobby-grid">
+      <section class="join-card panel" aria-labelledby="joinCardTitle">
+        <h2 id="joinCardTitle">Join from your phone</h2>
+        <div id="qrCode" class="qr-code" aria-label="Scan this QR code to join">
+          <span class="qr-loading">Preparing the QR code…</span>
+        </div>
+        <p class="url-caption">SCAN THE CODE OR OPEN</p>
+        <a id="joinUrl" class="join-url" target="_blank" rel="noopener"></a>
+        <p class="wifi-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a15 15 0 0 1 18 0M6 13a10 10 0 0 1 12 0M9 17a5 5 0 0 1 6 0"/><circle cx="12" cy="21" r="1" fill="currentColor" stroke="none"/></svg> Use the same Wi-Fi as this screen</p>
+      </section>
+
+      <section class="contestants-panel" aria-labelledby="contestantsTitle">
+        <div class="contestants-heading">
+          <h2 id="contestantsTitle">Contestants</h2>
+          <p class="team-count"><strong id="teamCount">0</strong><span id="teamCountLabel">teams connected</span></p>
+        </div>
+        <ol id="teamList" class="team-list" aria-live="polite"></ol>
+      </section>
+    </div>
+    <div class="lobby-controls">
+      <div id="startGameAction" class="action rail-wrap">
+        <button id="startGameBtn" class="lozenge cta" type="button" disabled><span class="lozenge-inner">Waiting for Teams</span></button>
+      </div>
+      <p id="startHint" class="start-hint">At least 2 teams needed</p>
+      <p id="hostError" class="error" role="alert"></p>
+    </div>
+  </main>
+
+  <main id="screen-join" class="screen phone-screen" hidden>
+    <div class="phone-content">
+      <div class="emblem phone-emblem" data-emblem="join"></div>
+      <h1>Join the Game</h1>
+      <form id="joinForm" class="join-form">
+        <label class="sr-only" for="teamNameInput">TEAM NAME</label>
+        <div class="rail-wrap field-wrap">
+          <div class="lozenge input-lozenge">
+            <input id="teamNameInput" type="text" name="team" maxlength="24" placeholder="Team name"
+              autocomplete="off" autocapitalize="words" enterkeyhint="go" spellcheck="false"
+              aria-describedby="joinError">
+          </div>
+        </div>
+        <div class="action rail-wrap">
+          <button id="joinGameBtn" class="lozenge cta" type="submit" disabled><span class="lozenge-inner">Waiting for host…</span></button>
+        </div>
+        <p id="joinError" class="error" role="alert"></p>
+      </form>
+    </div>
+  </main>
+
+  <main id="screen-wait" class="screen phone-screen" hidden>
+    <div class="phone-content">
+      <div class="emblem phone-emblem" data-emblem="wait"></div>
+      <h1>You're In!</h1>
+      <div class="rail-wrap locked-team">
+        <div class="lozenge locked"><span id="waitTeamName" class="lozenge-inner"></span></div>
+      </div>
+      <div class="spinner wait-spinner" aria-hidden="true"></div>
+      <p class="waiting-copy">Waiting for the host<br> to start the game…</p>
+    </div>
+  </main>
+
+  <main id="screen-host-started" class="screen host-started" hidden>
+    <div class="emblem started-emblem" data-emblem="host-started"></div>
+    <h1>Chaliye, shuru karte hain!</h1>
+    <ul id="startedTeamList" class="started-teams" aria-label="Teams in the game"></ul>
+  </main>
+
+  <main id="screen-phone-started" class="screen phone-screen" hidden>
+    <div class="phone-content">
+      <div class="emblem phone-emblem" data-emblem="phone-started"></div>
+      <h1>Game On!</h1>
+      <p class="phone-subtitle showtime-copy">Eyes on the big screen</p>
+      <div class="rail-wrap locked-team">
+        <div class="lozenge locked"><span id="startedTeamName" class="lozenge-inner"></span></div>
+      </div>
+    </div>
+  </main>
+
+  <div id="connectionOverlay" class="connection-overlay" role="status" aria-live="polite" hidden>
+    <div class="connection-card">
+      <div class="spinner" aria-hidden="true"></div>
+      <h2>Reconnecting to the studio…</h2>
+    </div>
+  </div>
+  <noscript>This studio needs JavaScript. Enable it, then reload to join the game.</noscript>
+</body>
+</html>

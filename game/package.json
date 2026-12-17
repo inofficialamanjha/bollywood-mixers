@@ -1,0 +1,24 @@
+{
+  "name": "kbc-bollywood-edition",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KBC Bollywood Edition: LAN party game (host laptop + team phones)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@fontsource/barlow-semi-condensed": "^5.3.1",
+    "@fontsource/cinzel": "^5.3.1",
+    "express": "^5.3.0",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4"
+  }
+}

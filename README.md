@@ -4,20 +4,26 @@ A house-party game played over LAN. Teams hear a Bollywood song whose **Hindi vo
 
 ## How a game works
 
-- Guests split into **teams of about 5**. Each team joins the host's server from one phone.
-- A game has **20 songs**. For each one, the host plays the English-vocal version.
-- Teams type the song name in a chat, and **every message is timestamped**.
-- A **20-second countdown** closes guessing.
-- The host reviews the chat history and picks **1st, 2nd and 3rd**:
+The game is played as **KBC (Kaun Banega Crorepati) for Bollywood**. The host controls the server on the laptop, and each team's group leader plays from a phone.
 
-  | Place | Points |
+- Guests split into **teams of about 5**. Each team joins the host's server from one phone.
+- A game has **20 songs**. For each one, teams pick the song from **four options** on their phone.
+- Among the teams that pick the right option, the order they pressed in decides the points:
+
+  | Order | Points |
   |---|---|
   | 1st | 3 |
   | 2nd | 2 |
-  | 3rd | 0 |
+  | 3rd | 1 |
 
-- Chat order is the default ranking, but **the host has the final say**. AI-assisted suggestions help judge near-misses such as spelling slips, partial titles, or movie and lyric references. The song name is what counts, and small errors are fine.
+- Teams can use **lifelines**:
+  - **Audience Poll:** see the answers the other teams submitted.
+  - **50:50:** two wrong options are removed.
+  - **Expert Advice:** the best hint for the song. It always names the film.
+  - **2x:** an advantage rather than a lifeline. It doubles the team's score.
 - After 20 songs, the team with the **most points wins**.
+
+This replaces the first idea, where teams typed guesses into a timestamped chat and the host ranked them 3/2/0.
 
 ## Status
 
@@ -28,14 +34,28 @@ A house-party game played over LAN. Teams hear a Bollywood song whose **Hindi vo
 - [x] English hook lines for all 37 captured songs (the demo + 36 of the shortlist), kept as reference in `media/Karaoke/english-hooks.json`
 - [ ] Game clips: a ~20-second clip per song, with the English of its lines on the audience screen → [`media/Karaoke/english-hooks.html`](media/Karaoke/english-hooks.html) (in progress; see [Game clips](#game-clips))
 - [ ] Translated songs for the final 20 (kept locally, never committed)
-- [ ] Game server: teams, rounds, timestamps, countdown
-- [ ] Judging and scoring, including AI suggestions
-- [ ] UI (later)
+- [x] Game, phase 1: the KBC poster, Start Server, teams joining from their phones, and Start Game (see [The game app](#the-game-app))
+- [ ] Game, next phases: questions, lifelines, scoring and the winner
 
 ## Open decisions
 
-- **3rd place = 0 points** as specified. Confirm, or change to 1?
 - **Tie for the overall win:** the tie-break rule is still to be decided.
+
+## The game app
+
+`game/` holds the game, built phase by phase. **Phase 1** is joining: the *KBC Bollywood Edition* poster with **Start Server**, a lobby that teams join from their phones, and **Start Game**. More detail is in [`game/README.md`](game/README.md).
+
+```powershell
+cd game
+npm ci      # once; needs Node.js 20+
+npm start
+```
+
+- On the host laptop, open **http://localhost:3000**, put it on the TV, and select **Start Server**.
+- Each team leader scans the QR code on the screen, or opens the Teams URL the server prints, on the same Wi-Fi.
+- With at least 2 teams in, select **Start Game**.
+- If phones can't connect, allow Node through Windows Firewall on private networks.
+- Restarting the server clears the room. `npm test` runs the server tests.
 
 ## Media prep
 
@@ -123,6 +143,7 @@ It needs ffmpeg with libass; the winget build above has it.
 
 ## Repo notes
 
+- `game/` holds the game app (Node.js, Express and Socket.IO). Its `assets/` and `reveal/` media are never committed.
 - `docs/` holds game design docs, such as the song shortlist.
 - `media/lines/` holds the per-song line specs. `media/Karaoke/` holds the game clips (never committed) and their English lines. `tools/` holds the media-prep scripts.
 - `.ref/` holds a local copy of *Office Scribble*, used as the reference codebase. It is not tracked because it has its own git repo.
